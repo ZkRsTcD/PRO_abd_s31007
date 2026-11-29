@@ -1,5 +1,6 @@
 import React from "react";
 import type { Menu } from '../typesSettings'
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface MenuTableProps {
     menu: Menu[];
@@ -10,12 +11,14 @@ interface MenuTableProps {
 
 const SettingsMenu: React.FC<MenuTableProps> = ({ menu, permittedMenuIds, onSelect, selectedRoleId }) => {
 
+    const { t } = useLanguage();
+
     return (
         <table>
             <tbody>
                 {menu.length === 0 ? (
                     <tr>
-                        <td>Brak rekordów w tablicy Menu</td>
+                        <td>{t.common.noResults}</td>
                     </tr>
                 ) : (
                     menu.map(m => (

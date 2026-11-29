@@ -10,6 +10,10 @@ router = APIRouter()
 service = RecipeService(RecipeRepository())
 
 
+@router.get("/recipes/filter-data")
+def get_filters_data():
+    return service.get_filters_data()
+
 @router.get("/recipes")
 def get_recipes(filters: FilterParameters = Depends()):
     return service.get_recipes(filters)
@@ -47,4 +51,4 @@ def create_recipe(details: RecipeDetails):
         service.create_recipe(details)
         return SuccessResponse(message="Receptura została dodana")
     except Exception:
-            raise HTTPException(status_code=500, detail="Błąd dodawania rekordu do bazy")
+        raise HTTPException(status_code=500, detail="Błąd dodawania rekordu do bazy")

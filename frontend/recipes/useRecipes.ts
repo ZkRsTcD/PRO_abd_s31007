@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { recipesApi } from "./recipesApi";
-import type { Recipe, RecipeDetails } from './types'
+import type { Recipe, RecipeDetails, FilterListsData } from './types'
 import { formatDateToString } from '../shared/formatters'
 
 function toFormData(details: RecipeDetails): RecipeDetails {
@@ -17,8 +17,11 @@ export function useRecipes() {
 
     const selectedRecipe = recipes.find(r => r.id === openedDetailsId) ?? null;
 
+    const [filterLists, setFilterLists] = useState<FilterListsData>({machines: []})
+
     const [fromDate, setFromDate] = useState<Date|null>(new Date(2000, 1, 1, 1, 1));
     const [toDate, setToDate] = useState<Date|null>(new Date());
+    const [filteredMachine, setFilteredMachine] = useState<string>("");
     const [searchedTerm, setSearchedTerm] = useState<string>("");
 
     const [pageSize, setPageSize] = useState<number>(50);
@@ -37,6 +40,7 @@ export function useRecipes() {
                 fromDate: formatDateToString(fromDate), 
                 toDate: formatDateToString(toDate),
                 search: searchedTerm ? searchedTerm : undefined,
+                machine: filteredMachine ? filteredMachine : undefined,
                 offset: currentOffset,
                 limit: limitToUse + 1
             })
@@ -53,10 +57,11 @@ export function useRecipes() {
         } finally {
             setLoading(false);
         }
-    }, [fromDate, toDate, searchedTerm, page, pageSize]);
+    }, [fromDate, toDate, filteredMachine, searchedTerm, page, pageSize]);
 
     useEffect(() => {
         loadRecipes();
+        getDataForFilters();
     }, []);
     
     useEffect(() => {
@@ -141,6 +146,15 @@ export function useRecipes() {
         await loadRecipes(offset);
     };
 
+    const getDataForFilters = useCallback(async () => {
+            try {
+                const data = await recipesApi.getFilterListsData();
+                setFilterLists(data);
+            } catch (err) {
+                console.error("Nie udało się pobrać danych do pól filtrujących", err);
+            }
+        }, []);
+
     
     return {
         recipes,
@@ -151,7 +165,9 @@ export function useRecipes() {
         recipeDetails,
         fromDate,
         toDate,
+        filteredMachine,
         searchedTerm,
+        filterLists,
         pageSize,
         page,
         hasMore,
@@ -163,6 +179,7 @@ export function useRecipes() {
         duplicateRecipe,
         setFromDate,
         setToDate,
+        setFilteredMachine,
         setSearchedTerm,
         loadRecipes,
         formatDateToString,

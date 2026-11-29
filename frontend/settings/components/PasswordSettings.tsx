@@ -1,4 +1,5 @@
 import React from "react";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface PasswordSettingsProps {
     newPassword: string;
@@ -6,11 +7,14 @@ interface PasswordSettingsProps {
 }
 
 const PasswordSettings: React.FC<PasswordSettingsProps> = ({ newPassword, onSubmit }) => {
+
+    const { t } = useLanguage();
+
     return (
         <div className="textAndSubmitArea">
-            <input type="text" placeholder="Wpisz nowe hasło"></input>
-            <input type="text" placeholder="Wpisz ponownie nowe hasło"></input>
-            <button onClick={() => onSubmit(4)}>Zmień swoje hasło</button>
+            <input type="text" placeholder={t.settings.passwordChange.newPasswordField}></input>
+            <input type="text" placeholder={t.settings.passwordChange.newPasswordSecondField}></input>
+            <button onClick={() => onSubmit(4)}>{t.settings.passwordChange.submitPasswordChange}</button>
         </div>
     )
 

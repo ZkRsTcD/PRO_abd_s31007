@@ -140,4 +140,44 @@ class SettingsRepository:
                   cursor.close()
                   connection.close()
 
+      def create_user(self, fname: str, sname: str, login: str, password_hash: str) -> dict:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                  cursor.execute("SELECT MAX(id) + 1 FROM [User]")
+                  row = cursor.fetchone()
+                  new_id = row[0] if row is not None else 1                              #PO STRONIE BAZY?
+                  cursor.execute("""
+                  INSERT INTO [User] (id, fname, sname, login, password_hash, role_id)
+                  OUTPUT INSERTED.id, INSERTED.fname, INSERTED.sname, INSERTED.login, INSERTED.password_hash, INSERTED.role_id
+                  VALUES (?, ?, ?, ?, ?, 1)
+                  """, [new_id, fname, sname, login, password_hash])
+                  inserted_row = cursor.fetchone()
+                  if inserted_row is None or cursor.description is None:
+                        raise RuntimeError("Nie udało się pobrać utworzonego użytkownika")
+                  columns = [column[0] for column in cursor.description]
+                  connection.commit()
+                  return dict(zip(columns, inserted_row))
+            except Exception:
+                  connection.rollback()
+                  raise
+            finally:
+                  cursor.close()
+                  connection.close()
+
+      def login_exists(self, login: str) -> bool:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                  cursor.execute("SELECT 1 FROM [User] WHERE login = ?", login)
+                  row = cursor.fetchone()
+                  if row is None:
+                        return False
+                  else:
+                        return True
+            finally:
+                  cursor.close()
+                  connection.close()
+            
+
                   

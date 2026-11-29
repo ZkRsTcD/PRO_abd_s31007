@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Recipes from '../recipes/components/Recipes'
 import Settings from '../settings/components/Settings'
 import Production from '../production/components/Production'
 import Alarms from '../alarms/components/Alarms'
 import LiveStatus from '../liveStatus/components/LiveStatus'
 import { LanguageProvider, useLanguage } from '../i18n/LanguageContext'
+import { AuthContext, AuthProvider } from '../auth/AuthContext'
+import LoginScreen from '../auth/LoginScreen'
 import './App.css'
 
 
@@ -12,6 +14,21 @@ const AppContent: React.FC = () => {
   const [currentModule, setCurrentModule] = useState<string>();
 
   const { language, setLanguage, t } = useLanguage();
+
+  const auth = useContext(AuthContext);
+  if (!auth) {
+    throw new Error("Błąd auth");
+  }
+  
+  const { isAuthenticated, isInitializing, user, logout } = auth;
+
+  if (isInitializing) {
+    return <div className='authLoading'>{t.common.loading}</div>
+  }
+  // if (!isAuthenticated) {
+  //   console.log("ZALOGOWAĆ");
+  //   return <LoginScreen login='' password=''/>;
+  // }
 
   return (
     <div className = "wholeAppContainer">
@@ -48,7 +65,9 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <LanguageProvider>
-      <AppContent />
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
     </LanguageProvider>
   )
 }

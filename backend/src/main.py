@@ -5,6 +5,7 @@ import os
 import datetime
 import sys
 from pathlib import Path
+import uvicorn
 
 src_dir = Path(__file__).resolve().parent
 
@@ -14,6 +15,7 @@ from recipes.router import router as recipes_router
 from settings.router import router as settings_router
 from alarms.router import router as alarms_router
 from liveStatus.router import router as live_status_router
+from auth.router import router as auth_router
 
 
 app = FastAPI()
@@ -57,11 +59,11 @@ app.include_router(recipes_router, tags=["Receptury"])
 app.include_router(settings_router, tags=["Ustawienia"])
 app.include_router(alarms_router, tags=["Alarmy"])
 app.include_router(live_status_router, tags=["LiveStatus"])
+app.include_router(auth_router, tags=['Auth'])
 
 
 
 if __name__ == "__main__":
-    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8080)
 
 

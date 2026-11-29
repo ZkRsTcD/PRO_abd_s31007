@@ -91,6 +91,11 @@ export interface FilterParameters {
     fromDate?: string;
     toDate?: string;
     search?: string;
+    machine?: string;
     offset: number;
     limit: number;
+}
+
+export interface FilterListsData {
+    machines: string[];
 }

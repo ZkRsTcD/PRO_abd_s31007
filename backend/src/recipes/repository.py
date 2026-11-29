@@ -17,6 +17,7 @@ class RecipeRepository:
         from_date: str | None = None,
         to_date: str | None = None,
         search: str | None = None,
+        machine: str | None = None,
         offset: int = 0,
         limit: int = 50
     ) -> list[dict]:
@@ -38,6 +39,10 @@ class RecipeRepository:
             if to_date:
                 query += " AND r.timestart < DATEADD(day, 1, CAST(? AS DATE))"
                 parameters.append(to_date)
+
+            if machine:
+                query += " AND m.machine_code = ?"
+                parameters.append(machine)
 
             if search:
                 query += " AND (r.id LIKE ? OR m.machine_code LIKE ? OR r.name LIKE ? OR u.fname LIKE ? OR u.sname LIKE ?)"
@@ -131,3 +136,18 @@ class RecipeRepository:
         finally:
             cursor.close()
             connection.close()
+
+    def get_filters_machine(self) -> list[str]:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                cursor.execute("""
+                    SELECT DISTINCT m.machine_code FROM Recipe r
+                    RIGHT JOIN Machine m ON r.Machine_id = m.id
+                    ORDER BY m.machine_code ASC
+                """)
+                rows = cursor.fetchall()
+                return [row[0] for row in rows]
+            finally:
+                cursor.close()
+                connection.close()

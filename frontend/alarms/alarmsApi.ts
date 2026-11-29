@@ -7,10 +7,6 @@ const httpClient = axios.create({
 })
 
 export const alarmsApi = {
-    // getAlarms: async (): Promise<AlarmRaport[]> => {
-    //     const { data } = await httpClient.get<AlarmRaport[]>('/alarms');
-    //     return data;
-    // },
 
     getFilteredAlarms: async (filters: FilterParameters): Promise<AlarmRaport[]> => {
         const { data } = await httpClient.get<AlarmRaport[]>('/alarms', {

@@ -1,5 +1,6 @@
 import React from "react";
 import type { User } from '../typesSettings'
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface UsersTableProps {
     users: User[];
@@ -13,21 +14,23 @@ interface UsersTableProps {
 
 const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onSelect, selectedRoleId}) => {
 
+    const { t } = useLanguage();
+
     return (
         <table>
             <thead>
                 <tr>
                     <th></th>
                     <th>ID</th>
-                    <th>Nazwisko</th>
-                    <th>Hasło</th>
+                    <th>{t.settings.userTable.name}</th>
+                    <th>{t.settings.userTable.password}</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 {users.length === 0 ? (
                     <tr>
-                        <td>Brak rekordów w tabeli Users</td>
+                        <td>{t.common.noResults}</td>
                     </tr>
                 ) : (
                     users.map(user => (

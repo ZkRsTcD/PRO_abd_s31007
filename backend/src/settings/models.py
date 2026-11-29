@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List
 
 class UserListItem(BaseModel):
@@ -31,4 +31,16 @@ class RoleMenuDelete(BaseModel):
 class SuccessResponse(BaseModel):
     status: str = "success"
     message: str
+
+class CreateUserRequest(BaseModel):
+    fname: str = Field(min_length=1, max_length=100)
+    sname: str = Field(min_length=1, max_length=100)
+    login: str = Field(min_length=2, max_length=100)
+    password: str = Field(min_length=6, max_length=72)
+
+class CreatedUserResponse(BaseModel):
+    id: int
+    fname: str
+    sname: str
+    login: str
 

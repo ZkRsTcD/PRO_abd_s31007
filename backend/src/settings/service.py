@@ -1,6 +1,8 @@
+from fastapi import HTTPException
 
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete
+from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse
+from auth.security import hash_password
 
 
 class SettingsService:
@@ -32,4 +34,13 @@ class SettingsService:
         deleted = self.repository.delete_menu_permissions(details.roleId, details.toRemove)
         if not deleted:
             raise ValueError("Dostęp do menu dla roli nie może zostać usunięty, ponieważ taki dostęp nie istnieje")
+
+    def create_user(self, payload: CreateUserRequest) -> CreatedUserResponse:
+        if not payload.login or not payload.fname or not payload.sname or not payload.password:
+            raise HTTPException(status_code=400, detail="Żadna dana nowego konta użytkownika nie mogą być puste")
+        if self.repository.login_exists(payload.login):
+            raise HTTPException(status_code=409, detail="Konto użytkownika o takim loginie już istnieje")
+        hashed_password = hash_password(payload.password)
+        created = self.repository.create_user(fname=payload.fname, sname=payload.sname, login=payload.login, password_hash=hashed_password)
+        return CreatedUserResponse(**created)
 

@@ -2,7 +2,8 @@ from fastapi import APIRouter, HTTPException, Body
 
 from settings.service import SettingsService
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, SuccessResponse
+from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest
+from auth.models import UserResponse
 
 router = APIRouter()
 
@@ -56,3 +57,8 @@ def delete_menu_permissions(details: RoleMenuDelete):
         raise HTTPException(status_code=404, detail=str(err))
     except Exception:
         raise HTTPException(status_code=500, detail="Błąd usuwania rekordu w bazie danych")
+
+@router.post("/settings/create-new-user", response_model=CreatedUserResponse)
+def create_user(payload: CreateUserRequest):
+    print(payload)
+    return service.create_user(payload)

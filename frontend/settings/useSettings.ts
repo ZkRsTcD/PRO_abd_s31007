@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { settingsApi } from "./settingsApi";
-import type { User, Role, Menu } from './typesSettings'
+import type { User, Role, Menu, CreateUserPayload } from './typesSettings'
 
 export function useSettings() {
     const [users, setUsers] = useState<User[]>([]);
@@ -23,7 +23,12 @@ export function useSettings() {
 
     const [anyChangeInPermissions, setAnyChangeInPermissions] = useState<boolean>(false);
 
-    const [passwordInput, setPasswordInput] = useState<string>('');
+    const [fnameNewUser, setFnameNewUser] = useState<string>('');
+    const [snameNewUser, setSnameNewUser] = useState<string>('');
+    const [loginNewUser, setLoginNewUser] = useState<string>('');
+    const [passwordNewUser, setPasswordNewUser] = useState<string>('');
+
+    const [passwordChangeInput, setPasswordChangeInput] = useState<string>('');
     
 
     const loadUsers = useCallback(async () => {
@@ -99,7 +104,7 @@ export function useSettings() {
         const addedPermittedMenuIds = permittedMenuIds.filter(id => !prevPermittedMenuIds.includes(id));
         const removedPermittedMenuIds = prevPermittedMenuIds.filter(id => !permittedMenuIds.includes(id));
 
-        console.log("test")
+        //console.log("test")
         if(selectedRoleId){
             if(addedAssignedUsersIds.length !== 0 || removedAssignedUsersIds.length !== 0){
                 await settingsApi.updateRoleUserPermissions({roleId: selectedRoleId, toAdd: addedAssignedUsersIds, toRemove: removedAssignedUsersIds});
@@ -115,6 +120,29 @@ export function useSettings() {
         loadRoles();
         setAnyChangeInPermissions(false);
     }
+
+    const handleNewUser = useCallback(async(payload: CreateUserPayload) => {
+        if(!payload.fname || !payload.sname || !payload.login || !payload.password){
+            window.alert('Wypełnij wszystkie pola nowego użytkownika');
+            return;
+        }
+        if(payload.password.length < 7){
+            window.alert('Hasło musi być dłuższe');
+            return;
+        }
+        try{
+            await settingsApi.createUser(payload);
+            window.alert('Nowe konto zostało utworzone');
+            setFnameNewUser('');
+            setSnameNewUser('');
+            setLoginNewUser('');
+            setPasswordNewUser('');
+            await Promise.all([loadUsers(), loadRoles(), loadMenu()]);
+        } catch(err: any) {
+            console.error(err.response?.data ?? err)
+            window.alert(`Wystąpił błąd przy tworzeniu nowego konta: ${err}`);
+        } 
+    }, [loadUsers, loadRoles, loadMenu])
 
     const handlePasswordChange = async() => {
 
@@ -142,11 +170,20 @@ export function useSettings() {
         assignedusersIds,
         permittedMenuIds,
         anyChangeInPermissions,
-        passwordInput,
+        passwordChangeInput,
+        fnameNewUser,
+        snameNewUser,
+        loginNewUser,
+        passwordNewUser,
         handleSelectRole,
         handleToggleUser,
         handleToggleMenu,
         handleSubmitChanges,
+        setFnameNewUser,
+        setSnameNewUser,
+        setLoginNewUser,
+        setPasswordNewUser,
+        handleNewUser,
         handlePasswordChange
     }
 }

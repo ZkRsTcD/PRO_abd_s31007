@@ -1,7 +1,7 @@
 import datetime
 
 from recipes.repository import RecipeRepository
-from recipes.models import RecipeDetails, FilterParameters
+from recipes.models import RecipeDetails, FilterParameters, FilterListsData
 
 
 #ignored_keys = {'id', 'Source', 'Machine_id', 'timestart', 'User_id', 'name'}
@@ -13,7 +13,7 @@ class RecipeService:
         self.repository = repository
 
     def get_recipes(self, filters: FilterParameters) -> list[dict]:
-        return self.repository.get_recipes(filters.from_date, filters.to_date, filters.search, filters.offset, filters.limit)
+        return self.repository.get_recipes(filters.from_date, filters.to_date, filters.search, filters.machine, filters.offset, filters.limit)
     
     def get_recipe_details(self, recipe_id: int) -> dict:
         recipe = self.repository.get_by_id(recipe_id)
@@ -45,5 +45,8 @@ class RecipeService:
         fields_to_insert['name'] = 'InsertedSAMPLE'                 #TEMPORARY
 
         return self.repository.create(fields_to_insert)
+
+    def get_filters_data(self) -> FilterListsData:
+            return FilterListsData(machines=self.repository.get_filters_machine())
     
     

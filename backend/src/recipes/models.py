@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
-from typing import Optional
+from typing import List
 
 
 class RecipeListItem(BaseModel):
@@ -61,6 +61,10 @@ class FilterParameters(BaseModel):
     from_date: str | None = None
     to_date: str | None = None
     search: str | None = None
+    machine: str | None = None
     offset: int = 0
     limit: int = 50
+
+class FilterListsData(BaseModel):
+    machines: List[str]
     

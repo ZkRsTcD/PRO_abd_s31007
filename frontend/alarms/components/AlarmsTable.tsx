@@ -11,7 +11,6 @@ const AlarmsTable: React.FC<AlarmsTableProps> = ({ alarmReports }) => {
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Numer Maszyny</th>
                     <th>Data wystąpienia</th>
                     <th>Operator</th>
@@ -26,7 +25,6 @@ const AlarmsTable: React.FC<AlarmsTableProps> = ({ alarmReports }) => {
                 ) : (
                     alarmReports.map(alarmReport => (
                         <tr key={alarmReport.id}>
-                            <td>{alarmReport.id}</td>
                             <td>{alarmReport.machine_code}</td>
                             <td>{new Date(alarmReport.timestart).toLocaleString('pl-PL')}</td>
                             <td>{alarmReport.fname} {alarmReport.sname}</td>

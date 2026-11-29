@@ -1,5 +1,6 @@
 import React from "react";
 import type { Role } from '../typesSettings'
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface RolesTableProps {
     roles: Role[];
@@ -10,6 +11,7 @@ interface RolesTableProps {
 const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSelect }) => {
 
     //console.log(roles);
+    const { t } = useLanguage();
 
     return (
         <table>
@@ -17,15 +19,15 @@ const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSel
                 <tr>
                     <th></th>
                     <th>ID</th>
-                    <th>Opis</th>
-                    <th>Przypisani</th>
+                    <th>{t.settings.roleTable.description}</th>
+                    <th>{t.settings.roleTable.numberOfUsers}</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 {roles.length === 0 ? (
                     <tr>
-                        <td>Brak rekordów w tabeli Roles</td>
+                        <td>{t.common.noResults}</td>
                     </tr>
                 ) : (
                     roles.map(role => (

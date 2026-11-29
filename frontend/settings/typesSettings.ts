@@ -30,3 +30,10 @@ export interface RoleMenuDelete {
     roleId: number;
     toRemove: number[];
 }
+
+export interface CreateUserPayload {
+    fname: string;
+    sname: string;
+    login: string;
+    password: string;
+}

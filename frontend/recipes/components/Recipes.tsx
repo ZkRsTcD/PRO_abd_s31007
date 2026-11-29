@@ -8,31 +8,34 @@ import { useLanguage } from "../../i18n/LanguageContext";
 const Recipes: React.FC = () => {
   const {
     recipes,
-    loading,
-    error,
-    selectedRecipe,
-    openedDetailsId,
-    recipeDetails,
-    fromDate,
-    toDate,
-    searchedTerm,
-    pageSize,
-    page,
-    hasMore,
-    openDetails,
-    closeDetails,
-    updateField,
-    saveRecipe,
-    deleteRecipe,
-    duplicateRecipe,
-    setFromDate,
-    setToDate,
-    setSearchedTerm,
-    loadRecipes,
-    formatDateToString,
-    handlePagination,
-    setPage,
-    setPageSize
+      loading,
+      error,
+      selectedRecipe,
+      openedDetailsId,
+      recipeDetails,
+      fromDate,
+      toDate,
+      filteredMachine,
+      searchedTerm,
+      filterLists,
+      pageSize,
+      page,
+      hasMore,
+      openDetails,
+      closeDetails,
+      updateField,
+      saveRecipe,
+      deleteRecipe,
+      duplicateRecipe,
+      setFromDate,
+      setToDate,
+      setFilteredMachine,
+      setSearchedTerm,
+      loadRecipes,
+      formatDateToString,
+      handlePagination,
+      setPage,
+      setPageSize
   } = useRecipes();
 
   const { t } = useLanguage();
@@ -47,8 +50,11 @@ const Recipes: React.FC = () => {
           fromDate={fromDate} 
           toDate={toDate} 
           searchedTerm={searchedTerm}
+          filteredMachine={filteredMachine}
+          filterLists={filterLists}
           setFromDate={setFromDate}
           setToDate={setToDate}
+          setFilteredMachine={setFilteredMachine}
           setSearchedTerm={setSearchedTerm}
           loadRecipes={() => {setPage(1); loadRecipes(0, pageSize)}}
           formatDateToString={formatDateToString}/>
@@ -65,7 +71,7 @@ const Recipes: React.FC = () => {
         <button name="GoForward" onClick={() => handlePagination(true)} disabled={!hasMore || loading}>{'>>'}</button>
       </div>
       <div className="RecipeTable">
-        {loading && <p>{t.common.loading}</p>}
+        {loading && <p>{t.common.loadingDataBase}</p>}
         {error && <p>Błąd połączenia: {error}</p>}
         {!loading && !error && (
           <RecipeTable recipes={recipes} onSelect={openDetails}/>

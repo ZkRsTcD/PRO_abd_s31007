@@ -12,6 +12,10 @@
     padding-inline: 40px;
 }
 
+.CreateNewUserPanel {
+    grid-column: 1;
+}
+
 .MenuSettings {
     grid-column: 2;
     padding-inline: 40px;

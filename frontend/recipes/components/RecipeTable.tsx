@@ -12,7 +12,6 @@ const RecipeTable: React.FC<RecipeTableProps> = ({ recipes, onSelect }) => {
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Numer Maszyny</th>
                     <th>Data modyfikacji</th>
                     <th>Operator</th>
@@ -28,7 +27,6 @@ const RecipeTable: React.FC<RecipeTableProps> = ({ recipes, onSelect }) => {
                 ) : (
                     recipes.map(recipe => (
                     <tr key={recipe.id}>
-                        <td>{recipe.id}</td>
                         <td>{recipe.machine_code}</td>
                         <td>{new Date(recipe.timestart).toLocaleString('pl-PL')}</td>
                         <td>{recipe.fname} {recipe.sname}</td>

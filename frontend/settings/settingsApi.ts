@@ -1,5 +1,6 @@
 import axios from "axios";
-import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete } from "./typesSettings";
+import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload } from "./typesSettings";
+import type { AuthUser } from "../auth/typesAuth";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -42,5 +43,11 @@ export const settingsApi = {
 
     removeRoleMenuPermissions: async (data: RoleMenuDelete): Promise<void> => {
         await httpClient.delete('/settings/role/deletemenupermissions', {data});
+    },
+
+    createUser: async (payload: CreateUserPayload): Promise<AuthUser> => {
+        const { data } = await httpClient.post<AuthUser>('/settings/create-new-user', payload);
+        console.log(data);
+        return data;
     }
 }
