@@ -11,6 +11,7 @@ export interface QualityListItem {
     sname: string;
     weight: number;
     diameter: number;
+    isOk: boolean;
 }
 
 export interface FilterParameters {
@@ -28,4 +29,14 @@ export interface FilterListsData {
     worksNos: string[];
     partNos: string[];
     machines: string[];
+}
+
+export interface QualityDetails {
+    fname: string;
+    sname: string;
+    c_length: boolean;
+    c_diamet: boolean;
+    n_brittle: boolean;
+    n_fibrous: boolean;
+    g_cut: boolean;
 }

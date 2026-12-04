@@ -40,5 +40,15 @@ class AuthRepository:
                 cursor.close()
                 connection.close()
 
-
-    #def get_current_user() -> 
+    def update_password_hash(self, user_id: int, password_hash: str) -> None:
+        connection = self.get_connection()
+        cursor = connection.cursor()
+        try:
+            cursor.execute("UPDATE [User] SET password_hash = ? WHERE id = ?", [password_hash, user_id])
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            cursor.close()
+            connection.close()

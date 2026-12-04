@@ -44,3 +44,4 @@ class CreatedUserResponse(BaseModel):
     sname: str
     login: str
 
+

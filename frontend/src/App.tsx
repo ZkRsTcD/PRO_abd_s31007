@@ -4,6 +4,7 @@ import Settings from '../settings/components/Settings'
 import Production from '../production/components/Production'
 import Alarms from '../alarms/components/Alarms'
 import LiveStatus from '../liveStatus/components/LiveStatus'
+import Quality from '../quality/components/Quality'
 import { LanguageProvider, useLanguage } from '../i18n/LanguageContext'
 import { AuthContext, AuthProvider } from '../auth/AuthContext'
 import LoginScreen from '../auth/LoginScreen'
@@ -11,7 +12,7 @@ import './App.css'
 
 
 const AppContent: React.FC = () => {
-  const [currentModule, setCurrentModule] = useState<string>();
+  const [currentModule, setCurrentModule] = useState<string>('dashboard');
 
   const { language, setLanguage, t } = useLanguage();
 
@@ -25,15 +26,16 @@ const AppContent: React.FC = () => {
   if (isInitializing) {
     return <div className='authLoading'>{t.common.loading}</div>
   }
-  // if (!isAuthenticated) {
-  //   console.log("ZALOGOWAĆ");
-  //   return <LoginScreen login='' password=''/>;
-  // }
+  if (!isAuthenticated) {
+    return <LoginScreen/>;
+  }
+
 
   return (
     <div className = "wholeAppContainer">
       <aside>
-        <h2>PROTOTYP</h2>
+        <h2>{user?.fname} {user?.sname}</h2>
+        <button className='logOutButton' onClick={() => {logout(); setCurrentModule('dashboard')}}>{t.common.logout}</button>
         <button onClick={() => setCurrentModule('liveStatus')} style={{color: 'aliceblue'}}>{t.sidebar.livestatus}</button>
         <button onClick={() => setCurrentModule('production')} style={{color: 'aliceblue'}}>{t.sidebar.production}</button>
         <button onClick={() => setCurrentModule('stoppage')}>{t.sidebar.stoppage}</button>
@@ -53,6 +55,7 @@ const AppContent: React.FC = () => {
         {currentModule === 'liveStatus' && <LiveStatus />}
         {currentModule === 'production' && <Production />}
 
+        {currentModule === 'quality' && <Quality />}
         {currentModule === 'recipes' && <Recipes />}
         {currentModule === 'alarms' && <Alarms />}
         {currentModule === 'settings' && <Settings />}

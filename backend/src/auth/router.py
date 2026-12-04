@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Depends
 
 from auth.service import AuthService
 from auth.repository import AuthRepository
-from auth.models import LoginRequest, LoginResponse, SuccessResponse, UserResponse
+from auth.models import LoginRequest, LoginResponse, SuccessResponse, UserResponse, ChangePasswordRequest
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 router = APIRouter()
@@ -27,6 +27,14 @@ def login(payload: LoginRequest):
         #raise HTTPException(status_code=500, detail="Błąd logowania")
 
 @router.get("/auth/me", response_model=UserResponse)
-def get_me(current_user: UserResponse = Depends(service.get_current_user)):
+def get_me(current_user: UserResponse = Depends(get_current_user)):
     return current_user
+
+@router.put("/auth/change-password", response_model=SuccessResponse)
+def update_password(payload: ChangePasswordRequest, current_user: UserResponse = Depends(get_current_user)):
+    print("TEST")
+    service.update_password(user_id=current_user.id, current_password=payload.currentPassword, new_password=payload.newPassword)
+    return {"message": "Hasło zostało zmienione"}
+
+
     

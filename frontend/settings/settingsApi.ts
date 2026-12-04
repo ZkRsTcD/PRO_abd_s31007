@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload } from "./typesSettings";
+import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload } from "./typesSettings";
 import type { AuthUser } from "../auth/typesAuth";
 
 const httpClient = axios.create({
@@ -49,5 +49,16 @@ export const settingsApi = {
         const { data } = await httpClient.post<AuthUser>('/settings/create-new-user', payload);
         console.log(data);
         return data;
+    },
+
+    updatePassword: async (payload: ChangePasswordPayload): Promise<void> => {
+        httpClient.interceptors.request.use((config) => {
+            const token = localStorage.getItem('auth_jwt_token');
+            if (token){
+                config.headers.Authorization = `Bearer ${token}`;
+            }
+            return config;
+        });
+        await httpClient.put('/auth/change-password', payload);
     }
 }

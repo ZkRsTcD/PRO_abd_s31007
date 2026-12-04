@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useProduction } from "../useProduction"
 import ProductionTable from "./ProductionTable";
 import ProductionSearchFilterPanel from "./ProductionSearchFilterPanel";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 const Production: React.FC = () => {
     const {
@@ -30,9 +31,11 @@ const Production: React.FC = () => {
         setPageSize
     } = useProduction();
 
+    const { t } = useLanguage();
+
     return (
         <div className="Production">
-            <h1>Produkcja</h1>
+            <h1>{t.production.header}</h1>
             <div className="SearchFilterProductionPanel">
                 <ProductionSearchFilterPanel 
                     fromDate={fromDate} 
@@ -62,8 +65,8 @@ const Production: React.FC = () => {
                 <button name="GoForward" onClick={() => handlePagination(true)} disabled={!hasMore || loading}>{'>>'}</button>
             </div>
             <div className="ProductionList">
-                {loading && <p>Trwa pobieranie danych z bazy...</p>}
-                {error && <p>Błąd połączenia: {error}</p>}
+                {loading && <p>{t.common.loadingDataBase}</p>}
+                {error && <p>{t.common.conError}: {error}</p>}
                 {!loading && !error && (
                     <ProductionTable batches={batches} formatSecondsToTime={formatSecondsToTime}/>
                 )}

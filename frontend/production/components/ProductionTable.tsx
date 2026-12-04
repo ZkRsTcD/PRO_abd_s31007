@@ -1,33 +1,37 @@
 import React from "react";
 import type { ProductionBatch } from "../typesProduction";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface ProductionTableProps {
     batches: ProductionBatch[];
     formatSecondsToTime: (totalSeconds: number | null | undefined) => string;
 }
 
-const ProductionTable: React.FC<ProductionTableProps> = ({ batches, formatSecondsToTime }) => {
 
+const ProductionTable: React.FC<ProductionTableProps> = ({ batches, formatSecondsToTime }) => {
+    
+    const { t } = useLanguage()
+    
     return (
         <table>
             <thead>
                 <tr>
-                    <th>Numer Maszyny</th>
-                    <th>Data</th>
+                    <th>{t.production.machine}</th>
+                    <th>{t.production.date}</th>
                     <th>WORKS NO</th>
                     <th>PART NO</th>
-                    <th>Receptura</th>
-                    <th>Ilość</th>
+                    <th>{t.production.recipe}</th>
+                    <th>{t.production.qty}</th>
                     <th>Operator</th>
-                    <th>WORK TIME</th>
-                    <th>BREAK TIME</th>
-                    <th>STOP</th>
+                    <th>{t.production.workTime}</th>
+                    <th>{t.production.breakTime}</th>
+                    {/* <th>STOP</th> */}
                 </tr>
             </thead>
             <tbody>
                 {batches.length === 0 ? (
                     <tr>
-                        <td>Brak wyników</td>
+                        <td>{t.common.noResults}</td>
                     </tr>
                 ) : (
                     batches.map(batch => (
@@ -41,7 +45,7 @@ const ProductionTable: React.FC<ProductionTableProps> = ({ batches, formatSecond
                             <td>{batch.fname} {batch.sname}</td>
                             <td>{formatSecondsToTime(batch.timework)}</td>
                             <td>{formatSecondsToTime(batch.timewait)}</td>
-                            <td>{batch.reason}</td>
+                            {/* <td>{batch.reason}</td> */}
                         </tr>
                     ))
                 )}

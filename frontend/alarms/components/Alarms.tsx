@@ -2,6 +2,7 @@ import React from "react";
 import { useAlarms } from "../useAlarms";
 import AlarmsTable from "./AlarmsTable"
 import AlarmsSearchFilterPanel from "./AlarmsSearchFilterPanel";
+import { useLanguage } from "../../i18n/LanguageContext";
 //import 
 
 const Alarms: React.FC = () => {
@@ -28,12 +29,14 @@ const Alarms: React.FC = () => {
         setPageSize
     } = useAlarms();
 
+    const { t } = useLanguage();
+
     return (
         <div className="AlarmReports">
             <h1>
-                Alarmy
+                {t.alarms.header}
             </h1>
-            <div className="SearchFilterProductionPanel">
+            <div className="SearchFilterAlarmsPanel">
                 <AlarmsSearchFilterPanel 
                     fromDate={fromDate} 
                     toDate={toDate} 
@@ -59,8 +62,8 @@ const Alarms: React.FC = () => {
                 <button name="GoForward" onClick={() => handlePagination(true)} disabled={!hasMore || loading}>{'>>'}</button>
             </div>
             <div className="AlarmsList">
-                {loading && <p>Trwa pobieranie danych z bazy...</p>}
-                {error && <p>Błąd połączenia: {error}</p>}
+                {loading && <p>{t.common.loadingDataBase}</p>}
+                {error && <p>{t.common.conError}: {error}</p>}
                 {!loading && !error && (
                     <AlarmsTable alarmReports={alarmReports}/>
                 )}

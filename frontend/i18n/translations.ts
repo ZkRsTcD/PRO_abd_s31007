@@ -18,11 +18,70 @@ export const translations = {
             conError: 'Błąd połączenia',
             noResults: 'Brak wyników',
             loading: 'Ładowanie...',
+            logout: 'Wyloguj się',
+            allMachines: 'Wszystkie MASZYNY',
+            allOperators: "Wszyscy OPERATORZY",
+            allWorksNo: 'Wszystkie WORKS NO',
+            allPartNo: 'Wszystkie PART NO',
+            enterText: 'Wpisz tekst'
 
         },
 
-        production: {
+        loginScreen: {
+            header: 'Logowanie',
+            login: 'Wpisz login',
+            password: 'Wpisz hasło',
+            button: 'Zaloguj'
+        },
 
+        liveStatus: {
+
+        },
+        production: {
+            header: 'Produkcja',
+            machine: 'Maszyna',
+            date: 'Data',
+            recipe: 'Receptura',
+            qty: 'Ilość',
+            workTime: 'Czas pracy',
+            breakTime: 'Czas postoju', 
+        },
+        stoppage: {
+
+        },
+        scrap: {
+
+        },
+        quality: {
+            header: 'Jakość',
+            machine: 'Maszyna',
+            date: 'Data',
+            qty: 'Ilość',
+            weight: 'Waga', 
+            diameter: 'Średnica',
+            detailsButton: 'NIE OK',
+            closeButton: 'Zamknij'
+        },
+        recipes: {
+            header: 'Receptury',
+            machine: 'Maszyna',
+            date: 'Data Modyfikacji',
+            name: 'Nazwa Receptury',
+            details: 'Szczegóły',
+            recipeDetails: {
+                updateButton: 'Zapisz zmiany',
+                duplicateButton: 'Skopiuj recepturę',
+                deleteButton: 'Usuń recepturę',
+                closeButton: 'Zamknij',
+                modifiedBy: 'ZMODYFIKOWANE PRZEZ',
+                loadingDetails: 'Ładowanie danych receptury...'
+            }
+        },
+        alarms: {
+            header: 'Alarmy',
+            machine: 'Maszyna',
+            date: 'Data Wystąpienia',
+            description: 'Opis Alarmu'
         },
 
         settings: {
@@ -44,6 +103,7 @@ export const translations = {
                 newUserButton: 'Stwórz nowe konto użytkownika'
             },
             passwordChange: {
+                currentPasswordField: 'Wpisz swoje aktualne hasło',
                 newPasswordField: 'Wpisz nowe hasło',
                 newPasswordSecondField: 'Wpisz ponownie nowe hasło',
                 submitPasswordChange: 'Zmień swoje hasło'
@@ -72,7 +132,70 @@ export const translations = {
             conError: 'Connection error',
             noResults: 'No results',
             loading: 'Loading...',
+            logout: 'Log out',
+            allMachines: 'All MACHINES',
+            allOperators: "All OPERATORS",
+            allWorksNo: 'All WORKS NO',
+            allPartNo: 'All PART NO',
+            enterText: 'Enter text'
             
+        },
+
+        loginScreen: {
+            header: 'Login',
+            login: 'Enter login',
+            password: 'Enter password',
+            button: 'Log in'
+        },
+
+        liveStatus: {
+
+        },
+        production: {
+            header: 'Production',
+            machine: 'Machine',
+            date: 'Date',
+            recipe: 'Recipe',
+            qty: 'Quantity',
+            workTime: 'Work Time',
+            breakTime: 'Break Time', 
+        },
+        stoppage: {
+
+        },
+        scrap: {
+
+        },
+        quality: {
+            header: 'Quality',
+            machine: 'Machine',
+            date: 'Date',
+            qty: 'Quantity',
+            weight: 'Weight', 
+            diameter: 'Diameter',
+            detailsButton: 'NOT OK',
+            closeButton: 'Close'
+        },
+        recipes: {
+            header: 'Recipes',
+            machine: 'Machine',
+            date: 'Modification Date',
+            name: 'Recipe Name',
+            details: 'Details',
+            recipeDetails: {
+                updateButton: 'Save changes',
+                duplicateButton: 'Duplicate recipe',
+                deleteButton: 'Delete recipe',
+                closeButton: 'Close',
+                modifiedBy: 'MODIFIED BY',
+                loadingDetails: 'Loading recipe details...'
+            }
+        },
+        alarms: {
+            header: 'Alarms',
+            machine: 'Machine',
+            date: 'Occurrence Date',
+            description: 'Alarm Description'
         },
 
         settings: {
@@ -94,6 +217,7 @@ export const translations = {
                 newUserButton: 'Create new user account'
             },
             passwordChange: {
+                currentPasswordField: 'Enter your current password',
                 newPasswordField: 'New password',
                 newPasswordSecondField: 'Repeat new password',
                 submitPasswordChange: 'Change your password'

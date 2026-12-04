@@ -1,5 +1,7 @@
 import React from "react";
 import type { AlarmRaport } from "../typesAlarms";
+import { useLanguage } from "../../i18n/LanguageContext";
+//useLanguage
 
 interface AlarmsTableProps {
     alarmReports: AlarmRaport[];
@@ -7,20 +9,22 @@ interface AlarmsTableProps {
 
 const AlarmsTable: React.FC<AlarmsTableProps> = ({ alarmReports }) => {
 
+    const { t } = useLanguage()
+
     return (
         <table>
             <thead>
                 <tr>
-                    <th>Numer Maszyny</th>
-                    <th>Data wystąpienia</th>
+                    <th>{t.alarms.machine}</th>
+                    <th>{t.alarms.date}</th>
                     <th>Operator</th>
-                    <th>Opis alarmu</th>
+                    <th>{t.alarms.description}</th>
                 </tr>
             </thead>
             <tbody>
                 {alarmReports.length === 0 ? (
                     <tr>
-                        <td>Brak wyników</td>
+                        <td>{t.common.noResults}</td>
                     </tr>
                 ) : (
                     alarmReports.map(alarmReport => (

@@ -14,6 +14,7 @@ class QualityListItem(BaseModel):
     sname: str                  #From User
     weight: int
     diameter: int
+    isOk: bool
 
 class FilterParameters(BaseModel):
     from_date: str | None = None
@@ -29,5 +30,14 @@ class FilterListsData(BaseModel):
     worksNos: List[str]
     partNos: List[str]
     machines: List[str]
+
+class QualityDetails(BaseModel):
+    fname: str                  #From User (Supervisor)
+    sname: str                  #From User (Supervisor)
+    c_length: bool
+    c_diamet: bool
+    n_brittle: bool
+    n_fibrous: bool
+    g_cut: bool
 
 

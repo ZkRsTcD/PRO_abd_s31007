@@ -1,5 +1,6 @@
 import React from "react";
 import type { FilterListsData } from '../typesAlarms'
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface AlarmsSearchFilterPanelProps {
     fromDate: Date|null;
@@ -29,6 +30,8 @@ const AlarmsSearchFilterPanel: React.FC<AlarmsSearchFilterPanelProps> = ({
     formatDateToString
 }) => {
 
+    const { t } = useLanguage();
+
     return (
         <div className="topPanel">
             <div className="datePanel">
@@ -37,7 +40,7 @@ const AlarmsSearchFilterPanel: React.FC<AlarmsSearchFilterPanelProps> = ({
             </div>
             <div className="FilterSelects">
                 <select value={filteredMachine} onChange={(e) => setFilteredMachine(e.target.value)}>
-                    <option value="">Wszystkie MASZYNY</option>
+                    <option value="">{t.common.allMachines}</option>
                     {filterLists.machines.map((m) => (
                         <option key={m} value={m}>
                             {m}
@@ -45,7 +48,7 @@ const AlarmsSearchFilterPanel: React.FC<AlarmsSearchFilterPanelProps> = ({
                     ))}
                 </select>
                 <select value={filteredOperator} onChange={(e) => setFilteredOperator(e.target.value)}>
-                    <option value="">Wszyscy OPERATORZY</option>
+                    <option value="">{t.common.allOperators}</option>
                     {filterLists.operators.map((o) => (
                         <option key={o} value={o}>
                             {o}
@@ -54,7 +57,7 @@ const AlarmsSearchFilterPanel: React.FC<AlarmsSearchFilterPanelProps> = ({
                 </select>
             </div>
             <div className="confirmFilterButton">
-                <button onClick={loadAlarmReports}>Szukaj</button>
+                <button onClick={loadAlarmReports}>{t.common.search}</button>
             </div>
         </div>
     )

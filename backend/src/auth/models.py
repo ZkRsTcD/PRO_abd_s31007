@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class LoginRequest(BaseModel):
@@ -25,5 +25,9 @@ class LoginResponse(BaseModel):
 class SuccessResponse(BaseModel):
     status: str = "success"
     message: str
+
+class ChangePasswordRequest(BaseModel):
+    currentPassword: str = Field(min_length=6)
+    newPassword: str = Field(min_length=6)
 
     

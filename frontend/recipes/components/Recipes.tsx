@@ -43,7 +43,7 @@ const Recipes: React.FC = () => {
   return (
     <div className="recipeList">
       <h1>
-        Receptury
+        {t.recipes.header}
       </h1>
       <div className="SearchFilterRecipePanel">
         <RecipeSearchFilterPanel
@@ -72,7 +72,7 @@ const Recipes: React.FC = () => {
       </div>
       <div className="RecipeTable">
         {loading && <p>{t.common.loadingDataBase}</p>}
-        {error && <p>Błąd połączenia: {error}</p>}
+        {error && <p>{t.common.conError}: {error}</p>}
         {!loading && !error && (
           <RecipeTable recipes={recipes} onSelect={openDetails}/>
         )}

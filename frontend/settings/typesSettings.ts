@@ -37,3 +37,8 @@ export interface CreateUserPayload {
     login: string;
     password: string;
 }
+
+export interface ChangePasswordPayload {
+    newPassword: string;
+    currentPassword: string;
+}

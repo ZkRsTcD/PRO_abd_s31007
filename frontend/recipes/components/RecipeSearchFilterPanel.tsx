@@ -40,7 +40,7 @@ const RecipeSearchFilterPanel: React.FC<RecipeSearchFilterPanelProps> = ({
             </div>
             <div className="FilterSelects">
                 <select value={filteredMachine} onChange={(e) => setFilteredMachine(e.target.value)}>
-                    <option value="">Wszystkie MASZYNY</option>
+                    <option value="">{t.common.allMachines}</option>
                     {filterLists.machines.map((m) => (
                         <option key={m} value={m}>
                             {m}
@@ -49,7 +49,7 @@ const RecipeSearchFilterPanel: React.FC<RecipeSearchFilterPanelProps> = ({
                 </select>
             </div>
             <div className="searchPanel">
-                <input type="text" placeholder="Wpisz tekst" value={searchedTerm ?? ''} onChange={(e) => setSearchedTerm(e.target.value)}/>
+                <input type="text" placeholder={t.common.enterText} value={searchedTerm ?? ''} onChange={(e) => setSearchedTerm(e.target.value)}/>
             </div>
             <div className="confirmButton">
                 <button onClick={loadRecipes}>{t.common.search}</button>

@@ -16,6 +16,7 @@ from settings.router import router as settings_router
 from alarms.router import router as alarms_router
 from liveStatus.router import router as live_status_router
 from auth.router import router as auth_router
+from quality.router import router as quality_router
 
 
 app = FastAPI()
@@ -60,6 +61,7 @@ app.include_router(settings_router, tags=["Ustawienia"])
 app.include_router(alarms_router, tags=["Alarmy"])
 app.include_router(live_status_router, tags=["LiveStatus"])
 app.include_router(auth_router, tags=['Auth'])
+app.include_router(quality_router, tags=['Quality'])
 
 
 

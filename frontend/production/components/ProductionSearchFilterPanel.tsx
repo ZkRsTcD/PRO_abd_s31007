@@ -1,5 +1,6 @@
 import React from "react";
 import type { FilterListsData } from '../typesProduction'
+import { useLanguage } from "../../i18n/LanguageContext";
 
 interface ProductionSearchFilterPanelProps {
     fromDate: Date|null;
@@ -35,6 +36,8 @@ const ProductionSearchFilterPanel: React.FC<ProductionSearchFilterPanelProps> = 
     setPage
 }) => {
 
+    const { t } = useLanguage();
+
     return (
         <div className="topPanel">
             <div className="datePanel">
@@ -43,7 +46,7 @@ const ProductionSearchFilterPanel: React.FC<ProductionSearchFilterPanelProps> = 
             </div>
             <div className="FilterSelects">
                 <select value={filteredWorksNo} onChange={(e) => setFilteredWorksNo(e.target.value)}>
-                    <option value="">Wszystkie WORKS NO</option>
+                    <option value="">{t.common.allWorksNo}</option>
                     {filterLists.worksNos.map((wo) => (
                         <option key={wo} value={wo}>
                             {wo}
@@ -51,7 +54,7 @@ const ProductionSearchFilterPanel: React.FC<ProductionSearchFilterPanelProps> = 
                     ))}
                 </select>
                 <select value={filteredPartNo} onChange={(e) => setFilteredPartNo(e.target.value)}>
-                    <option value="">Wszystkie PART NO</option>
+                    <option value="">{t.common.allPartNo}</option>
                     {filterLists.partNos.map((pn) => (
                         <option key={pn} value={pn}>
                             {pn}
@@ -60,10 +63,10 @@ const ProductionSearchFilterPanel: React.FC<ProductionSearchFilterPanelProps> = 
                 </select>
             </div>
             <div className="searchFilterPanel">
-                <input type="text" placeholder="Wpisz tekst" value={searchedTerm ?? ''} onChange={(e) => setSearchedTerm(e.target.value)}/>
+                <input type="text" placeholder={t.common.enterText} value={searchedTerm ?? ''} onChange={(e) => setSearchedTerm(e.target.value)}/>
             </div>
             <div className="confirmFilterButton">
-                <button onClick={() => {setPage(1); loadProductionData()}}>Szukaj</button>
+                <button onClick={() => {setPage(1); loadProductionData()}}>{t.common.search}</button>
             </div>
         </div>
     )

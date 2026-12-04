@@ -1,4 +1,5 @@
 import React from "react";
+import { useContext } from "react";
 import SettingsUsers from "./SettingsUsers";
 import { useSettings } from "../useSettings";
 import SettingsRoles from "./SettingsRoles";
@@ -7,6 +8,7 @@ import SettingsNewUser from "./SettingsNewUser"
 import PasswordSettings from "./PasswordSettings"
 import './Settings.css'
 import { useLanguage } from "../../i18n/LanguageContext";
+import { AuthContext } from "../../auth/AuthContext";
 
 
 const Settings: React.FC = () => {
@@ -33,6 +35,7 @@ const Settings: React.FC = () => {
         handleToggleUser,
         handleToggleMenu,
         handleSubmitChanges,
+        setPasswordChangeInput,
         setFnameNewUser,
         setSnameNewUser,
         setLoginNewUser,
@@ -41,7 +44,13 @@ const Settings: React.FC = () => {
         handlePasswordChange
     } = useSettings();
 
+    const auth = useContext(AuthContext);
+    if (!auth) {
+        throw new Error("Błąd auth");
+    }
+
     const { t } = useLanguage();
+    const { isAuthenticated } = auth;
 
 
     return (
@@ -84,8 +93,8 @@ const Settings: React.FC = () => {
                     <SettingsNewUser fnameNewUser={fnameNewUser} snameNewUser={snameNewUser} loginNewUser={loginNewUser} passwordNewUser={passwordNewUser} setFnameNewUser={setFnameNewUser} setSnameNewUser={setSnameNewUser} setLoginNewUser={setLoginNewUser} setPasswordNewUser={setPasswordNewUser} handleNewUser={handleNewUser}/>
                 )}
             </div>
-            <div className="OwnPasswordChangeArea"> {/*Dodać warunek możliwości zmiany hasła czy wykrywa zalogowanie użytkownika*/}
-                <PasswordSettings newPassword={passwordChangeInput} onSubmit={handlePasswordChange}/>
+            <div className="OwnPasswordChangeArea">
+                {isAuthenticated && <PasswordSettings passwordChangeInput={passwordChangeInput} setPasswordChangeInput={setPasswordChangeInput} onSubmit={handlePasswordChange}/>}
             </div>
         </div>
     )

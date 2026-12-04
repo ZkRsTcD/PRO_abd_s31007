@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { settingsApi } from "./settingsApi";
-import type { User, Role, Menu, CreateUserPayload } from './typesSettings'
+import type { User, Role, Menu, CreateUserPayload, ChangePasswordPayload } from './typesSettings'
 
 export function useSettings() {
     const [users, setUsers] = useState<User[]>([]);
@@ -126,7 +126,7 @@ export function useSettings() {
             window.alert('Wypełnij wszystkie pola nowego użytkownika');
             return;
         }
-        if(payload.password.length < 7){
+        if(payload.password.length < 6){
             window.alert('Hasło musi być dłuższe');
             return;
         }
@@ -144,9 +144,20 @@ export function useSettings() {
         } 
     }, [loadUsers, loadRoles, loadMenu])
 
-    const handlePasswordChange = async() => {
-
-    }
+    const handlePasswordChange = useCallback(async(payload: ChangePasswordPayload) => {
+        if(payload.newPassword.length < 6){
+            window.alert("Nowe hasło musi mieć co najmniej 6 znaków");
+            return;
+        }
+        try{
+            await settingsApi.updatePassword(payload);
+            setPasswordChangeInput("");
+            window.alert("Twoje hasło zostało zmienione");
+        } catch (err) {
+            console.error("Błąd przy zmianie hasła: ", err);
+            window.alert("Nie udało się zmienić hasła (wpisz jeszcze raz obecne hasło)");
+        }
+    }, [])
 
     useEffect(() => {
         loadUsers();
@@ -179,6 +190,7 @@ export function useSettings() {
         handleToggleUser,
         handleToggleMenu,
         handleSubmitChanges,
+        setPasswordChangeInput,
         setFnameNewUser,
         setSnameNewUser,
         setLoginNewUser,

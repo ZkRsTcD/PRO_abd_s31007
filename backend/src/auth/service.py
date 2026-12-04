@@ -1,6 +1,6 @@
 from auth.repository import AuthRepository
 from auth.models import LoginRequest, LoginResponse, UserResponse, UserRecord
-from auth.security import verify_password, create_access_token, decode_access_token
+from auth.security import verify_password, create_access_token, decode_access_token, hash_password
 
 from fastapi import HTTPException
 
@@ -39,3 +39,15 @@ class AuthService:
             raise HTTPException(status_code=401, detail="Użytkownik nie istnieje")
         user = UserRecord(**raw_user)
         return UserResponse(id=user.id, fname=user.fname, sname=user.sname, login=user.login)
+
+    def update_password(self, user_id: int, current_password: str, new_password: str) -> None:
+        raw_user = self.repository.get_user_by_id(user_id)
+        if not raw_user:
+            raise HTTPException(status_code=404, detail="Użytkownik nie istnieje")
+        user = UserRecord(**raw_user)
+        if not verify_password(current_password, user.password_hash):
+            raise HTTPException(status_code=401, detail="Obecne hasło jest nieprawdziwe")
+        if current_password == new_password:
+            raise HTTPException(status_code=400, detail="Nowe hasło musi różnić się od obecnego hasła")
+        new_password_hash = hash_password(new_password)
+        self.repository.update_password_hash(user_id=user.id, password_hash=new_password_hash)
