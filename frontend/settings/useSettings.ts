@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { settingsApi } from "./settingsApi";
-import type { User, Role, Menu, CreateUserPayload, ChangePasswordPayload } from './typesSettings'
+import type { User, Role, Menu, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload } from './typesSettings'
 
 export function useSettings() {
     const [users, setUsers] = useState<User[]>([]);
@@ -29,6 +29,11 @@ export function useSettings() {
     const [passwordNewUser, setPasswordNewUser] = useState<string>('');
 
     const [passwordChangeInput, setPasswordChangeInput] = useState<string>('');
+
+    const [passwordChangeUserId, setPasswordChangeUserId] = useState<number|null>(null);
+    const [dataChangeUserId, setDataChangeUserId] = useState<number|null>(null);
+    const [selectedChangePwdUser, setSelectedChangePwdUser] = useState<User|null>(null);
+    const [selectedChangeDataUser, setSelectedChangeDataUser] = useState<User|null>(null);
     
 
     const loadUsers = useCallback(async () => {
@@ -157,7 +162,49 @@ export function useSettings() {
             console.error("Błąd przy zmianie hasła: ", err);
             window.alert("Nie udało się zmienić hasła (wpisz jeszcze raz obecne hasło)");
         }
+    }, []);
+
+    const handleSelectedUserPwdChange = useCallback(async(payload: ChangeSelectedPwdPayload) => {
+        if(payload.newPassword.length < 6){
+            window.alert("Nowe hasło musi mieć co najmniej 6 znaków");
+            return;
+        }
+        try{
+            await settingsApi.updateSelectedPassword(payload);
+            window.alert("Hasło użytkownika zostało zmienione");
+            setPasswordChangeUserId(null);
+            setDataChangeUserId(null);
+        } catch (err) {
+            console.error("Błąd przy zmianie hasła: ", err);
+            window.alert("Nie udało się zmienić hasła");
+        }
+    }, []);
+
+    const handleSelectedUserDataChange = useCallback(async(payload: ChangeSelectedDataPayload) => {
+        if(payload.newLogin.length < 3){
+            window.alert("Nowy login musi mieć co najmniej 3 znaków");
+            return;
+        }
+        if(payload.newFname.length < 3){
+            window.alert("Nowe imię musi mieć co najmniej 3 znaków");
+            return;
+        }
+        if(payload.newSname.length < 3){
+            window.alert("Nowe nazwisko musi mieć co najmniej 3 znaków");
+            return;
+        }
+        try{
+            await settingsApi.updateSelectedData(payload);
+            window.alert("Dane użytkownika zostało zmienione");
+            setDataChangeUserId(null);
+            setPasswordChangeUserId(null);
+            loadUsers();
+        } catch (err) {
+            console.error("Błąd przy zmianie danych użytkownika: ", err);
+            window.alert("Nie udało się zmienić danych użytkownika");
+        }
     }, [])
+
 
     useEffect(() => {
         loadUsers();
@@ -186,6 +233,10 @@ export function useSettings() {
         snameNewUser,
         loginNewUser,
         passwordNewUser,
+        passwordChangeUserId,
+        dataChangeUserId,
+        selectedChangePwdUser,
+        selectedChangeDataUser,
         handleSelectRole,
         handleToggleUser,
         handleToggleMenu,
@@ -196,6 +247,12 @@ export function useSettings() {
         setLoginNewUser,
         setPasswordNewUser,
         handleNewUser,
-        handlePasswordChange
+        handlePasswordChange,
+        setPasswordChangeUserId,
+        setDataChangeUserId,
+        setSelectedChangePwdUser,
+        setSelectedChangeDataUser,
+        handleSelectedUserPwdChange,
+        handleSelectedUserDataChange
     }
 }

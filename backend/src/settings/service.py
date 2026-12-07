@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse
+from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse, ChangeSelectedDataRequest
 from auth.security import hash_password
 
 
@@ -43,4 +43,7 @@ class SettingsService:
         hashed_password = hash_password(payload.password)
         created = self.repository.create_user(fname=payload.fname, sname=payload.sname, login=payload.login, password_hash=hashed_password)
         return CreatedUserResponse(**created)
+
+    def update_users_data(self, payload: ChangeSelectedDataRequest) -> None:
+        self.repository.update_users_data(payload.id, payload.newLogin, payload.newFname, payload.newSname)
 

@@ -30,4 +30,8 @@ class ChangePasswordRequest(BaseModel):
     currentPassword: str = Field(min_length=6)
     newPassword: str = Field(min_length=6)
 
+class ChangeSelectedPasswordRequest(BaseModel):
+    id: int
+    newPassword: str = Field(min_length=6)
+
     

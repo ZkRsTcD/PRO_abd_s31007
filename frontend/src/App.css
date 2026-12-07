@@ -250,3 +250,37 @@ main{
     font-size: 0.9rem;
 }
 
+
+
+.QualityDetails{
+  position: fixed;
+  border: 3px solid #241a79;
+  background-color: #3C3C3C;
+  height: 200px;
+  bottom: 15px;
+  left: 310px;
+  z-index: 4;
+
+   .DetailsHeader{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+    height: 30px;
+    border-bottom: 3px solid #241a79;
+  }
+
+  .DetailsContent{
+    flex: 1;
+    display: grid;
+    .StatusNotOk {
+      color: rgb(255, 0, 0);
+    }
+  }
+}
+
+.xButton {
+  width: 25px;
+  background-color: red;
+}
+

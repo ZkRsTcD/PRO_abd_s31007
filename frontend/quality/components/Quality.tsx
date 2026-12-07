@@ -79,7 +79,7 @@ const Quality: React.FC = () => {
                     <QualityTable qualityInspections={qualityInspections} setOpenedDetailsId={setOpenedDetailsId}/>
                 )}
             </div>
-            <div className="QualityDetails">
+            <div className="QualityDetailsContainer">
                 {openedDetailsId !== null && qualityDetails && (
                     <QualityDetailsPanel inspection={selectedInspection} details={qualityDetails} setOpenedDetailsId={setOpenedDetailsId}/>
                 )}

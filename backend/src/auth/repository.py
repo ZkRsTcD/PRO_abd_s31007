@@ -52,3 +52,5 @@ class AuthRepository:
         finally:
             cursor.close()
             connection.close()
+
+    #def is_done_by_admin()

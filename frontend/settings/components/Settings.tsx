@@ -9,6 +9,8 @@ import PasswordSettings from "./PasswordSettings"
 import './Settings.css'
 import { useLanguage } from "../../i18n/LanguageContext";
 import { AuthContext } from "../../auth/AuthContext";
+import SettingsChangeUserPwd from "./SettingsChangeUserPwd"
+import SettingsChangeUserData from "./SettingsChangeUserData"
 
 
 const Settings: React.FC = () => {
@@ -31,6 +33,10 @@ const Settings: React.FC = () => {
         snameNewUser,
         loginNewUser,
         passwordNewUser,
+        passwordChangeUserId,
+        dataChangeUserId,
+        selectedChangePwdUser,
+        selectedChangeDataUser,
         handleSelectRole,
         handleToggleUser,
         handleToggleMenu,
@@ -41,7 +47,13 @@ const Settings: React.FC = () => {
         setLoginNewUser,
         setPasswordNewUser,
         handleNewUser,
-        handlePasswordChange
+        handlePasswordChange,
+        setPasswordChangeUserId,
+        setDataChangeUserId,
+        setSelectedChangePwdUser,
+        setSelectedChangeDataUser,
+        handleSelectedUserPwdChange,
+        handleSelectedUserDataChange
     } = useSettings();
 
     const auth = useContext(AuthContext);
@@ -60,24 +72,52 @@ const Settings: React.FC = () => {
                 <label>{t.settings.userRoleLabel}</label>
                 {loadingUsers && <p>{t.settings.loadingUsers}</p>}
                 {usersError && <p>{t.common.conError}: {usersError}</p>}
-                {!loadingUsers && !usersError && (
-                    <SettingsUsers users={users} assignedusersIds={assignedusersIds} onSelect={handleToggleUser} selectedRoleId={selectedRoleId}/>     //Info o błędach i ładowaniu do przeniesienia wewnątrz samej listy
+                {!loadingUsers && !usersError && passwordChangeUserId !== null && (
+                    <SettingsChangeUserPwd 
+                        setPasswordChangeUserId={setPasswordChangeUserId} 
+                        selectedChangePwdUser={selectedChangePwdUser} 
+                        setSelectedChangePwdUser={setSelectedChangePwdUser} 
+                        handleSelectedUserPwdChange={handleSelectedUserPwdChange}/>
                 )}
-                {/* <SettingsUsers accounts={users} roleAffiliation={} passwordChange={} personalDataChange={}/> */}
+                {!loadingUsers && !usersError && dataChangeUserId !== null && (
+                    <SettingsChangeUserData
+                        setDataChangeUserId={setDataChangeUserId}
+                        selectedChangeDataUser={selectedChangeDataUser}
+                        setSelectedChangeDataUser={setSelectedChangeDataUser}
+                        handleSelectedUserDataChange={handleSelectedUserDataChange}/>
+                )}
+                {!loadingUsers && !usersError && passwordChangeUserId === null && dataChangeUserId === null && (
+                    <SettingsUsers 
+                        users={users} 
+                        assignedusersIds={assignedusersIds} 
+                        onSelect={handleToggleUser} 
+                        selectedRoleId={selectedRoleId} 
+                        setPasswordChangeUserId={setPasswordChangeUserId} 
+                        setSelectedChangePwdUser={setSelectedChangePwdUser} 
+                        setDataChangeUserId={setDataChangeUserId}
+                        setSelectedChangeDataUser={setSelectedChangeDataUser}/>
+                )}
             </div>
             <div className="RoleSettings">
                 <label>{t.settings.submitRoleLabel}</label>
                 {loadingRoles && <p>{t.settings.loadingRoles}</p>}
                 {rolesError && <p>{t.common.conError}: {rolesError}</p>}
                 {!loadingRoles && !rolesError && (
-                    <SettingsRoles roles={roles} selectedRoleId={selectedRoleId} onSelect={handleSelectRole}/>
+                    <SettingsRoles 
+                        roles={roles} 
+                        selectedRoleId={selectedRoleId} 
+                        onSelect={handleSelectRole}/>
                 )}
             </div>
             <div className="MenuSettings">
                 {loadingMenu && <p>{t.settings.loadingMenu}</p>}
                 {menuError && <p>{t.common.conError}: {menuError}</p>}
                 {!loadingMenu && !menuError && (
-                    <SettingsMenu menu={menu} permittedMenuIds={permittedMenuIds} onSelect={handleToggleMenu} selectedRoleId={selectedRoleId}/>
+                    <SettingsMenu 
+                        menu={menu} 
+                        permittedMenuIds={permittedMenuIds} 
+                        onSelect={handleToggleMenu} 
+                        selectedRoleId={selectedRoleId}/>
                 )}
             </div>
             <div className="SubmitButton">
@@ -90,11 +130,24 @@ const Settings: React.FC = () => {
                 {loadingUsers && <p>{t.settings.loadingUsers}</p>}
                 {usersError && <p>{t.common.conError}: {usersError}</p>}
                 {!loadingUsers && !usersError && (
-                    <SettingsNewUser fnameNewUser={fnameNewUser} snameNewUser={snameNewUser} loginNewUser={loginNewUser} passwordNewUser={passwordNewUser} setFnameNewUser={setFnameNewUser} setSnameNewUser={setSnameNewUser} setLoginNewUser={setLoginNewUser} setPasswordNewUser={setPasswordNewUser} handleNewUser={handleNewUser}/>
+                    <SettingsNewUser 
+                        fnameNewUser={fnameNewUser} 
+                        snameNewUser={snameNewUser} 
+                        loginNewUser={loginNewUser} 
+                        passwordNewUser={passwordNewUser} 
+                        setFnameNewUser={setFnameNewUser} 
+                        setSnameNewUser={setSnameNewUser} 
+                        setLoginNewUser={setLoginNewUser} 
+                        setPasswordNewUser={setPasswordNewUser} 
+                        handleNewUser={handleNewUser}/>
                 )}
             </div>
             <div className="OwnPasswordChangeArea">
-                {isAuthenticated && <PasswordSettings passwordChangeInput={passwordChangeInput} setPasswordChangeInput={setPasswordChangeInput} onSubmit={handlePasswordChange}/>}
+                {isAuthenticated && 
+                <PasswordSettings 
+                    passwordChangeInput={passwordChangeInput} 
+                    setPasswordChangeInput={setPasswordChangeInput} 
+                    onSubmit={handlePasswordChange}/>}
             </div>
         </div>
     )

@@ -28,7 +28,7 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
     return (
         <div className='recipeDetails'>
             <div className='detailsHeader'>
-                <label>{recipe.id}</label>
+                <label>ID: {recipe.id}</label>
                 <label>{recipe.machine_code}</label>
                 <label>{recipe.name}</label>
                 <button onClick={onSave} style={{backgroundColor: '#295338'}}>{t.recipes.recipeDetails.updateButton}</button>

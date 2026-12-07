@@ -1,6 +1,11 @@
 .Settings{
     display: grid;
     grid-template-columns: 2fr 1fr;
+    grid-gap: 20px;
+    grid-column-gap: 40px;
+    label {
+        padding-bottom: 30px;
+    }
 }
 
 .UserSettings {
@@ -29,3 +34,5 @@
         } */
     }
 }
+
+

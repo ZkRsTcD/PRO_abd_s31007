@@ -10,9 +10,13 @@ interface UsersTableProps {
     assignedusersIds: number[];
     onSelect: (userId: number) => void;
     selectedRoleId: number | null;
+    setPasswordChangeUserId: (newId: number | null) => void;
+    setDataChangeUserId: (newId: number | null) => void;
+    setSelectedChangePwdUser: (selectedUser: User) => void;
+    setSelectedChangeDataUser: (selectedUser: User) => void;
 }
 
-const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onSelect, selectedRoleId}) => {
+const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onSelect, selectedRoleId, setPasswordChangeUserId, setDataChangeUserId, setSelectedChangePwdUser, setSelectedChangeDataUser}) => {
 
     const { t } = useLanguage();
 
@@ -43,8 +47,8 @@ const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onS
                             style={{cursor: selectedRoleId === 1 ? 'not-allowed' : 'pointer'}}></input></td>
                             <td>{user.id}</td>
                             <td>{user.fname} {user.sname}</td>
-                            <td>TEMPORARY PASSWORD FIELD TEXT</td>
-                            <td></td>
+                            <td><button onClick={() => {setDataChangeUserId(null); setPasswordChangeUserId(user.id); setSelectedChangePwdUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login})}}>{t.settings.userTable.changePasswordButton}</button></td>
+                            <td><button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login})}}>{t.settings.userTable.changeUserDataButton}</button></td>
                         </tr>
                     ))
                 )}

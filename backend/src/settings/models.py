@@ -5,6 +5,7 @@ class UserListItem(BaseModel):
     id: int
     fname: str
     sname: str
+    login: str
     Role_id: int
 
 class RoleListItem(BaseModel):
@@ -43,5 +44,11 @@ class CreatedUserResponse(BaseModel):
     fname: str
     sname: str
     login: str
+
+class ChangeSelectedDataRequest(BaseModel):
+    id: int
+    newFname: str
+    newSname: str
+    newLogin: str
 
 

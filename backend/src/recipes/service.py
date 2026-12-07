@@ -22,7 +22,7 @@ class RecipeService:
         return recipe
 
     def update_recipe(self, recipe_id: int, data: RecipeDetails) -> None:
-        self.get_recipe_details(recipe_id)
+        self.get_recipe_details(recipe_id) #
         #fields_to_update = {k: v for k, v in data.items() if k not in ignored_keys}
         fields_to_update = data.model_dump()
         if not fields_to_update:

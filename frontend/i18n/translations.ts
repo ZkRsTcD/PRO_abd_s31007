@@ -19,6 +19,7 @@ export const translations = {
             noResults: 'Brak wyników',
             loading: 'Ładowanie...',
             logout: 'Wyloguj się',
+            commonError: 'Wystąpił błąd',
             allMachines: 'Wszystkie MASZYNY',
             allOperators: "Wszyscy OPERATORZY",
             allWorksNo: 'Wszystkie WORKS NO',
@@ -90,7 +91,11 @@ export const translations = {
             submitRoleLabel: 'Przycisk "Zatwierdź zmiany" pojawiający się na dole ekranu wpływa wyłącznie na wybraną rolę.',
             userTable: {
                 name: 'Nazwisko',
-                password: 'Hasło'
+                password: 'Hasło',
+                changePasswordButton: 'Zmień hasło',
+                changeUserDataButton: 'Edytuj dane',
+                changeUserPwdLabel: 'Zmień hasło użytkownika',
+                changeUserDataLabel: 'Zmień dane użytkownika'
             },
             roleTable: {
                 description: 'Opis',
@@ -133,6 +138,7 @@ export const translations = {
             noResults: 'No results',
             loading: 'Loading...',
             logout: 'Log out',
+            commonError: 'Error has occured',
             allMachines: 'All MACHINES',
             allOperators: "All OPERATORS",
             allWorksNo: 'All WORKS NO',
@@ -204,7 +210,11 @@ export const translations = {
             submitRoleLabel: 'The "Submit Changes" button that appears at the bottom of the screen only affects the selected role.',
             userTable: {
                 name: 'Name',
-                password: 'Password'
+                password: 'Password',
+                changePasswordButton: 'Change password',
+                changeUserDataButton: 'Edit data',
+                changeUserPwdLabel: 'Change password of',
+                changeUserDataLabel: 'Change data of'
             },
             roleTable: {
                 description: 'Description',

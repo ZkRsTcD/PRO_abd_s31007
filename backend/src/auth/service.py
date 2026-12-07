@@ -51,3 +51,12 @@ class AuthService:
             raise HTTPException(status_code=400, detail="Nowe hasło musi różnić się od obecnego hasła")
         new_password_hash = hash_password(new_password)
         self.repository.update_password_hash(user_id=user.id, password_hash=new_password_hash)
+
+    def update_selected_password(self, user_id: int, new_password: str) -> None:
+        raw_user = self.repository.get_user_by_id(user_id)
+        if not raw_user:
+            raise HTTPException(status_code=404, detail="Użytkownik nie istnieje")
+        user = UserRecord(**raw_user)
+        new_password_hash = hash_password(new_password)
+        self.repository.update_password_hash(user_id=user.id, password_hash=new_password_hash)
+        

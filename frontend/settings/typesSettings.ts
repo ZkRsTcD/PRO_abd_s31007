@@ -1,7 +1,8 @@
 export interface User /*Account*/ {
     id: number;
     fname: string;
-    sname: string
+    sname: string;
+    login: string;
 }
 
 export interface Role {
@@ -41,4 +42,16 @@ export interface CreateUserPayload {
 export interface ChangePasswordPayload {
     newPassword: string;
     currentPassword: string;
+}
+
+export interface ChangeSelectedPwdPayload {
+    id: number;
+    newPassword: string
+}
+
+export interface ChangeSelectedDataPayload {
+    id: number;
+    newFname: string;
+    newSname: string;
+    newLogin: string;
 }

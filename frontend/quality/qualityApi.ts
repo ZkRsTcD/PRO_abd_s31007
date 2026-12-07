@@ -30,9 +30,11 @@ export const qualityApi = {
         return data;
     },
 
-    getDetails: async (qualityId: number): Promise<QualityDetails> => {
-        const { data } = await httpClient.get<QualityDetails>(`/quality/details/${qualityId}`);
+    getDetails: async (quality_id: number): Promise<QualityDetails> => {
+        const { data } = await httpClient.get<QualityDetails>(`/quality/details/${quality_id}`);
         return data;
     }
+
+    //@router.get("/quality/details/{quality_id}")
 
 }

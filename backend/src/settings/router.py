@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Body
 
 from settings.service import SettingsService
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest
+from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
 from auth.models import UserResponse
 
 router = APIRouter()
@@ -62,3 +62,13 @@ def delete_menu_permissions(details: RoleMenuDelete):
 def create_user(payload: CreateUserRequest):
     print(payload)
     return service.create_user(payload)
+
+@router.put("/settings/change-selected-data", response_model=SuccessResponse)
+def update_users_data(payload: ChangeSelectedDataRequest):
+    try:
+        service.update_users_data(payload)
+        return SuccessResponse(message="Dane użytkownika zostały zaktualizowane")
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Błąd zapisu w bazie danych")

@@ -20,6 +20,6 @@ def get_quality_inspections(filters: FilterParameters = Depends()):
 @router.get("/quality/details/{quality_id}")
 def get_quality_details(quality_id: int):
     try:
-        return service.get_quality_details
+        return service.get_quality_details(quality_id)
     except ValueError as err:
         raise HTTPException(status_code=404, detail=str(err))

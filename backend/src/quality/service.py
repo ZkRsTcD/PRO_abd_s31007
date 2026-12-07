@@ -18,6 +18,7 @@ class QualityService:
 
     def get_quality_details(self, quality_id: int) -> dict:
         inspection = self.repository.get_by_id(quality_id)
+        #print(inspection)
         if inspection is None:
             raise ValueError(f"QualityInspection z id {quality_id} nie istnieje")
         return inspection

@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload } from "./typesSettings";
+import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload } from "./typesSettings";
 import type { AuthUser } from "../auth/typesAuth";
 
 const httpClient = axios.create({
@@ -60,5 +60,13 @@ export const settingsApi = {
             return config;
         });
         await httpClient.put('/auth/change-password', payload);
+    },
+
+    updateSelectedPassword: async (payload: ChangeSelectedPwdPayload): Promise<void> => {
+        await httpClient.put('/auth/change-selected-password', payload);
+    },
+
+    updateSelectedData: async (payload: ChangeSelectedDataPayload): Promise<void> => {
+        await httpClient.put('/settings/change-selected-data', payload);
     }
 }

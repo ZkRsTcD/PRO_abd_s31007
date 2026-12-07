@@ -14,7 +14,7 @@ class SettingsRepository:
           connection = self.get_connection()
           cursor = connection.cursor()
           try:
-                cursor.execute("SELECT id, fname, sname FROM [User]")
+                cursor.execute("SELECT id, fname, sname, login FROM [User]")
                 rows = cursor.fetchall()
                 columns = [column[0] for column in cursor.description]
                 users_list = [dict(zip(columns, row)) for row in rows]
@@ -175,6 +175,27 @@ class SettingsRepository:
                         return False
                   else:
                         return True
+            finally:
+                  cursor.close()
+                  connection.close()
+
+      def update_users_data(self, 
+            user_id: int, 
+            login: str, 
+            fname: str, 
+            sname: str) -> bool:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                  # cursor.execute("SELECT id FROM [User] WHERE id = ?", user_id)
+                  # if cursor.fetchone() is None:
+                  #       return False
+                  cursor.execute("UPDATE [User] SET fname = ?, sname = ?, login = ? WHERE id = ?", [fname, sname, login, user_id])
+                  connection.commit()
+                  return True
+            except Exception:
+                  connection.rollback()
+                  raise
             finally:
                   cursor.close()
                   connection.close()
