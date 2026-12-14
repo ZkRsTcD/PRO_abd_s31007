@@ -1,16 +1,14 @@
 import React from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { ResponsiveContainer, PieChart, Pie, Sector, Tooltip, type PieSectorShapeProps, Legend, BarChart, Bar, CartesianGrid, XAxis, YAxis } from "recharts";
+import { PieChart, Pie, Tooltip, Legend, BarChart, Bar, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { ReasonRaportItem } from "../typesStoppage";
 import { formatSecondsToTime } from "../../shared/formatters";
 
 interface StoppageReportPanelProps {
-    setIsReportOn: (isIt: boolean) => void;
     reportData: ReasonRaportItem[];
 }
 
 const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({ 
-    setIsReportOn,
     reportData
 }) => {
 
@@ -108,8 +106,8 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                 />
                                 <YAxis allowDecimals={false}/>
                                 <Tooltip 
-                                    wrapperStyle={{ maxHeight: 50, whiteSpace: "normal", zIndex: 20 }}
-                                    contentStyle={{ maxHeight: 50, whiteSpace: "normal", fontSize: 13 }}
+                                    wrapperStyle={{ maxHeight: 60, whiteSpace: "normal", zIndex: 20 }}
+                                    contentStyle={{ maxHeight: 60, whiteSpace: "normal", fontSize: 13 }}
                                     formatter={(value, _name, props) => {
                                         const reason = props?.payload?.reasonName ?? "Brak nazwy";
                                         const num = Number(value) || 0;

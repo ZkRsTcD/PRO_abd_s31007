@@ -33,7 +33,6 @@ const Stoppage: React.FC = () => {
         setPage,
         setPageSize,
         setIsReportOn,
-        setReportData,
         loadReport
     } = useStoppage();
 
@@ -98,7 +97,7 @@ const Stoppage: React.FC = () => {
                     {loading && <p>{t.common.loadingDataBase}</p>}
                     {error && <p>{t.common.conError}: {error}</p>}
                     {!loading && !error && (
-                        <StoppageReportPanel setIsReportOn={setIsReportOn} reportData={reportData}/>
+                        <StoppageReportPanel reportData={reportData}/>
                     )}
                 </div>
             )}

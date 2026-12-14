@@ -56,12 +56,34 @@ aside{
     margin-left: 30px;
     margin-right: 30px;
   }
-  button{ 
-    color: rgb(97, 97, 97);       /* temporary marking of yet unused modules */
+  /* button{ 
+    color: aliceblue;
     background-color: rgba(32, 88, 139, 0.774);
     height: 38px;
     margin-bottom: 10px;
     cursor: pointer;
+  } */
+  button,
+  a.navButton {
+    color: aliceblue;
+    background-color: rgba(32, 88, 139, 0.774);
+    height: 38px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+  }
+  .languageSwitcher{
+    display: flex;
+    margin-top: 15px;
+    button{
+      margin-left: 55px;
+    }
   }
 }
 

@@ -166,7 +166,7 @@ class StoppageRepository:
                     INNER JOIN Stops s ON p.Stops_id = s.id
                     WHERE 1=1{where_content}
                     GROUP BY s.reason
-                    ORDER BY cnt
+                    ORDER BY cnt DESC
                 """
 
                 cursor.execute(query, parameters)

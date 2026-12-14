@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { stoppageApi } from "./stoppageApi";
 import type { StoppageListItem, FilterListsData, ReasonRaportItem } from "./typesStoppage";
-import { formatDateToString, formatSecondsToTime } from "../shared/formatters";
+import { formatDateToString } from "../shared/formatters";
 
 export function useStoppage() {
     const [stoppages, setStoppages] = useState<StoppageListItem[]>([]);
@@ -131,7 +131,6 @@ export function useStoppage() {
         setPage,
         setPageSize,
         setIsReportOn,
-        setReportData,
         loadReport
     }
 
