@@ -24,8 +24,8 @@ export const translations = {
             allOperators: "Wszyscy OPERATORZY",
             allWorksNo: 'Wszystkie WORKS NO',
             allPartNo: 'Wszystkie PART NO',
-            enterText: 'Wpisz tekst'
-
+            enterText: 'Wpisz tekst',
+            showReport: 'Pokaż Raport'
         },
 
         loginScreen: {
@@ -48,7 +48,16 @@ export const translations = {
             breakTime: 'Czas postoju', 
         },
         stoppage: {
-
+            header: 'Postoje',
+            machine: 'Maszyna',
+            date: 'Data',
+            breakTime: 'Czas postoju',
+            stopReason: 'Opis postoju',
+            reportPanel: {
+                noData: 'Brak danych dla wybranych filtrów',
+                totalTime: 'Łączny czas',
+                quantity: 'Ilość',
+            }
         },
         scrap: {
 
@@ -143,8 +152,8 @@ export const translations = {
             allOperators: "All OPERATORS",
             allWorksNo: 'All WORKS NO',
             allPartNo: 'All PART NO',
-            enterText: 'Enter text'
-            
+            enterText: 'Enter text',
+            showReport: 'Show Report'
         },
 
         loginScreen: {
@@ -167,7 +176,16 @@ export const translations = {
             breakTime: 'Break Time', 
         },
         stoppage: {
-
+            header: 'Stoppage',
+            machine: 'Machine',
+            date: 'Date',
+            breakTime: 'Break Time',
+            stopReason: 'Stop Reason',
+            reportPanel: {
+                noData: 'No data for selected filters',
+                totalTime: 'Total time',
+                quantity: 'Ilość',
+            }
         },
         scrap: {
 

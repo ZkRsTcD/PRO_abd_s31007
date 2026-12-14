@@ -5,6 +5,7 @@ import Production from '../production/components/Production'
 import Alarms from '../alarms/components/Alarms'
 import LiveStatus from '../liveStatus/components/LiveStatus'
 import Quality from '../quality/components/Quality'
+import Stoppage from '../stoppage/components/Stoppage'
 import { LanguageProvider, useLanguage } from '../i18n/LanguageContext'
 import { AuthContext, AuthProvider } from '../auth/AuthContext'
 import LoginScreen from '../auth/LoginScreen'
@@ -38,7 +39,7 @@ const AppContent: React.FC = () => {
         <button className='logOutButton' onClick={() => {logout(); setCurrentModule('dashboard')}}>{t.common.logout}</button>
         <button onClick={() => setCurrentModule('liveStatus')} style={{color: 'aliceblue'}}>{t.sidebar.livestatus}</button>
         <button onClick={() => setCurrentModule('production')} style={{color: 'aliceblue'}}>{t.sidebar.production}</button>
-        <button onClick={() => setCurrentModule('stoppage')}>{t.sidebar.stoppage}</button>
+        <button onClick={() => setCurrentModule('stoppage')} style={{color: 'aliceblue'}}>{t.sidebar.stoppage}</button>
         <button onClick={() => setCurrentModule('scrap')}>{t.sidebar.scrap}</button>
         <button onClick={() => setCurrentModule('quality')} style={{color: 'aliceblue'}}>{t.sidebar.quality}</button>
         <button onClick={() => setCurrentModule('recipes')} style={{color: 'aliceblue'}}>{t.sidebar.recipes}</button>
@@ -54,6 +55,7 @@ const AppContent: React.FC = () => {
       <main>
         {currentModule === 'liveStatus' && <LiveStatus />}
         {currentModule === 'production' && <Production />}
+        {currentModule === 'stoppage' && <Stoppage />}
 
         {currentModule === 'quality' && <Quality />}
         {currentModule === 'recipes' && <Recipes />}

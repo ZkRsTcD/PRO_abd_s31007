@@ -21,7 +21,6 @@ export const qualityApi = {
                 limit: filters.limit
             }
         });
-        //console.log(data);
         return data;
     },
 
@@ -34,7 +33,5 @@ export const qualityApi = {
         const { data } = await httpClient.get<QualityDetails>(`/quality/details/${quality_id}`);
         return data;
     }
-
-    //@router.get("/quality/details/{quality_id}")
 
 }

@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from datetime import datetime
 
 class LiveStatusPanelData(BaseModel):
     id: int
@@ -22,4 +23,4 @@ class LiveStatusPanelData(BaseModel):
     efficiency: int
     iClean: bool
     iAss: bool
-    UpdatedAt: str
+    UpdatedAt: datetime

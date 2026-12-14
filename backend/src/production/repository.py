@@ -2,6 +2,8 @@ import pyodbc
 
 from database import connection_string
 
+from production.models import ProductionListItem
+
 
 class ProductionRepository:
 
@@ -16,7 +18,7 @@ class ProductionRepository:
         partNo: str | None = None,
         offset: int = 0,
         limit: int = 50
-    ) -> list[dict]:
+    ) -> list[ProductionListItem]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
@@ -64,7 +66,7 @@ class ProductionRepository:
             cursor.execute(query, parameters)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]
-            production_list = [dict(zip(columns, row)) for row in rows]
+            production_list = [ProductionListItem(**dict(zip(columns, row))) for row in rows]
             return production_list
         finally:
             cursor.close()

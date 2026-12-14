@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Body
 
 from settings.service import SettingsService
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
+from settings.models import RoleUsersUpdate, UserListItem, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
 from auth.models import UserResponse
 
 router = APIRouter()
@@ -10,20 +10,20 @@ router = APIRouter()
 service = SettingsService(SettingsRepository())
 
 
-@router.get("/settings/users")
-def get_users():
+@router.get("/settings/users", response_model=list[UserListItem])
+def get_users() -> list[UserListItem]:
     return service.get_all_users()
 
-@router.get("/settings/roles")
-def get_roles():
+@router.get("/settings/roles", response_model=list[RoleListItem])
+def get_roles() -> list[RoleListItem]:
     return service.get_all_roles()
 
 @router.get("/settings/menu/{role_id}")
 def get_permitted_menu(role_id: int):
     return service.get_permitted_menu(role_id)
 
-@router.get("/settings/menu")
-def get_menu():
+@router.get("/settings/menu", response_model=list[MenuListItem])
+def get_menu() -> list[MenuListItem]:
     return service.get_whole_menu()
 
 @router.get("/settings/assignedusers/{role_id}")

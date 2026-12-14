@@ -20,11 +20,7 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
 
 @router.post("/auth/login", response_model=LoginResponse)
 def login(payload: LoginRequest):
-    #try:
     return service.login(payload)
-        #return SuccessResponse(message="login")
-    #except Exception:
-        #raise HTTPException(status_code=500, detail="Błąd logowania")
 
 @router.get("/auth/me", response_model=UserResponse)
 def get_me(current_user: UserResponse = Depends(get_current_user)):

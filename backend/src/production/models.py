@@ -1,10 +1,11 @@
 from pydantic import BaseModel
 from typing import List
+from datetime import datetime
 
 class ProductionListItem(BaseModel):
     id: int
     machine_code: str
-    timestart: str
+    timestart: datetime
     worksorder: str
     partnum: str
     name: str   #Recipe name
@@ -13,7 +14,7 @@ class ProductionListItem(BaseModel):
     sname: str     #User sname
     timework: int
     timewait: int
-    reason: str
+    reason: str | None
 
 class FilterParameters(BaseModel):
     from_date: str | None = None

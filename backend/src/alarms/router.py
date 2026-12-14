@@ -14,6 +14,6 @@ service = AlarmsService(AlarmsRepository())
 def get_filters_data():
     return service.get_filters_data()
 
-@router.get("/alarms")
-def get_alarmReports(filters: FilterParameters = Depends()):
+@router.get("/alarms", response_model=list[AlarmListItem])
+def get_alarmReports(filters: FilterParameters = Depends()) -> list[AlarmListItem]:
     return service.get_all_alarmReports(filters)

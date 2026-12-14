@@ -3,6 +3,7 @@ export interface User /*Account*/ {
     fname: string;
     sname: string;
     login: string;
+    role_id: number;
 }
 
 export interface Role {

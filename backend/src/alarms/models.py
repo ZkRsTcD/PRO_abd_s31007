@@ -1,10 +1,11 @@
 from pydantic import BaseModel
 from typing import List 
+from datetime import datetime
 
 class AlarmListItem(BaseModel):
     id: int
     machine_code: str
-    timestart: str
+    timestart: datetime
     fname: str
     sname: str
     reason: str

@@ -6,7 +6,7 @@ class QualityService:
     def __init__(self, repository: QualityRepository):
         self.repository = repository
 
-    def get_all_inspections(self, filters: FilterParameters) -> list[dict]:
+    def get_all_inspections(self, filters: FilterParameters) -> list[QualityListItem]:
         return self.repository.get_quality(filters.from_date, filters.to_date, filters.search, filters.worksNo, filters.partNo, filters.machine, filters.offset, filters.limit)
 
     def get_filters_data(self) -> FilterListsData:

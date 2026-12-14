@@ -9,7 +9,7 @@ const httpClient = axios.create({
 export const liveStatusApi = {
 
     getLiveStatus: async (): Promise<LiveStatusPanelData[]> => {
-        const { data } = await httpClient.get<LiveStatusPanelData[]>('/live-status')
+        const { data } = await httpClient.get<LiveStatusPanelData[]>('/live-status/get-all')
         return data;
     }
 

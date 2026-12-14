@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse, ChangeSelectedDataRequest
+from settings.models import RoleUsersUpdate, UserListItem, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse, ChangeSelectedDataRequest
 from auth.security import hash_password
 
 
@@ -9,13 +9,13 @@ class SettingsService:
     def __init__(self, repository: SettingsRepository):
         self.repository = repository
 
-    def get_all_users(self) -> list[dict]:
+    def get_all_users(self) -> list[UserListItem]:
         return self.repository.get_all_users()
 
-    def get_all_roles(self) -> list[dict]:
+    def get_all_roles(self) -> list[RoleListItem]:
         return self.repository.get_all_roles()
 
-    def get_whole_menu(self) -> list[dict]:
+    def get_whole_menu(self) -> list[MenuListItem]:
         return self.repository.get_whole_menu()
 
     def get_permitted_menu(self, role_id: int) -> list[dict] | None:

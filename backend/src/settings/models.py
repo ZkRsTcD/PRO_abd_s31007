@@ -6,7 +6,7 @@ class UserListItem(BaseModel):
     fname: str
     sname: str
     login: str
-    Role_id: int
+    role_id: int
 
 class RoleListItem(BaseModel):
     id: int

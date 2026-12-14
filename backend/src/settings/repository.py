@@ -3,6 +3,8 @@ from typing import List
 
 from database import connection_string
 
+from settings.models import UserListItem, RoleListItem, MenuListItem
+
 
 class SettingsRepository:
 
@@ -10,40 +12,40 @@ class SettingsRepository:
             return pyodbc.connect(connection_string)
 
 
-      def get_all_users(self) -> list[dict]:
+      def get_all_users(self) -> list[UserListItem]:
           connection = self.get_connection()
           cursor = connection.cursor()
           try:
-                cursor.execute("SELECT id, fname, sname, login FROM [User]")
+                cursor.execute("SELECT id, fname, sname, login, role_id FROM [User]")
                 rows = cursor.fetchall()
                 columns = [column[0] for column in cursor.description]
-                users_list = [dict(zip(columns, row)) for row in rows]
+                users_list = [UserListItem(**dict(zip(columns, row))) for row in rows]
                 return users_list
           finally:
                 cursor.close()
                 connection.close()
 
-      def get_all_roles(self) -> list[dict]:
+      def get_all_roles(self) -> list[RoleListItem]:
             connection = self.get_connection()
             cursor = connection.cursor()
             try:
                   cursor.execute("SELECT r.id, r.name, (SELECT COUNT(*) FROM [User] u WHERE r.id = u.role_id) AS number_of_users FROM [Role] r")
                   rows = cursor.fetchall()
                   columns = [column[0] for column in cursor.description]
-                  roles_list = [dict(zip(columns, row)) for row in rows]
+                  roles_list = [RoleListItem(**dict(zip(columns, row))) for row in rows]
                   return roles_list
             finally:
                   cursor.close()
                   connection.close()
 
-      def get_whole_menu(self) -> list[dict]:
+      def get_whole_menu(self) -> list[MenuListItem]:
                 connection = self.get_connection()
                 cursor = connection.cursor()
                 try:
                       cursor.execute("SELECT id, title FROM Menu")
                       rows = cursor.fetchall()
                       columns = [column[0] for column in cursor.description]
-                      menu_list = [dict(zip(columns, row)) for row in rows]
+                      menu_list = [MenuListItem(**dict(zip(columns, row))) for row in rows]
                       return menu_list
                 finally:
                       cursor.close()

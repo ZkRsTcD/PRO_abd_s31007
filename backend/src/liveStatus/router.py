@@ -10,6 +10,6 @@ router = APIRouter()
 service = LiveStatusService(LiveStatusRepository())
 
 
-@router.get("/live-status")
-def get_live_status_data():
+@router.get("/live-status/get-all", response_model=list[LiveStatusPanelData])
+def get_live_status_data() -> list[LiveStatusPanelData]:
     return service.get_live_status_data()

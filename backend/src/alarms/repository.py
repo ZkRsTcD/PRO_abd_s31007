@@ -2,6 +2,8 @@ import pyodbc
 
 from database import connection_string
 
+from alarms.models import AlarmListItem
+
 class AlarmsRepository:
 
     def get_connection(self):
@@ -14,7 +16,7 @@ class AlarmsRepository:
         operator: str | None = None,
         offset: int = 0,
         limit: int = 50
-    ) -> list[dict]:
+    ) -> list[AlarmListItem]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
@@ -54,7 +56,7 @@ class AlarmsRepository:
             cursor.execute(query, parameters)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]
-            alarms_list = [dict(zip(columns, row)) for row in rows]
+            alarms_list = [AlarmListItem(**dict(zip(columns, row))) for row in rows]
             return alarms_list
         finally:
             cursor.close()

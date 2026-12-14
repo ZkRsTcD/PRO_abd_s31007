@@ -2,6 +2,8 @@ import pyodbc
 
 from database import connection_string
 
+from quality.models import QualityListItem
+
 class QualityRepository:
 
     def get_connection(self):
@@ -16,7 +18,7 @@ class QualityRepository:
         machine: str | None = None,
         offset: int = 0,
         limit: int = 50
-    ) -> list[dict]:
+    ) -> list[QualityListItem]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
@@ -36,6 +38,7 @@ class QualityRepository:
                 JOIN MachineWorkCycle p ON q.MachineWorkCycles_id = p.id
                 JOIN Machine m ON p.Machine_id = m.id
                 JOIN [User] u ON q.User_id = u.id
+                WHERE 1=1
             """
             parameters = []
 
@@ -75,7 +78,7 @@ class QualityRepository:
             cursor.execute(query, parameters)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]
-            quality_list = [dict(zip(columns, row)) for row in rows]
+            quality_list = [QualityListItem(**dict(zip(columns, row))) for row in rows]
             return quality_list
         finally:
             cursor.close()

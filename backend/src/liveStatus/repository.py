@@ -2,13 +2,15 @@ import pyodbc
 
 from database import connection_string
 
+from liveStatus.models import LiveStatusPanelData
+
 
 class LiveStatusRepository:
 
     def get_connection(self):
         return pyodbc.connect(connection_string)
 
-    def get_live_status_data(self) -> list[dict]:
+    def get_live_status_data(self) -> list[LiveStatusPanelData]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
@@ -39,7 +41,7 @@ class LiveStatusRepository:
             """)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]
-            live_status_list = [dict(zip(columns, row)) for row in rows]
+            live_status_list = [LiveStatusPanelData(**dict(zip(columns, row))) for row in rows]
             return live_status_list
         finally:
             cursor.close()

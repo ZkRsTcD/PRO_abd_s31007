@@ -1,11 +1,12 @@
 from pydantic import BaseModel
 from typing import List 
+from datetime import datetime
 
 class QualityListItem(BaseModel):
     id: int
     MachineWorkCycles_id: int
     machine_code: str           #From Machine
-    timestart: str
+    timestart: datetime
     worksorder: str             #From MachineWorkCycles
     partnum: str                #From MachineWorkCycles
     quantity: int               #From MachineWorkCycles

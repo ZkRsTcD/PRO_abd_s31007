@@ -6,6 +6,8 @@ from typing import Optional
 from database import connection_string
 #from pyodbc import .......
 
+from recipes.models import RecipeListItem
+
 
 
 class RecipeRepository:
@@ -20,7 +22,7 @@ class RecipeRepository:
         machine: str | None = None,
         offset: int = 0,
         limit: int = 50
-    ) -> list[dict]:
+    ) -> list[RecipeListItem]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
@@ -61,7 +63,7 @@ class RecipeRepository:
             cursor.execute(query, parameters)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]
-            recipes_list = [dict(zip(columns, row)) for row in rows]
+            recipes_list = [RecipeListItem(**dict(zip(columns, row))) for row in rows]
             return recipes_list
         finally:
             cursor.close()

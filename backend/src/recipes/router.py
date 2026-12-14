@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Body, Depends
 
 from recipes.service import RecipeService
 from recipes.repository import RecipeRepository
-from recipes.models import RecipeDetails, SuccessResponse, FilterParameters
+from recipes.models import RecipeDetails, SuccessResponse, FilterParameters, RecipeListItem
 
 
 router = APIRouter()
@@ -14,8 +14,8 @@ service = RecipeService(RecipeRepository())
 def get_filters_data():
     return service.get_filters_data()
 
-@router.get("/recipes")
-def get_recipes(filters: FilterParameters = Depends()):
+@router.get("/recipes", response_model=list[RecipeListItem])
+def get_recipes(filters: FilterParameters = Depends()) -> list[RecipeListItem]:
     return service.get_recipes(filters)
 
 @router.get("/recipe/details/{recipe_id}")
@@ -45,7 +45,7 @@ def delete_recipe(recipe_id: int):
     except Exception:
         raise HTTPException(status_code=500, detail="Błąd usuwania rekordu w bazie danych")
 
-@router.post("/recipes")                #Nowa receptura się pojawia dopiero po odświeżeniu. Oryginał też na chwilę znika
+@router.post("/recipes", response_model=SuccessResponse)
 def create_recipe(details: RecipeDetails):
     try:
         service.create_recipe(details)

@@ -1,7 +1,7 @@
 import datetime
 
 from recipes.repository import RecipeRepository
-from recipes.models import RecipeDetails, FilterParameters, FilterListsData
+from recipes.models import RecipeDetails, FilterParameters, FilterListsData, RecipeListItem
 
 
 #ignored_keys = {'id', 'Source', 'Machine_id', 'timestart', 'User_id', 'name'}
@@ -12,7 +12,7 @@ class RecipeService:
     def __init__(self, repository: RecipeRepository):
         self.repository = repository
 
-    def get_recipes(self, filters: FilterParameters) -> list[dict]:
+    def get_recipes(self, filters: FilterParameters) -> list[RecipeListItem]:
         return self.repository.get_recipes(filters.from_date, filters.to_date, filters.search, filters.machine, filters.offset, filters.limit)
     
     def get_recipe_details(self, recipe_id: int) -> dict:

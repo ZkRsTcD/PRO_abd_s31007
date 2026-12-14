@@ -284,3 +284,9 @@ main{
   background-color: red;
 }
 
+.Charts {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
