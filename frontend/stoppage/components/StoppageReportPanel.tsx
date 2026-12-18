@@ -1,20 +1,23 @@
 import React from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { PieChart, Pie, Tooltip, Legend, BarChart, Bar, CartesianGrid, XAxis, YAxis } from "recharts";
-import type { ReasonRaportItem } from "../typesStoppage";
+import type { ReasonRaportItem, ReportMode } from "../typesStoppage";
 import { formatSecondsToTime } from "../../shared/formatters";
 
 interface StoppageReportPanelProps {
     reportData: ReasonRaportItem[];
+    reportMode: ReportMode;
 }
 
 const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({ 
-    reportData
+    reportData, 
+    reportMode
 }) => {
 
     const { t } = useLanguage();
 
     const totalCount = reportData.reduce((acc, row) => acc + (Number(row.cnt) || 0), 0);
+    const totalWaitSum = reportData.reduce((acc, row) => acc + (Number(row.totalWait) || 0), 0);
 
     const chartData = reportData.map((row, index) => {
         const COLORS = [
@@ -28,8 +31,8 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
             "#4b5563",
             "#ad527d",
             "#65e485",
-            "#000000",
-            "#ffffff",
+            "#f677ff",
+            "#d9ff68",
         ];
         return {
             ...row, fill: COLORS[index % COLORS.length]
@@ -52,26 +55,33 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                 </tr>
                             </thead>
                             <tbody>
-                                {reportData.map(reason => (
-                                    <tr key={reason.reasonName}>
-                                        <td>{reason.reasonName}</td>
-                                        <td>{reason.cnt}</td>
-                                        <td>{reason.totalWait}</td>
-                                    </tr>
-                                ))}
+                                {reportData.map(reason => {
+                                    const cntPercent = ((reason.cnt/totalCount)*100).toFixed(1);
+                                    const waitPercent = ((reason.totalWait/totalWaitSum)*100).toFixed(1);
+                                    return (
+                                        <tr key={reason.groupBy}>
+                                            <td>{reason.groupBy}</td>
+                                            <td>{reason.cnt} ({cntPercent}%)</td>
+                                            <td>{reason.totalWait} ({waitPercent}%)</td>
+                                        </tr>
+                                    )
+                                })}
                             </tbody>
                         </table>
                     </div>
                     <div className="Charts">
-                        <div className="PieChart">
-                            <PieChart width={720} height={440}>
+                        <div className="PieQuantityChart">
+                            <PieChart 
+                                width={450} 
+                                height={440}
+                            >
                                 <Pie
                                     data={chartData}
                                     dataKey="cnt"
-                                    nameKey="reasonName"
+                                    nameKey="groupBy"
                                     cx="50%"
                                     cy="50%"
-                                    innerRadius={85}
+                                    innerRadius={60}
                                     outerRadius={155}
                                     paddingAngle={2}
                                 />
@@ -79,7 +89,7 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                     wrapperStyle={{ maxHeight: 50, whiteSpace: "normal", zIndex: 20 }}
                                     contentStyle={{ maxHeight: 50, whiteSpace: "normal", fontSize: 13 }}
                                     formatter={(value, _name, props) => {
-                                        const reason = props?.payload?.reasonName ?? "Brak nazwy";
+                                        const reason = props?.payload?.groupBy ?? "Brak nazwy";
                                         const num = Number(value) || 0;
                                         const percent = totalCount > 0 ? ((num / totalCount) * 100).toFixed(1) : "0.0";
                                         const wait = formatSecondsToTime(props?.payload?.totalWait ?? 0);
@@ -89,16 +99,16 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                 <Legend position="bottom" height={36} />
                             </PieChart>
                         </div>
-                        <div className="BarChart">
+                        <div className="BarQuantityChart">
                             <BarChart
-                                width={720}
+                                width={600}
                                 height={440}
                                 data={chartData}
                                 margin={{ top: 16, right: 24, left: 8, bottom: 24 }}
                             >
                                 <CartesianGrid strokeDasharray="3 3"/>
                                 <XAxis 
-                                    dataKey="reasonName"
+                                    dataKey="groupBy"
                                     interval={0}
                                     angle={-15}
                                     textAnchor="end"
@@ -109,7 +119,7 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                     wrapperStyle={{ maxHeight: 60, whiteSpace: "normal", zIndex: 20 }}
                                     contentStyle={{ maxHeight: 60, whiteSpace: "normal", fontSize: 13 }}
                                     formatter={(value, _name, props) => {
-                                        const reason = props?.payload?.reasonName ?? "Brak nazwy";
+                                        const reason = props?.payload?.groupBy ?? "Brak nazwy";
                                         const num = Number(value) || 0;
                                         const percent = totalCount > 0 ? ((num / totalCount) * 100).toFixed(1) : "0.0";
                                         const wait = formatSecondsToTime(props?.payload?.totalWait ?? 0);
@@ -117,6 +127,66 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
                                     }} 
                                 />
                                 <Bar dataKey="cnt" name={t.stoppage.reportPanel.quantity} fill="#3b82f6" radius={[4, 4, 0, 0]}/>
+                            </BarChart>
+                        </div>
+                        
+                        <div className="PieTimeChart">
+                            <PieChart 
+                                width={450} 
+                                height={440}
+                            >
+                                <Pie
+                                    data={chartData}
+                                    dataKey="totalWait"
+                                    nameKey="groupBy"
+                                    cx="50%"
+                                    cy="50%"
+                                    innerRadius={60}
+                                    outerRadius={155}
+                                    paddingAngle={2}
+                                />
+                                <Tooltip
+                                    wrapperStyle={{ maxHeight: 50, whiteSpace: "normal", zIndex: 20 }}
+                                    contentStyle={{ maxHeight: 50, whiteSpace: "normal", fontSize: 13 }}
+                                    formatter={(value, _name, props) => {
+                                        const reason = props?.payload?.groupBy ?? "Brak nazwy";
+                                        const num = Number(value) || 0;
+                                        const percent = totalCount > 0 ? ((num / totalCount) * 100).toFixed(1) : "0.0";
+                                        const wait = formatSecondsToTime(props?.payload?.totalWait ?? 0);
+                                        return [`${reason} — ${num} (${percent}%) | ${t.stoppage.reportPanel.totalTime}: ${wait}`];
+                                    }} 
+                                />
+                                <Legend position="bottom" height={36} />
+                            </PieChart>
+                        </div>
+                        <div className="BarTimeChart">
+                            <BarChart
+                                width={600}
+                                height={440}
+                                data={chartData}
+                                margin={{ top: 16, right: 24, left: 8, bottom: 24 }}
+                            >
+                                <CartesianGrid strokeDasharray="3 3"/>
+                                <XAxis 
+                                    dataKey="groupBy"
+                                    interval={0}
+                                    angle={-15}
+                                    textAnchor="end"
+                                    height={60}
+                                />
+                                <YAxis allowDecimals={false}/>
+                                <Tooltip 
+                                    wrapperStyle={{ maxHeight: 60, whiteSpace: "normal", zIndex: 20 }}
+                                    contentStyle={{ maxHeight: 60, whiteSpace: "normal", fontSize: 13 }}
+                                    formatter={(value, _name, props) => {
+                                        const reason = props?.payload?.groupBy ?? "Brak nazwy";
+                                        const num = Number(value) || 0;
+                                        const percent = totalCount > 0 ? ((num / totalCount) * 100).toFixed(1) : "0.0";
+                                        const wait = formatSecondsToTime(props?.payload?.totalWait ?? 0);
+                                        return [`${reason} — ${num} (${percent}%) | ${t.stoppage.reportPanel.totalTime}: ${wait}`];
+                                    }} 
+                                />
+                                <Bar dataKey="totalWait" name={t.stoppage.reportPanel.quantity} fill="#3b82f6" radius={[4, 4, 0, 0]}/>
                             </BarChart>
                         </div>
                     </div>

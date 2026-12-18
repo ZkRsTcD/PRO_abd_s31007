@@ -307,8 +307,19 @@ main{
 }
 
 .Charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-column-gap: 10px;
+  gap: 50px;
+}
+
+.ReportDataTypeButtons {
   display: flex;
   flex-direction: row;
-  gap: 50px;
+  gap: 20px;
+  padding: 30px;
+  .EnabledModeButton{
+    background-color: #241a79;
+  }
 }
 

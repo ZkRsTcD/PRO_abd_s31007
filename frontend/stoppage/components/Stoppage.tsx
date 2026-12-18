@@ -22,6 +22,7 @@ const Stoppage: React.FC = () => {
         hasMore,
         isReportOn,
         reportData,
+        reportMode,
         setFromDate,
         setToDate,
         setFilteredWorksNo,
@@ -33,6 +34,7 @@ const Stoppage: React.FC = () => {
         setPage,
         setPageSize,
         setIsReportOn,
+        setReportMode,
         loadReport
     } = useStoppage();
 
@@ -94,10 +96,33 @@ const Stoppage: React.FC = () => {
             )}
             {isReportOn && (
                 <div className="ReportPanel">
+                    <div className="ReportDataTypeButtons">
+                        <table>
+                            <thead>
+                                <tr><td>{t.stoppage.reportPanel.groupBy}:</td></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>
+                                    <button 
+                                        className={reportMode === "Reason" ? "EnabledModeButton" : "DisabledModeButton"} 
+                                        onClick={() => {setReportMode("Reason"); loadReport("Reason")}}
+                                        >{t.stoppage.reportPanel.reason}</button>
+                                    <button 
+                                        className={reportMode === "Operator" ? "EnabledModeButton" : "DisabledModeButton"} 
+                                        onClick={() => {setReportMode("Operator"); loadReport("Operator")}}
+                                        >Operator</button>
+                                    <button 
+                                        className={reportMode === "Machine" ? "EnabledModeButton" : "DisabledModeButton"} 
+                                        onClick={() => {setReportMode("Machine"); loadReport("Machine")}}
+                                        >{t.stoppage.reportPanel.machine}</button>
+                                </td></tr>  
+                            </tbody>
+                        </table>
+                    </div>
                     {loading && <p>{t.common.loadingDataBase}</p>}
                     {error && <p>{t.common.conError}: {error}</p>}
                     {!loading && !error && (
-                        <StoppageReportPanel reportData={reportData}/>
+                        <StoppageReportPanel reportData={reportData} reportMode={reportMode}/>
                     )}
                 </div>
             )}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { stoppageApi } from "./stoppageApi";
-import type { StoppageListItem, FilterListsData, ReasonRaportItem } from "./typesStoppage";
+import type { StoppageListItem, FilterListsData, ReasonRaportItem, ReportMode } from "./typesStoppage";
 import { formatDateToString } from "../shared/formatters";
 
 export function useStoppage() {
@@ -27,6 +27,8 @@ export function useStoppage() {
 
     const [isReportOn, setIsReportOn] = useState<boolean>(false);
     const [reportData, setReportData] = useState<ReasonRaportItem[]>([]);
+
+    const [reportMode, setReportMode] = useState<ReportMode>("Reason");
 
 
     const loadStoppages = useCallback(async (customOffset?: number, customLimit?: number) => {
@@ -78,7 +80,10 @@ export function useStoppage() {
         await loadStoppages(offset);
     };
 
-    const loadReport = useCallback(async () => {
+    const loadReport = useCallback(async (customMode?: ReportMode) => {
+
+        const currentMode = customMode !== undefined ? customMode : reportMode;
+
         setLoading(true);
         try{
             const data = await stoppageApi.getReasonsReport({
@@ -88,6 +93,7 @@ export function useStoppage() {
                 worksNo: filteredWorksNo ? filteredWorksNo : undefined,
                 partNo: filteredPartNo ? filteredPartNo : undefined,
                 machine: filteredMachine ? filteredMachine : undefined,
+                mode: currentMode
             })
             setReportData(data);
             setError(null);
@@ -97,7 +103,7 @@ export function useStoppage() {
         } finally {
             setLoading(false);
         }
-    }, [fromDate, toDate, searchedTerm, filteredWorksNo, filteredPartNo, filteredMachine]);
+    }, [fromDate, toDate, searchedTerm, filteredWorksNo, filteredPartNo, filteredMachine, reportMode]);
 
     useEffect(() => {
         loadStoppages();
@@ -120,6 +126,7 @@ export function useStoppage() {
         hasMore,
         isReportOn,
         reportData,
+        reportMode,
         setFromDate,
         setToDate,
         setFilteredWorksNo,
@@ -131,6 +138,7 @@ export function useStoppage() {
         setPage,
         setPageSize,
         setIsReportOn,
+        setReportMode,
         loadReport
     }
 

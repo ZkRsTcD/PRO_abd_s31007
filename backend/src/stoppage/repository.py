@@ -2,7 +2,7 @@ import pyodbc
 
 from database import connection_string
 
-from stoppage.models import StoppageListItem, ReasonReportItem
+from stoppage.models import StoppageListItem, ReasonReportItem, ReportMode
 
 class StoppageRepository:
 
@@ -52,7 +52,7 @@ class StoppageRepository:
                 parameters.append(machine)
 
             if search:
-                query += " AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR u.fname LIKE ? OR u.sname LIKE LIKE ? OR s.reason LIKE ?)"
+                query += " AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR u.fname LIKE ? OR u.sname LIKE ? OR s.reason LIKE ?)"
                 search_pattern = f"%{search}%"
                 parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
 
@@ -128,6 +128,7 @@ class StoppageRepository:
         worksNo: str | None = None,
         partNo: str | None = None,
         machine: str | None = None,
+        mode: ReportMode = "Reason"
     ) -> list[ReasonReportItem]:
             connection = self.get_connection()
             cursor = connection.cursor()
@@ -156,16 +157,26 @@ class StoppageRepository:
                     parameters.append(machine)
 
                 if search:
-                    where_content += " AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR OR s.reason LIKE ?)"
+                    where_content += " AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR s.reason LIKE ? OR u.fname LIKE ? OR u.sname LIKE ?)"
                     search_pattern = f"%{search}%"
-                    parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern])
+                    parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
+
+                groupBy = ""
+                match mode:
+                    case "Reason":
+                        groupBy = "s.reason"
+                    case "Operator":
+                        groupBy = "(u.fname + ' ' + u.sname)"
+                    case "Machine":
+                        groupBy = "m.machine_code"
 
                 query = f"""
-                    SELECT s.reason AS reasonName, COUNT(*) AS cnt, SUM(p.timewait) AS totalWait FROM MachineWorkCycle p
+                    SELECT {groupBy} AS groupBy, COUNT(*) AS cnt, SUM(p.timewait) AS totalWait FROM MachineWorkCycle p
+                    JOIN [User] u ON p.User_id = u.id
                     JOIN Machine m ON p.Machine_id = m.id
                     INNER JOIN Stops s ON p.Stops_id = s.id
                     WHERE 1=1{where_content}
-                    GROUP BY s.reason
+                    GROUP BY {groupBy.strip("()")}
                     ORDER BY cnt DESC
                 """
 

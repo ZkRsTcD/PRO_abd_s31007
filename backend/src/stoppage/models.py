@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from typing import List 
 from datetime import datetime
+from typing import Literal
 
 class StoppageListItem(BaseModel):
     id: int
@@ -28,6 +29,7 @@ class FilterListsData(BaseModel):
     partNos: List[str]
     machines: List[str]
 
+ReportMode = Literal["Reason", "Operator", "Machine"]
 class FilterReportParameters(BaseModel):
     from_date: str | None = None
     to_date: str | None = None
@@ -35,8 +37,9 @@ class FilterReportParameters(BaseModel):
     worksNo: str | None = None
     partNo: str | None = None
     machine: str | None = None
+    mode: ReportMode = "Reason"
 
 class ReasonReportItem(BaseModel):
-    reasonName: str
+    groupBy: str
     cnt: int
     totalWait: int

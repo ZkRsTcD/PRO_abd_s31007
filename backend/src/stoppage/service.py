@@ -18,5 +18,5 @@ class StoppageService:
         )
 
     def get_report_data(self, filters: FilterReportParameters) -> list[ReasonReportItem]:
-        return self.repository.get_report_data(filters.from_date, filters.to_date, filters.search, filters.worksNo, filters.partNo, filters.machine)
+        return self.repository.get_report_data(filters.from_date, filters.to_date, filters.search, filters.worksNo, filters.partNo, filters.machine, filters.mode)
         

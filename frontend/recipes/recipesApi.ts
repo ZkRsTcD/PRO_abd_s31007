@@ -7,10 +7,6 @@ const httpClient = axios.create({
 })
 
 export const recipesApi = {
-    // getAll: async (): Promise<Recipe[]> => {
-    //     const { data } = await httpClient.get<Recipe[]>('/recipes');
-    //     return data;
-    // },
 
     getDetails: async (recipeId: number): Promise<RecipeDetails> => {
         const { data } = await httpClient.get<RecipeDetails>(`/recipe/details/${recipeId}`);

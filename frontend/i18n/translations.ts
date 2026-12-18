@@ -57,6 +57,9 @@ export const translations = {
                 noData: 'Brak danych dla wybranych filtrów',
                 totalTime: 'Łączny czas',
                 quantity: 'Ilość',
+                reason: 'Opis Postoju',
+                machine: 'Maszyna',
+                groupBy: 'Grupuj po'
             }
         },
         scrap: {
@@ -184,7 +187,10 @@ export const translations = {
             reportPanel: {
                 noData: 'No data for selected filters',
                 totalTime: 'Total time',
-                quantity: 'Ilość',
+                quantity: 'Quantity',
+                reason: 'Stop Reason',
+                machine: 'Machine',
+                groupBy: 'Group by'
             }
         },
         scrap: {

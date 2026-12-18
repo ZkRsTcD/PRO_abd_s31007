@@ -43,8 +43,17 @@ const StoppageSearchFilterPanel: React.FC<StoppageSearchFilterPanelProps> = ({
 
     const { t } = useLanguage();
 
+    const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if(!isReportOn){
+            loadStoppages();
+        } else {
+            loadReport();
+        }
+    }
+
     return (
-        <div className="topPanel">
+        <form onSubmit={handleSubmit} className="topPanel">
             <div className="datePanel">
                 <input type="date" value={formatDateToString(fromDate)} onChange={(e) => setFromDate(e.target.valueAsDate)}/>
                 <input type="date" value={formatDateToString(toDate)} onChange={(e) => setToDate(e.target.valueAsDate)}/>
@@ -79,15 +88,9 @@ const StoppageSearchFilterPanel: React.FC<StoppageSearchFilterPanelProps> = ({
                 <input type="text" placeholder={t.common.enterText} value={searchedTerm ?? ''} onChange={(e) => setSearchedTerm(e.target.value)}/>
             </div>
             <div className="confirmFilterButton">
-                <button onClick={() => {
-                    if(!isReportOn){
-                        loadStoppages();
-                    } else {
-                        loadReport();
-                    }
-                }}>{t.common.search}</button>
+                <button type="submit">{t.common.search}</button>
             </div>
-        </div>
+        </form>
     )
 
 }
