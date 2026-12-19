@@ -63,7 +63,23 @@ export const translations = {
             }
         },
         scrap: {
-
+            header: 'Braki',
+            machine: 'Maszyna',
+            date: 'Data',
+            numberOfProduced: 'Wyprodukowane',
+            numberOfScrap: 'Braki',
+            scrapReason: 'Opis braku',
+            reportPanel: {
+                noData: 'Brak danych dla wybranych filtrów',
+                scrapQuantity: 'Ilość braków',
+                producedQuantity: 'Ilość wyprodukowanych',
+                reason: 'Opis Postoju',
+                machine: 'Maszyna',
+                percentPerTotal: '% z całości',
+                percentPerOperator: '% braków dla operatora',
+                percentPerMachine: '% braków dla maszyny',
+                groupBy: 'Grupuj po'
+            }
         },
         quality: {
             header: 'Jakość',
@@ -194,7 +210,23 @@ export const translations = {
             }
         },
         scrap: {
-
+            header: 'Scrap',
+            machine: 'Machine',
+            date: 'Date',
+            numberOfProduced: 'Produced',
+            numberOfScrap: 'Scrap',
+            scrapReason: 'Scrap reason',
+            reportPanel: {
+                noData: 'No data for selected filters',
+                scrapQuantity: 'Scrap quantity',
+                producedQuantity: 'Produced quantity',
+                reason: 'Scrap reason',
+                machine: 'Machine',
+                percentPerTotal: '% per total',
+                percentPerOperator: '% of scrap per operator',
+                percentPerMachine: '% of scrap per machine',
+                groupBy: 'Group by'
+            }
         },
         quality: {
             header: 'Quality',

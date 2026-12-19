@@ -18,6 +18,7 @@ from liveStatus.router import router as live_status_router
 from auth.router import router as auth_router
 from quality.router import router as quality_router
 from stoppage.router import router as stoppage_router
+from scrap.router import router as scrap_router
 
 
 app = FastAPI()
@@ -64,6 +65,7 @@ app.include_router(live_status_router, tags=["LiveStatus"])
 app.include_router(auth_router, tags=['Auth'])
 app.include_router(quality_router, tags=['Quality'])
 app.include_router(stoppage_router, tags=['Stoppage'])
+app.include_router(scrap_router, tags=['Scrap'])
 
 
 

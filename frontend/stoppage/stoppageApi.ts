@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { StoppageListItem, FilterListsData, FilterParameters, ReasonRaportItem, FilterReportParameters, ReportMode } from "./typesStoppage";
+import type { StoppageListItem, FilterListsData, FilterParameters, ReasonRaportItem, FilterReportParameters } from "./typesStoppage";
 import { z } from "zod";
 import { StoppageListItemSchema, FilterListsDataSchema, ReasonRaportItemSchema } from "./typesStoppage";
 

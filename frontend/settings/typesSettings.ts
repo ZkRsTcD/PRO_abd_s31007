@@ -1,21 +1,26 @@
-export interface User /*Account*/ {
-    id: number;
-    fname: string;
-    sname: string;
-    login: string;
-    role_id: number;
-}
+import { z } from "zod";
 
-export interface Role {
-    id: number;
-    name: string;
-    number_of_users: number;
-}
+export const UserSchema = z.object({
+    id: z.number(),
+    fname: z.string(),
+    sname: z.string(),
+    login: z.string(),
+    role_id: z.number()
+})
+export type User = z.infer<typeof UserSchema>;
 
-export interface Menu {
-    id: number;
-    title: string;
-}
+export const RoleSchema = z.object({
+    id: z.number(),
+    name: z.string(),
+    number_of_users: z.number()
+})
+export type Role = z.infer<typeof RoleSchema>;
+
+export const MenuSchema = z.object({
+    id: z.number(),
+    title: z.string()
+})
+export type Menu = z.infer<typeof MenuSchema>;
 
 export interface RoleUsersUpdate {
     roleId: number;

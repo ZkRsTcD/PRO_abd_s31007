@@ -307,11 +307,20 @@ main{
 }
 
 .Charts {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-column-gap: 10px;
-  gap: 50px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 20px;
+  td{
+    display: flex;
+    flex-direction: row;
+  }
 }
+.Charts table {
+  width: fit-content;
+  border-collapse: collapse;
+}
+
 
 .ReportDataTypeButtons {
   display: flex;

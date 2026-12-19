@@ -24,7 +24,14 @@ const SettingsMenu: React.FC<MenuTableProps> = ({ menu, permittedMenuIds, onSele
                     menu.map(m => (
                         <tr key={m.id}>
                             <td>{m.title}</td>
-                            <td><input type="checkbox" name="permitted" disabled={selectedRoleId === null} value={m.id} checked={permittedMenuIds.includes(m.id)} onChange={() => onSelect(m.id)}></input></td>
+                            <td><input 
+                                type="checkbox" 
+                                name="permitted" 
+                                disabled={selectedRoleId === null} 
+                                value={m.id} 
+                                checked={permittedMenuIds.includes(m.id)} 
+                                onChange={() => onSelect(m.id)}
+                            /></td>
                         </tr>
                     ))
                 )}

@@ -34,4 +34,9 @@ class ChangeSelectedPasswordRequest(BaseModel):
     id: int
     newPassword: str = Field(min_length=6)
 
+class MenuResponse(BaseModel):
+    id: int
+    title: str
+    page_address: str
+
     

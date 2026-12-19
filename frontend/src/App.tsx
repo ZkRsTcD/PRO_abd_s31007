@@ -16,7 +16,7 @@ import './App.css'
 const LiveStatus = lazy(() => import('../liveStatus/components/LiveStatus'));
 const Production = lazy(() => import('../production/components/Production'));
 const Stoppage = lazy(() => import('../stoppage/components/Stoppage'));
-
+const Scrap = lazy(() => import('../scrap/components/Scrap'))
 const Quality = lazy(() => import('../quality/components/Quality'));
 const Recipes = lazy(() => import('../recipes/components/Recipes'));
 const Alarms = lazy(() => import('../alarms/components/Alarms'));
@@ -53,7 +53,7 @@ const AppContent: React.FC = () => {
         <NavLink to="/livestatus" className="navButton">{t.sidebar.livestatus}</NavLink>
         <NavLink to="/production" className="navButton">{t.sidebar.production}</NavLink>
         <NavLink to="/stoppage" className="navButton">{t.sidebar.stoppage}</NavLink>
-
+        <NavLink to="/scrap" className="navButton">{t.sidebar.scrap}</NavLink>
         <NavLink to="/quality" className="navButton">{t.sidebar.quality}</NavLink>
         <NavLink to="/recipes" className="navButton">{t.sidebar.recipes}</NavLink>
         <NavLink to="/alarms" className="navButton">{t.sidebar.alarms}</NavLink>
@@ -73,7 +73,7 @@ const AppContent: React.FC = () => {
             <Route path='/livestatus' element={<LiveStatus />}/>
             <Route path='/production' element={<Production />}/>
             <Route path='/stoppage' element={<Stoppage />}/>
-
+            <Route path='/scrap' element={<Scrap />}/>
             <Route path='/quality' element={<Quality />}/>
             <Route path='/recipes' element={<Recipes />}/>
             <Route path='/alarms' element={<Alarms />}/>

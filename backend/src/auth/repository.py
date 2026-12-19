@@ -2,6 +2,7 @@ import pyodbc
 
 from typing import Optional
 from database import connection_string
+from auth.models import MenuResponse
 #from security import create_access_token, decode_access_token, verify_password
 
 
@@ -49,6 +50,26 @@ class AuthRepository:
         except Exception:
             connection.rollback()
             raise
+        finally:
+            cursor.close()
+            connection.close()
+
+    def get_users_menu(self, user_id: int) -> MenuResponse | None:
+        connection = self.get_connection()
+        cursor = connection.cursor()
+        try:
+            query = """
+                SELECT m.id, m.title, m.page_address FROM Menu m
+                JOIN Menu_Role mr ON m.id = mr.Menu_id
+                JOIN [User] u ON u.role_id = mr.Role_id
+                WHERE u.id = ?
+            """
+            cursor.execute(query, user_id)
+            row = cursor.fetchone()
+            if row is None:
+                return None
+            columns = [column[0] for column in cursor.description]
+            return MenuResponse(**dict(zip(columns, row)))
         finally:
             cursor.close()
             connection.close()

@@ -122,7 +122,7 @@ const Stoppage: React.FC = () => {
                     {loading && <p>{t.common.loadingDataBase}</p>}
                     {error && <p>{t.common.conError}: {error}</p>}
                     {!loading && !error && (
-                        <StoppageReportPanel reportData={reportData} reportMode={reportMode}/>
+                        <StoppageReportPanel reportData={reportData}/>
                     )}
                 </div>
             )}

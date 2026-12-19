@@ -14,6 +14,7 @@ class RoleListItem(BaseModel):
     number_of_users: int
 
 class MenuListItem(BaseModel):
+    id: int
     title: str
 
 class RoleUsersUpdate(BaseModel):

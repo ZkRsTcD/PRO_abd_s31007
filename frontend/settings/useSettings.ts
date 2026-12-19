@@ -78,7 +78,6 @@ export function useSettings() {
 
     const handleSelectRole = useCallback(async (roleId: number) => {
         setSelectedRoleId(roleId);
-        //console.log("test")
         try {
             const assignedUsers = await settingsApi.getAssignedUsers(roleId);
             const permittedMenu = await settingsApi.getPermittedMenu(roleId);

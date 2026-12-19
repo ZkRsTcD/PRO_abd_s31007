@@ -1,6 +1,8 @@
 import axios from "axios";
 import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload } from "./typesSettings";
 import type { AuthUser } from "../auth/typesAuth";
+import { z } from "zod"
+import { UserSchema, RoleSchema, MenuSchema } from "./typesSettings";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -9,13 +11,13 @@ const httpClient = axios.create({
 
 export const settingsApi = {
     getUsers: async (): Promise<User[]> => {
-        const { data } = await httpClient.get<User[]>('/settings/users');
-        return data;
+        const { data } = await httpClient.get('/settings/users');
+        return z.array(UserSchema).parse(data);
     },
 
     getRoles: async (): Promise<Role[]> => {
-        const { data } = await httpClient.get<Role[]>('/settings/roles');
-        return data;
+        const { data } = await httpClient.get('/settings/roles');
+        return z.array(RoleSchema).parse(data);
     },
 
     getAssignedUsers: async (roleId: number): Promise<User[]> => {
@@ -24,8 +26,8 @@ export const settingsApi = {
     },
 
     getMenu: async (): Promise<Menu[]> => {
-        const { data } = await httpClient.get<Menu[]>('/settings/menu');
-        return data;
+        const { data } = await httpClient.get('/settings/menu');
+        return z.array(MenuSchema).parse(data);
     },
 
     getPermittedMenu: async (roleId: number): Promise<Menu[]> => {

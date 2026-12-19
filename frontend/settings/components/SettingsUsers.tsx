@@ -4,9 +4,6 @@ import { useLanguage } from "../../i18n/LanguageContext";
 
 interface UsersTableProps {
     users: User[];
-    // roleAffiliation: (accountId: number) => void
-    // passwordChange: (accountId: number) => void
-    // personalDataChange: (accountId: number) => void
     assignedusersIds: number[];
     onSelect: (userId: number) => void;
     selectedRoleId: number | null;
@@ -47,8 +44,8 @@ const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onS
                             style={{cursor: selectedRoleId === 1 ? 'not-allowed' : 'pointer'}}></input></td>
                             <td>{user.id}</td>
                             <td>{user.fname} {user.sname}</td>
-                            <td><button onClick={() => {setDataChangeUserId(null); setPasswordChangeUserId(user.id); setSelectedChangePwdUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login})}}>{t.settings.userTable.changePasswordButton}</button></td>
-                            <td><button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login})}}>{t.settings.userTable.changeUserDataButton}</button></td>
+                            <td><button onClick={() => {setDataChangeUserId(null); setPasswordChangeUserId(user.id); setSelectedChangePwdUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id})}}>{t.settings.userTable.changePasswordButton}</button></td>
+                            <td><button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id})}}>{t.settings.userTable.changeUserDataButton}</button></td>
                         </tr>
                     ))
                 )}
