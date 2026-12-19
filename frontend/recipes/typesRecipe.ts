@@ -54,7 +54,7 @@ export interface RecipeDetailsForm{
     // machine_code: string;
     // timestart: string;
     // User_id: number;
-    // name: string
+    name: string
     moves: number;
     distance: number;
     airFlow: number;

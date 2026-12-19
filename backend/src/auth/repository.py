@@ -54,22 +54,34 @@ class AuthRepository:
             cursor.close()
             connection.close()
 
-    def get_users_menu(self, user_id: int) -> MenuResponse | None:
+    def get_users_menu(self, user_id: int) -> list[MenuResponse]:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
             query = """
-                SELECT m.id, m.title, m.page_address FROM Menu m
+                SELECT DISTINCT m.id, m.title, m.page_address FROM Menu m
                 JOIN Menu_Role mr ON m.id = mr.Menu_id
                 JOIN [User] u ON u.role_id = mr.Role_id
                 WHERE u.id = ?
+
+                UNION ALL
+
+                SELECT 9999, 'PERSONAL SETTINGS', '/personal-settings'
+                WHERE NOT EXISTS(
+                    SELECT 1 FROM Menu m
+                    JOIN Menu_Role mr ON m.id = mr.Menu_id
+                    JOIN [User] u ON u.role_id = mr.Role_id
+                    WHERE u.id = ? AND m.page_address = '/settings'
+                )
+                ORDER BY m.id
             """
-            cursor.execute(query, user_id)
-            row = cursor.fetchone()
-            if row is None:
-                return None
+            cursor.execute(query, [user_id, user_id])
+            rows = cursor.fetchall()
+            if not rows:
+                return []
             columns = [column[0] for column in cursor.description]
-            return MenuResponse(**dict(zip(columns, row)))
+            menu = [MenuResponse(**dict(zip(columns, tuple(row)))) for row in rows]
+            return menu
         finally:
             cursor.close()
             connection.close()

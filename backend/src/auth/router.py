@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Depends
 
 from auth.service import AuthService
 from auth.repository import AuthRepository
-from auth.models import LoginRequest, LoginResponse, SuccessResponse, UserResponse, ChangePasswordRequest, ChangeSelectedPasswordRequest
+from auth.models import LoginRequest, LoginResponse, SuccessResponse, UserResponse, MenuResponse, ChangePasswordRequest, ChangeSelectedPasswordRequest
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 router = APIRouter()
@@ -36,5 +36,9 @@ def update_password(payload: ChangePasswordRequest, current_user: UserResponse =
 def update_selected_password(payload: ChangeSelectedPasswordRequest):
     service.update_selected_password(user_id=payload.id, new_password=payload.newPassword)
     return {"message": "Hasło zostało zmienione"}
+
+@router.get("/auth/menu", response_model=list[MenuResponse])
+def get_allowed_menu(current_user: UserResponse = Depends(get_current_user)):
+    return service.get_users_menu(current_user.id)
 
     

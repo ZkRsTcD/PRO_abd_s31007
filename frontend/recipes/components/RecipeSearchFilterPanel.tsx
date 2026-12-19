@@ -1,6 +1,6 @@
 import React from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
-import type { FilterListsData } from "../types";
+import type { FilterListsData } from "../typesRecipe";
 
 interface RecipeSearchFilterPanelProps {
     fromDate: Date|null;

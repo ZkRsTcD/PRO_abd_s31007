@@ -1,5 +1,5 @@
 from auth.repository import AuthRepository
-from auth.models import LoginRequest, LoginResponse, UserResponse, UserRecord
+from auth.models import LoginRequest, LoginResponse, UserResponse, UserRecord, MenuResponse
 from auth.security import verify_password, create_access_token, decode_access_token, hash_password
 
 from fastapi import HTTPException
@@ -59,4 +59,10 @@ class AuthService:
         user = UserRecord(**raw_user)
         new_password_hash = hash_password(new_password)
         self.repository.update_password_hash(user_id=user.id, password_hash=new_password_hash)
+
+    def get_users_menu(self, user_id: int) -> list[MenuResponse]:
+        raw_user = self.repository.get_user_by_id(user_id)
+        if not raw_user:
+            raise HTTPException(status_code=404, detail="Użytkownik nie istnieje")
+        return self.repository.get_users_menu(user_id)
         

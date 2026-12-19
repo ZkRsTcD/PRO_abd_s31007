@@ -18,7 +18,7 @@ class RecipeDetails(BaseModel):
     #Machine_id: int
     #timestart: datetime
     #User_id: int
-    #name: str
+    name: str
     moves: int
     distance: int
     airFlow: int

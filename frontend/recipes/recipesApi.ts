@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Recipe, RecipeDetails, FilterParameters, FilterListsData } from './types'
+import type { Recipe, RecipeDetails, FilterParameters, FilterListsData } from './typesRecipe'
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',

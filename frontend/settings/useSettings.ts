@@ -202,6 +202,17 @@ export function useSettings() {
             console.error("Błąd przy zmianie danych użytkownika: ", err);
             window.alert("Nie udało się zmienić danych użytkownika");
         }
+    }, []);
+
+    const handleUpdateRoleDsc = useCallback(async (selectedRoleId: number, newDescription: string) => {
+        try{
+
+
+
+            loadMenu();
+        } catch {
+            
+        }
     }, [])
 
 
@@ -252,6 +263,7 @@ export function useSettings() {
         setSelectedChangePwdUser,
         setSelectedChangeDataUser,
         handleSelectedUserPwdChange,
-        handleSelectedUserDataChange
+        handleSelectedUserDataChange,
+        handleUpdateRoleDsc
     }
 }

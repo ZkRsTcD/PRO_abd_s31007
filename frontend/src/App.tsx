@@ -1,12 +1,5 @@
-import React, { useContext, lazy, Suspense, useState } from 'react'
-import { NavLink, Route, Routes, useNavigate } from 'react-router'
-//import Recipes from '../recipes/components/Recipes'
-//import Settings from '../settings/components/Settings'
-//import Production from '../production/components/Production'
-//import Alarms from '../alarms/components/Alarms'
-//import LiveStatus from '../liveStatus/components/LiveStatus'
-//import Quality from '../quality/components/Quality'
-//import Stoppage from '../stoppage/components/Stoppage'
+import React, { useContext, lazy, Suspense } from 'react'
+import { NavLink, Route, Routes, useNavigate, Navigate } from 'react-router'
 import { LanguageProvider, useLanguage } from '../i18n/LanguageContext'
 import { AuthContext, AuthProvider } from '../auth/AuthContext'
 import LoginScreen from '../auth/LoginScreen'
@@ -21,12 +14,27 @@ const Quality = lazy(() => import('../quality/components/Quality'));
 const Recipes = lazy(() => import('../recipes/components/Recipes'));
 const Alarms = lazy(() => import('../alarms/components/Alarms'));
 const Settings = lazy(() => import('../settings/components/Settings'));
+const PersonalSettings = lazy(() => import('../settings/components/PersonalSettings'));
+
+type MenuKey = keyof ReturnType<typeof useLanguage>['t']['sidebar'];
+
+
+const ROUTE_CONFIG: Record<string, { labelKey: MenuKey; element: React.ReactNode}> = {
+  '/live-status': { labelKey: 'livestatus', element: <LiveStatus /> },
+  '/production': { labelKey: 'production', element: <Production /> },
+  '/stoppage': { labelKey: 'stoppage', element: <Stoppage /> },
+  '/scrap': { labelKey: 'scrap', element: <Scrap /> },
+  '/quality': { labelKey: 'quality', element: <Quality /> },
+  '/recipes': { labelKey: 'recipes', element: <Recipes /> },
+  '/alarms': { labelKey: 'alarms', element: <Alarms /> },
+  '/settings': { labelKey: 'settings', element: <Settings /> },
+  '/personal-settings': { labelKey: 'settings', element: <PersonalSettings /> },
+};
 
 
 const AppContent: React.FC = () => {
-  //const [currentModule, setCurrentModule] = useState<string>('dashboard');
 
-  const { language, setLanguage, t } = useLanguage();
+  const { setLanguage, t } = useLanguage();
   const navigate = useNavigate();
 
   const auth = useContext(AuthContext);
@@ -34,15 +42,20 @@ const AppContent: React.FC = () => {
     throw new Error("Błąd auth");
   }
   
-  const { isAuthenticated, isInitializing, user, logout } = auth;
+  const { isAuthenticated, isInitializing, isMenuLoading, allowedMenu, user, logout } = auth;
 
-  if (isInitializing) {
+  const allowedItems = allowedMenu.map((item) => ({
+    ...item, path: item.page_address
+  })).filter((item) => item.path in ROUTE_CONFIG)
+
+  const allowedPaths = new Set(allowedItems.map((item) => item.path));
+  
+  if (isInitializing || (isAuthenticated && isMenuLoading)) {
     return <div className='authLoading'>{t.common.loading}</div>
   }
   if (!isAuthenticated) {
     return <LoginScreen/>;
   }
-
 
   return (
     <div className = "wholeAppContainer">
@@ -50,15 +63,13 @@ const AppContent: React.FC = () => {
         <h2>{user?.fname} {user?.sname}</h2>
         <button className='logOutButton' onClick={() => {logout(); navigate('/')}}>{t.common.logout}</button>
 
-        <NavLink to="/livestatus" className="navButton">{t.sidebar.livestatus}</NavLink>
-        <NavLink to="/production" className="navButton">{t.sidebar.production}</NavLink>
-        <NavLink to="/stoppage" className="navButton">{t.sidebar.stoppage}</NavLink>
-        <NavLink to="/scrap" className="navButton">{t.sidebar.scrap}</NavLink>
-        <NavLink to="/quality" className="navButton">{t.sidebar.quality}</NavLink>
-        <NavLink to="/recipes" className="navButton">{t.sidebar.recipes}</NavLink>
-        <NavLink to="/alarms" className="navButton">{t.sidebar.alarms}</NavLink>
-        <NavLink to="/settings" className="navButton">{t.sidebar.settings}</NavLink>
-        {/* To be changed for database menu version */}
+        {allowedItems.map((item) => {
+          const cfg = ROUTE_CONFIG[item.path];
+          const label = cfg ? t.sidebar[cfg.labelKey] : item.title;
+          return (
+            <NavLink key={item.id ?? item.path} to={item.path} className="navButton">{label}</NavLink>
+          );
+        })}
 
         <div className='languageSwitcher'>
           <button onClick={() => setLanguage('pl')}>PL</button>
@@ -69,16 +80,16 @@ const AppContent: React.FC = () => {
       <main>
         <Suspense fallback={<h2>{t.common.loading}</h2>}>
           <Routes>
-            <Route path='/'/>
-            <Route path='/livestatus' element={<LiveStatus />}/>
-            <Route path='/production' element={<Production />}/>
-            <Route path='/stoppage' element={<Stoppage />}/>
-            <Route path='/scrap' element={<Scrap />}/>
-            <Route path='/quality' element={<Quality />}/>
-            <Route path='/recipes' element={<Recipes />}/>
-            <Route path='/alarms' element={<Alarms />}/>
-            <Route path='/settings' element={<Settings />}/>
-            <Route path='*' />
+            <Route path='/' element={null} />
+            {Object.entries(ROUTE_CONFIG).map(([path, cfg]) => (
+              <Route 
+                key={path}
+                path={path}
+                element={allowedPaths.has(path) ? cfg.element : <Navigate to='/' replace />}
+              />
+            ))}
+
+            <Route path='*' element={<Navigate to='/' replace />} />
           </Routes>
         </Suspense>
       </main>
@@ -86,25 +97,6 @@ const AppContent: React.FC = () => {
     </div>
   )
 }
-
-{/* <button className='logOutButton' onClick={() => {logout(); setCurrentModule('dashboard')}}>{t.common.logout}</button>
-        <button onClick={() => setCurrentModule('liveStatus')}>{t.sidebar.livestatus}</button>
-        <button onClick={() => setCurrentModule('production')}>{t.sidebar.production}</button>
-        <button onClick={() => setCurrentModule('stoppage')}>{t.sidebar.stoppage}</button>
-        <button onClick={() => setCurrentModule('scrap')} style={{color: 'rgb(97, 97, 97)'}}>{t.sidebar.scrap}</button>
-        <button onClick={() => setCurrentModule('quality')}>{t.sidebar.quality}</button>
-        <button onClick={() => setCurrentModule('recipes')}>{t.sidebar.recipes}</button>
-        <button onClick={() => setCurrentModule('alarms')}>{t.sidebar.alarms}</button>
-        <button onClick={() => setCurrentModule('settings')}>{t.sidebar.settings}</button> */}
-
-{/* {currentModule === 'liveStatus' && <LiveStatus />}
-        {currentModule === 'production' && <Production />}
-        {currentModule === 'stoppage' && <Stoppage />}
-
-        {currentModule === 'quality' && <Quality />}
-        {currentModule === 'recipes' && <Recipes />}
-        {currentModule === 'alarms' && <Alarms />}
-        {currentModule === 'settings' && <Settings />} */}
 
 const App: React.FC = () => {
   return (

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import type { Role } from '../typesSettings'
 import { useLanguage } from "../../i18n/LanguageContext";
 
@@ -6,12 +6,35 @@ interface RolesTableProps {
     roles: Role[];
     selectedRoleId: number | null;
     onSelect: (roleId: number) => void;
+    handleUpdateRoleDsc: (selectedRoleId: number, newDsc: string) => void;
 }
 
-const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSelect }) => {
+const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSelect, handleUpdateRoleDsc }) => {
 
-    //console.log(roles);
     const { t } = useLanguage();
+
+    const [editedId, setEditedId] = useState<number|null>(null);
+    const [newRoleDsc, setNewRoleDsc] = useState<string>("");
+
+    const handleNewDsc = (selectedRoleId: number, newDsc: string) => {
+        if (editedId === null) {
+            window.alert(t.settings.roleTable.changeDscError);
+            return;
+        }
+        const currentRole = roles.find((r) => r.id === editedId)
+        if (!currentRole || newDsc === "" || newDsc === currentRole.name) {
+            setEditedId(null);
+            setNewRoleDsc("");
+            return;
+        }
+        if (newDsc.length < 6) {
+            window.alert(t.settings.roleTable.toShort);
+            return;
+        }
+        handleUpdateRoleDsc(selectedRoleId, newDsc);
+        setEditedId(null);
+        setNewRoleDsc("");
+    }
 
     return (
         <table>
@@ -34,9 +57,16 @@ const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSel
                         <tr key={role.id}>
                             <td><input type="radio" name="selectedRole" value={role.id} checked={selectedRoleId === role.id} onChange={() => onSelect(role.id)}></input></td>
                             <td>{role.id}</td>
-                            <td>{role.name}</td>
+                            {editedId === role.id ? (
+                                <div className="RoleChangeDscArea">
+                                    <input type="text" placeholder={role.name} onChange={(e) => setNewRoleDsc(e.target.value)}></input>
+                                    <button onClick={() => {handleNewDsc(role.id, newRoleDsc)}}>OK</button>
+                                </div>
+                            ) : (
+                                <td>{role.name}</td>
+                            )}
                             <td>{role.number_of_users}</td>
-                            <td></td>
+                            <td><button onClick={() => setEditedId(role.id)}>{t.settings.roleTable.changeName}</button></td>
                         </tr>
                     ))
                 )}

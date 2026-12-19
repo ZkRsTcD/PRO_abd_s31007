@@ -1,5 +1,5 @@
-import React from "react";
-import type { Recipe, RecipeDetails } from '../types'
+import React, { useState } from "react";
+import type { Recipe, RecipeDetails } from '../typesRecipe'
 import { recipeFields } from '../recipeFieldsConfig'
 import { useLanguage } from "../../i18n/LanguageContext";
 
@@ -8,7 +8,7 @@ interface RecipeDetailsPanelProps {
     details: RecipeDetails | null;
     onFieldChange: (key: keyof RecipeDetails, value: string) => void;
     onSave: () => void;
-    onDuplicate: () => void;
+    onDuplicate: (name: string) => void;
     onDelete: () => void;
     onClose: () => void;
 }
@@ -25,6 +25,8 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
 
     const { t } = useLanguage();
 
+    const [newRecipeName, setNewRecipeName] = useState<string>("");
+
     return (
         <div className='recipeDetails'>
             <div className='detailsHeader'>
@@ -33,8 +35,15 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
                 <label>{recipe.name}</label>
                 <button onClick={onSave} style={{backgroundColor: '#295338'}}>{t.recipes.recipeDetails.updateButton}</button>
 
-                {/* WAY OF INSERTING NEW RECIPE PROBABLY TO BE CHANGED */}
-                <button onClick={onDuplicate} style={{backgroundColor: '#293f53'}}>{t.recipes.recipeDetails.duplicateButton}</button>
+                <div className="RecipeDuplicateArea">
+                    <button onClick={() => onDuplicate(newRecipeName)} style={{backgroundColor: '#293f53'}}>{t.recipes.recipeDetails.duplicateButton}</button>
+                    <input 
+                        type="text" 
+                        placeholder={t.recipes.recipeDetails.enterNameForNewRecipe} 
+                        value={newRecipeName}
+                        onChange={(e) => setNewRecipeName(e.target.value)}
+                    />
+                </div>
 
                 <button onClick={onDelete} style={{backgroundColor: '#5c2727'}}>{t.recipes.recipeDetails.deleteButton}</button>
                 <button onClick={onClose}>{t.recipes.recipeDetails.closeButton}</button>

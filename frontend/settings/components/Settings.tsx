@@ -53,7 +53,8 @@ const Settings: React.FC = () => {
         setSelectedChangePwdUser,
         setSelectedChangeDataUser,
         handleSelectedUserPwdChange,
-        handleSelectedUserDataChange
+        handleSelectedUserDataChange,
+        handleUpdateRoleDsc
     } = useSettings();
 
     const auth = useContext(AuthContext);
@@ -106,7 +107,8 @@ const Settings: React.FC = () => {
                     <SettingsRoles 
                         roles={roles} 
                         selectedRoleId={selectedRoleId} 
-                        onSelect={handleSelectRole}/>
+                        onSelect={handleSelectRole}
+                        handleUpdateRoleDsc={handleUpdateRoleDsc}/>
                 )}
             </div>
             <div className="MenuSettings">

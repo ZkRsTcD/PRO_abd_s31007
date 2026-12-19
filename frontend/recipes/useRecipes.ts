@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { recipesApi } from "./recipesApi";
-import type { Recipe, RecipeDetails, FilterListsData } from './types'
+import type { Recipe, RecipeDetails, FilterListsData } from './typesRecipe'
 import { formatDateToString } from '../shared/formatters'
 
 function toFormData(details: RecipeDetails): RecipeDetails {
@@ -106,13 +106,18 @@ export function useRecipes() {
         }
     }
 
-    const duplicateRecipe = async () => {
+    const duplicateRecipe = async (name: string) => {
         if (openedDetailsId === null || !recipeDetails) return;
+        if (name.length < 6){
+            window.alert('Nazwa dla nowej receptury jest za krótka')
+            return;
+        }
         const confirm = window.confirm('Czy na pewno chcesz utworzyć nową recepturę na bazie wybranej?')
         if (!confirm){
             return;
         }
         try {
+            recipeDetails.name = name;
             await recipesApi.create(toFormData(recipeDetails));
             await loadRecipes();
             closeDetails();
@@ -120,23 +125,6 @@ export function useRecipes() {
             alert('Wystąpił błąd podczas tworzenia receptury')
         }
     }
-
-    // const handleSearchAndFilter = async () => {
-    //     try{
-    //         const data = await recipesApi.getFilteredRecipes({
-    //             fromDate: formatDateToString(fromDate), 
-    //             toDate: formatDateToString(toDate),
-    //             search: searchedTerm ? searchedTerm : undefined
-    //         })
-    //         setRecipes(data);
-    //         setOpenedDetailsId(null);
-    //         setError(null)
-    //     } catch (err) {
-    //         setError(err instanceof Error ? err.message : 'Błąd pobierania danych');
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // }
 
     const handlePagination = async (forward: boolean) => {
         const newPage = forward ? page + 1 : Math.max(page - 1, 1);

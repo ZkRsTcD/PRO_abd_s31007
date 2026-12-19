@@ -42,7 +42,7 @@ class RecipeService:
         fields_to_insert['Source'] = 2                              #TEMPORARY
         fields_to_insert['Machine_id'] = 1                          #TEMPORARY
         fields_to_insert['User_id'] = 1                             #TEMPORARY
-        fields_to_insert['name'] = 'InsertedSAMPLE'                 #TEMPORARY
+        #fields_to_insert['name'] = 'InsertedSAMPLE'                 #TEMPORARY
 
         return self.repository.create(fields_to_insert)
 

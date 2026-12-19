@@ -149,6 +149,12 @@ main{
     left: 310px;
     z-index: 4;
 
+    .RecipeDuplicateArea{
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+    }
+
     .detailsHeader{
       display: flex;
       flex-direction: row;

@@ -1,6 +1,6 @@
 import React from "react";
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
-import type { AuthUser } from './typesAuth'
+import type { AuthUser, MenuResponse } from './typesAuth'
 import { authApi } from "./authApi";
 
 interface AuthContextProps {
@@ -8,6 +8,8 @@ interface AuthContextProps {
     user: AuthUser | null;
     isAuthenticated: boolean;
     isInitializing: boolean;
+    isMenuLoading: boolean;
+    allowedMenu: MenuResponse[];
     login: (login: string, password: string) => Promise<void>;
     logout: () => void;
 }
@@ -31,6 +33,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isInitializing, setIsInitializing] = useState<boolean>(true);
 
+    const [allowedMenu, setAllowedMenu] = useState<MenuResponse[]>([]);
+    const [isMenuLoading, setIsMenuLoading] = useState<boolean>(false);
+
     const login = useCallback(async (userLogin: string, password: string) => {
         try {
             const data = await authApi.login(userLogin, password);
@@ -41,6 +46,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             }
             setToken(data.token);
             setUser(data.user);
+            setIsMenuLoading(true);
         } catch {
             throw new Error("INVALID_CREDENTIALS");
         }
@@ -48,6 +54,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     const logout = useCallback(() => {
         setToken(null);
+        setAllowedMenu([]);
         setUser(null);
         try {
             localStorage.removeItem(TOKEN_STORAGE_KEY);
@@ -92,12 +99,50 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     }, [token, logout])
 
+    useEffect(() => {
+        let active = true;
+        async function loadMenu() {
+            if (!token || !user) {
+                if (active) {
+                    setAllowedMenu([]);
+                    setIsMenuLoading(false);
+                }
+                return;
+            }
+            setIsMenuLoading(true);
+            try {
+                const data = await authApi.getAllowedMenu(token);
+                if (active) {
+                    setAllowedMenu(data);
+                }
+            } catch (err) {
+                console.warn("Błąd pobierania menu:", err);
+                if (active) {
+                    setAllowedMenu([]);
+                }
+            } finally {
+                if(active) {
+                    setIsMenuLoading(false);
+                }
+            }
+        }
+
+        loadMenu();
+
+        return () => {
+            active = false;
+        }
+
+    }, [token, user])
+
 
     const value: AuthContextProps = {
         token,
         user,
         isAuthenticated: Boolean(token && user),
         isInitializing,
+        isMenuLoading,
+        allowedMenu,
         login,
         logout
     }

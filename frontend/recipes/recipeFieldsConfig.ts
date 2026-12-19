@@ -1,4 +1,4 @@
-import type { RecipeDetails } from "./types";
+import type { RecipeDetails } from "./typesRecipe";
 
 export interface RecipeFieldConfig {
     key: keyof RecipeDetails;

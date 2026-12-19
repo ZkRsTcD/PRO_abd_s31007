@@ -25,7 +25,8 @@ export const translations = {
             allWorksNo: 'Wszystkie WORKS NO',
             allPartNo: 'Wszystkie PART NO',
             enterText: 'Wpisz tekst',
-            showReport: 'Pokaż Raport'
+            showReport: 'Pokaż Raport',
+            noPermissions: 'Brak uprawnień'
         },
 
         loginScreen: {
@@ -36,7 +37,8 @@ export const translations = {
         },
 
         liveStatus: {
-
+            header: 'Status Maszyn',
+            lastUpdate: 'Ostatnia aktualizacja stanu maszyn'
         },
         production: {
             header: 'Produkcja',
@@ -103,7 +105,8 @@ export const translations = {
                 deleteButton: 'Usuń recepturę',
                 closeButton: 'Zamknij',
                 modifiedBy: 'ZMODYFIKOWANE PRZEZ',
-                loadingDetails: 'Ładowanie danych receptury...'
+                loadingDetails: 'Ładowanie danych receptury...',
+                enterNameForNewRecipe: 'Wpisz nazwę nowej receptury'
             }
         },
         alarms: {
@@ -127,7 +130,10 @@ export const translations = {
             },
             roleTable: {
                 description: 'Opis',
-                numberOfUsers: 'Przypisani'
+                numberOfUsers: 'Przypisani',
+                changeName: 'Zmień opis',
+                changeDscError: 'Wystąpił błąd przy zmianie opisu roli',
+                toShort: 'Wprowadzony nowy opis dla roli jest za krótki'
             },
             newUserPanel: {
                 fnamePlaceholder: 'Imię',
@@ -172,7 +178,8 @@ export const translations = {
             allWorksNo: 'All WORKS NO',
             allPartNo: 'All PART NO',
             enterText: 'Enter text',
-            showReport: 'Show Report'
+            showReport: 'Show Report',
+            noPermissions: 'No permissions'
         },
 
         loginScreen: {
@@ -183,7 +190,8 @@ export const translations = {
         },
 
         liveStatus: {
-
+            header: 'Live Status',
+            lastUpdate: 'Last update of live status'
         },
         production: {
             header: 'Production',
@@ -250,7 +258,8 @@ export const translations = {
                 deleteButton: 'Delete recipe',
                 closeButton: 'Close',
                 modifiedBy: 'MODIFIED BY',
-                loadingDetails: 'Loading recipe details...'
+                loadingDetails: 'Loading recipe details...',
+                enterNameForNewRecipe: 'Enter name for new recipe'
             }
         },
         alarms: {
@@ -274,7 +283,10 @@ export const translations = {
             },
             roleTable: {
                 description: 'Description',
-                numberOfUsers: 'Users'
+                numberOfUsers: 'Users',
+                changeName: 'Change description',
+                changeDscError: 'An error while changing description has occured',
+                toShort: 'Entered description is too short'
             },
             newUserPanel: {
                 fnamePlaceholder: 'Name',

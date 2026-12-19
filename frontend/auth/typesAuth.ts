@@ -10,4 +10,10 @@ export interface LoginResponse {
     user: AuthUser;
 }
 
+export interface MenuResponse {
+    id: number;
+    title: string;
+    page_address: string;
+}
+
 
