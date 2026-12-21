@@ -1,13 +1,15 @@
+import { z } from "zod";
 
-export interface Recipe {
-    id: number;
-    machine_code: string;
-    timestart: string; //Dates comes through JSON as strings
-    User_id: number;
-    name: string;
-    fname: string;
-    sname: string;
-}
+export const RecipeSchema = z.object({
+    id: z.number().int(),
+    machine_code: z.string(),
+    timestart: z.string(), // JSON zwraca daty jako stringi
+    User_id: z.number().int(),
+    name: z.string(),
+    fname: z.string(),
+    sname: z.string(),
+});
+export type Recipe = z.infer<typeof RecipeSchema>;
 
 export interface RecipeDetails{
     id: number;
@@ -37,7 +39,7 @@ export interface RecipeDetails{
     carrRetDelBott: number;
     carrRetDelTop: number;
     carrAccDcc: number;
-    diameterEmpt: number; //Uwaga na to. W tabeli jest decimal, a nie int
+    diameterEmpt: number;
     diameterLoad: number;
     cuttBladeSpeed: number;
     cuttRotatSpeed: number;
@@ -76,7 +78,7 @@ export interface RecipeDetailsForm{
     carrRetDelBott: number;
     carrRetDelTop: number;
     carrAccDcc: number;
-    diameterEmpt: number; //Uwaga na to. W tabeli jest decimal, a nie int
+    diameterEmpt: number;
     diameterLoad: number;
     cuttBladeSpeed: number;
     cuttRotatSpeed: number;
@@ -96,6 +98,7 @@ export interface FilterParameters {
     limit: number;
 }
 
-export interface FilterListsData {
-    machines: string[];
-}
+export const FilterListsDataSchema = z.object({
+    machines: z.array(z.string())
+})
+export type FilterListsData = z.infer<typeof FilterListsDataSchema>;

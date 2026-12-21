@@ -7,9 +7,10 @@ interface RolesTableProps {
     selectedRoleId: number | null;
     onSelect: (roleId: number) => void;
     handleUpdateRoleDsc: (selectedRoleId: number, newDsc: string) => void;
+    handleNewRole: () => void;
 }
 
-const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSelect, handleUpdateRoleDsc }) => {
+const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSelect, handleUpdateRoleDsc, handleNewRole }) => {
 
     const { t } = useLanguage();
 
@@ -27,7 +28,7 @@ const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSel
             setNewRoleDsc("");
             return;
         }
-        if (newDsc.length < 6) {
+        if (newDsc.length < 3) {
             window.alert(t.settings.roleTable.toShort);
             return;
         }
@@ -70,6 +71,11 @@ const SettingsRoles: React.FC<RolesTableProps> = ({ roles, selectedRoleId, onSel
                         </tr>
                     ))
                 )}
+                <tr><td><button onClick={() => {
+                    const confirm = window.confirm('Czy na pewno chcesz utworzyć nową rolę?')
+                    if (!confirm) return;
+                    handleNewRole();
+                }}>+</button></td></tr>
             </tbody>
         </table>
     )

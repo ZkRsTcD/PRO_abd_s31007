@@ -1,18 +1,21 @@
-export interface QualityListItem {
-    id: number;
-    MachineWorkCycles_id: number;
-    machine_code: string;
-    timestart: string;
-    worksorder: string;
-    partnum: string;
-    quantity: number;
-    timework: number;
-    fname: string;
-    sname: string;
-    weight: number;
-    diameter: number;
-    isOk: boolean;
-}
+import { z } from "zod";
+
+export const QualityListItemSchema = z.object({
+    id: z.number().int(),
+    MachineWorkCycles_id: z.number(),
+    machine_code: z.string(),
+    timestart: z.string(),
+    worksorder: z.string(),
+    partnum: z.string(),
+    quantity: z.number(),
+    timework: z.number(),
+    fname: z.string(),
+    sname: z.string(),
+    weight: z.number(),
+    diameter: z.number(),
+    isOk: z.boolean()
+})
+export type QualityListItem = z.infer<typeof QualityListItemSchema>;
 
 export interface FilterParameters {
     fromDate?: string;
@@ -25,11 +28,12 @@ export interface FilterParameters {
     limit: number;
 }
 
-export interface FilterListsData {
-    worksNos: string[];
-    partNos: string[];
-    machines: string[];
-}
+export const FilterListsDataSchema = z.object({
+    worksNos: z.array(z.string()),
+    partNos: z.array(z.string()),
+    machines: z.array(z.string())
+})
+export type FilterListsData = z.infer<typeof FilterListsDataSchema>;
 
 export interface QualityDetails {
     fname: string;

@@ -309,4 +309,9 @@ export const translations = {
     }
 } as const;
 
-export type Translations = typeof translations.pl;
+type DeepString<T> = T extends string 
+    ? string : T extends readonly (infer U)[] 
+        ? DeepString<U>[] : T extends Record<string, unknown>
+            ? { [K in keyof T]: DeepString<T[K]> } : T;
+
+export type Translations = DeepString<typeof translations.pl>;

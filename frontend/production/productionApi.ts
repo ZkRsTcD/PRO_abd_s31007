@@ -1,5 +1,7 @@
 import axios from "axios";
+import { z } from "zod";
 import type { ProductionBatch, FilterParameters, FilterListsData } from "./typesProduction"
+import { ProductionBatchSchema, FilterListsDataSchema } from "./typesProduction";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -7,14 +9,10 @@ const httpClient = axios.create({
 })
 
 export const productionApi = {
-    // getProduction: async (): Promise<ProductionBatch[]> => {
-    //     const { data } = await httpClient.get<ProductionBatch[]>('/production');
-    //     return data;
-    // },
     
     getFilteredProduction: async (filters: FilterParameters): Promise<ProductionBatch[]> => {
         
-        const { data } = await httpClient.get<ProductionBatch[]>('/production', {
+        const { data } = await httpClient.get('/production', {
             params: {
                 from_date: filters.fromDate,
                 to_date: filters.toDate,
@@ -24,12 +22,12 @@ export const productionApi = {
                 offset: filters.offset,
                 limit: filters.limit
             }});
-        return data
+        return z.array(ProductionBatchSchema).parse(data);
     },
 
     getFilterListsData: async (): Promise<FilterListsData> => {
-        const { data } = await httpClient.get<FilterListsData>('/production/filter-data');
-        return data;
+        const { data } = await httpClient.get('/production/filter-data');
+        return FilterListsDataSchema.parse(data);
     }
 
 }

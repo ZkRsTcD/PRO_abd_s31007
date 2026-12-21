@@ -34,6 +34,8 @@ export function useSettings() {
     const [dataChangeUserId, setDataChangeUserId] = useState<number|null>(null);
     const [selectedChangePwdUser, setSelectedChangePwdUser] = useState<User|null>(null);
     const [selectedChangeDataUser, setSelectedChangeDataUser] = useState<User|null>(null);
+
+    const [whoIsLoggedId, setWhoIsLoggedId] = useState<number|null>(null);
     
 
     const loadUsers = useCallback(async () => {
@@ -108,17 +110,22 @@ export function useSettings() {
         const addedPermittedMenuIds = permittedMenuIds.filter(id => !prevPermittedMenuIds.includes(id));
         const removedPermittedMenuIds = prevPermittedMenuIds.filter(id => !permittedMenuIds.includes(id));
 
-        //console.log("test")
-        if(selectedRoleId){
-            if(addedAssignedUsersIds.length !== 0 || removedAssignedUsersIds.length !== 0){
-                await settingsApi.updateRoleUserPermissions({roleId: selectedRoleId, toAdd: addedAssignedUsersIds, toRemove: removedAssignedUsersIds});
+        try{
+            if(selectedRoleId){
+                if(addedAssignedUsersIds.length !== 0 || removedAssignedUsersIds.length !== 0){
+                    await settingsApi.updateRoleUserPermissions({roleId: selectedRoleId, toAdd: addedAssignedUsersIds, toRemove: removedAssignedUsersIds});
+                }
+                if(addedPermittedMenuIds.length !== 0){
+                    await settingsApi.createRoleMenuPermissions({roleId: selectedRoleId, toAdd: addedPermittedMenuIds});
+                }
+                if(removedPermittedMenuIds.length !== 0){
+                    await settingsApi.removeRoleMenuPermissions({roleId: selectedRoleId, toRemove: removedPermittedMenuIds});
+                }
             }
-            if(addedPermittedMenuIds.length !== 0){
-                await settingsApi.createRoleMenuPermissions({roleId: selectedRoleId, toAdd: addedPermittedMenuIds});
-            }
-            if(removedPermittedMenuIds.length !== 0){
-                await settingsApi.removeRoleMenuPermissions({roleId: selectedRoleId, toRemove: removedPermittedMenuIds});
-            }
+            window.alert("Pomyślnie zapisano zmiany");
+        } catch (err) {
+            console.error("Błąd przy zapisywaniu zmian: ", err);
+            window.alert("Nie udało się zapisać zmian");
         }
 
         loadRoles();
@@ -169,7 +176,7 @@ export function useSettings() {
             return;
         }
         try{
-            await settingsApi.updateSelectedPassword(payload);
+            await settingsApi.updateSelectedUserPassword(payload);
             window.alert("Hasło użytkownika zostało zmienione");
             setPasswordChangeUserId(null);
             setDataChangeUserId(null);
@@ -193,7 +200,7 @@ export function useSettings() {
             return;
         }
         try{
-            await settingsApi.updateSelectedData(payload);
+            await settingsApi.updateSelectedUserData(payload);
             window.alert("Dane użytkownika zostało zmienione");
             setDataChangeUserId(null);
             setPasswordChangeUserId(null);
@@ -206,12 +213,21 @@ export function useSettings() {
 
     const handleUpdateRoleDsc = useCallback(async (selectedRoleId: number, newDescription: string) => {
         try{
+            await settingsApi.updateRoleDescription({id: selectedRoleId, newName: newDescription});
+            loadRoles();
+        } catch (err) {
+            console.error("Błąd przy zmianie danych roli: ", err);
+            window.alert("Nie udało się zmienić danych roli");
+        }
+    }, [])
 
-
-
-            loadMenu();
-        } catch {
-            
+    const handleNewRole = useCallback(async () => {
+        try {
+            await settingsApi.createNewRole();
+            loadRoles();
+        } catch (err) {
+            console.error("Błąd przy tworzeniu nowej roli: ", err);
+            window.alert("Nie udało się stworzyć nowej roli");
         }
     }, [])
 
@@ -220,7 +236,24 @@ export function useSettings() {
         loadUsers();
         loadRoles();
         loadMenu();
-    }, [loadUsers, loadRoles, loadMenu])
+    }, [loadUsers, loadRoles, loadMenu]);
+
+    useEffect(() => {
+        let active = true;
+        settingsApi.getUsersId()
+            .then((id) => {
+                if (active) {
+                    setWhoIsLoggedId(id);
+                }
+            })
+            .catch((err) => {
+                console.error("Nie udało się pobrać ID użytkownika:", err);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, []);
 
 
 
@@ -247,6 +280,7 @@ export function useSettings() {
         dataChangeUserId,
         selectedChangePwdUser,
         selectedChangeDataUser,
+        whoIsLoggedId,
         handleSelectRole,
         handleToggleUser,
         handleToggleMenu,
@@ -264,6 +298,7 @@ export function useSettings() {
         setSelectedChangeDataUser,
         handleSelectedUserPwdChange,
         handleSelectedUserDataChange,
-        handleUpdateRoleDsc
+        handleUpdateRoleDsc,
+        handleNewRole
     }
 }

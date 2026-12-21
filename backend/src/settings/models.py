@@ -7,6 +7,7 @@ class UserListItem(BaseModel):
     sname: str
     login: str
     role_id: int
+    hasSettingsAccess: bool
 
 class RoleListItem(BaseModel):
     id: int
@@ -51,5 +52,9 @@ class ChangeSelectedDataRequest(BaseModel):
     newFname: str
     newSname: str
     newLogin: str
+
+class ChangeRoleDscPayload(BaseModel):
+    id: int
+    newName: str
 
 

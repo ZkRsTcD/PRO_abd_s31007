@@ -16,7 +16,19 @@ class SettingsRepository:
           connection = self.get_connection()
           cursor = connection.cursor()
           try:
-                cursor.execute("SELECT id, fname, sname, login, role_id FROM [User]")
+                cursor.execute("""
+                  SELECT u.id, u.fname, u.sname, u.login, u.role_id,
+                        CAST(CASE
+                              WHEN EXISTS(
+                              SELECT 1 FROM Menu_Role mr
+                              JOIN Menu m ON m.id = mr.Menu_id
+                              WHERE mr.Role_id = u.role_id AND m.title = 'SETTINGS'
+                        ) THEN 1
+                        Else 0
+                        END AS BIT) AS hasSettingsAccess
+                  FROM [User] u
+                  ORDER BY u.id
+                """)
                 rows = cursor.fetchall()
                 columns = [column[0] for column in cursor.description]
                 users_list = [UserListItem(**dict(zip(columns, row))) for row in rows]
@@ -29,7 +41,7 @@ class SettingsRepository:
             connection = self.get_connection()
             cursor = connection.cursor()
             try:
-                  cursor.execute("SELECT r.id, r.name, (SELECT COUNT(*) FROM [User] u WHERE r.id = u.role_id) AS number_of_users FROM [Role] r")
+                  cursor.execute("SELECT r.id, r.name, (SELECT COUNT(*) FROM [User] u WHERE r.id = u.role_id) AS number_of_users FROM [Role] r ORDER BY r.id")
                   rows = cursor.fetchall()
                   columns = [column[0] for column in cursor.description]
                   roles_list = [RoleListItem(**dict(zip(columns, row))) for row in rows]
@@ -148,7 +160,7 @@ class SettingsRepository:
             try:
                   cursor.execute("SELECT MAX(id) + 1 FROM [User]")
                   row = cursor.fetchone()
-                  new_id = row[0] if row is not None else 1                              #PO STRONIE BAZY?
+                  new_id = row[0] if row is not None else 1                              #TEMPORARY
                   cursor.execute("""
                   INSERT INTO [User] (id, fname, sname, login, password_hash, role_id)
                   OUTPUT INSERTED.id, INSERTED.fname, INSERTED.sname, INSERTED.login, INSERTED.password_hash, INSERTED.role_id
@@ -189,9 +201,6 @@ class SettingsRepository:
             connection = self.get_connection()
             cursor = connection.cursor()
             try:
-                  # cursor.execute("SELECT id FROM [User] WHERE id = ?", user_id)
-                  # if cursor.fetchone() is None:
-                  #       return False
                   cursor.execute("UPDATE [User] SET fname = ?, sname = ?, login = ? WHERE id = ?", [fname, sname, login, user_id])
                   connection.commit()
                   return True
@@ -201,6 +210,34 @@ class SettingsRepository:
             finally:
                   cursor.close()
                   connection.close()
-            
 
-                  
+      def update_role_dsc(self, role_id: int, new_dsc: str) -> bool:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                  cursor.execute("UPDATE Role SET name = ? WHERE id = ?", [new_dsc, role_id])
+                  connection.commit()
+                  return True
+            except Exception:
+                  connection.rollback()
+                  raise
+            finally:
+                  cursor.close()
+                  connection.close()
+
+      def insert_new_role(self) -> bool:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            try:
+                  cursor.execute("SELECT MAX(id) + 1 FROM Role")
+                  row = cursor.fetchone()
+                  new_id = row[0] if row is not None else 1                              #TEMPORARY
+                  cursor.execute("INSERT INTO Role VALUES (?, '_NameToBeChanged_')", new_id)
+                  connection.commit()
+                  return True
+            except Exception:
+                  connection.rollback()
+                  raise
+            finally:
+                  cursor.close()
+                  connection.close()

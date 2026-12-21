@@ -13,7 +13,7 @@ export function useAlarms() {
         operators: []
     })
 
-    const [fromDate, setFromDate] = useState<Date|null>(new Date(2000, 0, 1));
+    const [fromDate, setFromDate] = useState<Date|null>(() => {const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 7); return yesterday});
     const [toDate, setToDate] = useState<Date|null>(new Date());
     const [filteredMachine, setFilteredMachine] = useState<string>("");
     const [filteredOperator, setFilteredOperator] = useState<string>("");

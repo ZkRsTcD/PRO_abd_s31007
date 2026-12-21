@@ -25,6 +25,7 @@ class RecipeService:
         self.get_recipe_details(recipe_id) #
         #fields_to_update = {k: v for k, v in data.items() if k not in ignored_keys}
         fields_to_update = data.model_dump()
+        fields_to_update['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
         if not fields_to_update:
             raise ValueError("Brak danych do zaktualizowania")
         self.repository.update(recipe_id, fields_to_update)

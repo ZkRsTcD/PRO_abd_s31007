@@ -1,13 +1,21 @@
 import axios from "axios";
-import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload } from "./typesSettings";
+import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload, ChangeRoleDscPayload } from "./typesSettings";
 import type { AuthUser } from "../auth/typesAuth";
 import { z } from "zod"
-import { UserSchema, RoleSchema, MenuSchema } from "./typesSettings";
+import { UserSchema, RoleSchema, MenuSchema, UserResponseSchema } from "./typesSettings";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
     headers: { 'Content-Type': 'application/json' }
 })
+
+httpClient.interceptors.request.use((config) => {
+    const token = localStorage.getItem('auth_jwt_token');
+    if (token){
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
 
 export const settingsApi = {
     getUsers: async (): Promise<User[]> => {
@@ -54,21 +62,28 @@ export const settingsApi = {
     },
 
     updatePassword: async (payload: ChangePasswordPayload): Promise<void> => {
-        httpClient.interceptors.request.use((config) => {
-            const token = localStorage.getItem('auth_jwt_token');
-            if (token){
-                config.headers.Authorization = `Bearer ${token}`;
-            }
-            return config;
-        });
         await httpClient.put('/auth/change-password', payload);
     },
 
-    updateSelectedPassword: async (payload: ChangeSelectedPwdPayload): Promise<void> => {
+    updateSelectedUserPassword: async (payload: ChangeSelectedPwdPayload): Promise<void> => {
         await httpClient.put('/auth/change-selected-password', payload);
     },
 
-    updateSelectedData: async (payload: ChangeSelectedDataPayload): Promise<void> => {
+    updateSelectedUserData: async (payload: ChangeSelectedDataPayload): Promise<void> => {
         await httpClient.put('/settings/change-selected-data', payload);
+    },
+
+    updateRoleDescription: async (payload: ChangeRoleDscPayload): Promise<void> => {
+        await httpClient.put('/settings/edit-role-dsc', payload);
+    },
+
+    createNewRole: async (): Promise<void> => {
+        await httpClient.post('/settings/new-role');
+    },
+
+    getUsersId: async (): Promise<number> => {
+        const { data } = await httpClient.get('/auth/me');
+        const parsed = UserResponseSchema.parse(data);
+        return parsed.id;
     }
 }

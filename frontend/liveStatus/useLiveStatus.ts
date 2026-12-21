@@ -1,6 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
 import { liveStatusApi } from "./liveStatusApi";
-import type { LiveStatusPanelData } from "./typesLiveStatus";
+import type { LiveStatusPanelData, MachineStatus } from "./typesLiveStatus";
+
+const OFFLINE_THRESHOLD_MS = 60000; //60 seconds
+
+export function getMachineStatus(data: LiveStatusPanelData): {
+    status: MachineStatus;
+    howLongAgo: number;
+} {
+    if (!data.UpdatedAt) {
+        return { status: 'OFFLINE', howLongAgo: Infinity };
+    }
+
+    const lastUpdateMs = new Date(data.UpdatedAt).getTime();
+    const diffMs = Date.now() - lastUpdateMs;
+    const minutesAgo = Math.floor(diffMs/60000);
+
+    if (diffMs > OFFLINE_THRESHOLD_MS) {
+        return {
+            status: 'OFFLINE',
+            howLongAgo: minutesAgo
+        };
+    }
+
+    return {
+        status: 'RUNNING',
+        howLongAgo: minutesAgo
+    }
+    
+}
 
 export function useLiveStatus(enabled: boolean = true) {
     const [liveStatusData, setLiveStatusData] = useState<LiveStatusPanelData[]>([]);
@@ -10,6 +38,7 @@ export function useLiveStatus(enabled: boolean = true) {
     const [lastSync, setLastSync] = useState<Date|null>(null);
 
     const [refreshIntervalMs] = useState<number>(5000);
+    
 
     const loadData = useCallback(async (isBackground = false) => {
 

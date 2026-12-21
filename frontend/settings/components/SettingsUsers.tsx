@@ -11,9 +11,10 @@ interface UsersTableProps {
     setDataChangeUserId: (newId: number | null) => void;
     setSelectedChangePwdUser: (selectedUser: User) => void;
     setSelectedChangeDataUser: (selectedUser: User) => void;
+    whoIsLoggedId: number | null;
 }
 
-const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onSelect, selectedRoleId, setPasswordChangeUserId, setDataChangeUserId, setSelectedChangePwdUser, setSelectedChangeDataUser}) => {
+const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onSelect, selectedRoleId, setPasswordChangeUserId, setDataChangeUserId, setSelectedChangePwdUser, setSelectedChangeDataUser, whoIsLoggedId }) => {
 
     const { t } = useLanguage();
 
@@ -44,8 +45,19 @@ const SettingsUsers: React.FC<UsersTableProps> = ({ users, assignedusersIds, onS
                             style={{cursor: selectedRoleId === 1 ? 'not-allowed' : 'pointer'}}></input></td>
                             <td>{user.id}</td>
                             <td>{user.fname} {user.sname}</td>
-                            <td><button onClick={() => {setDataChangeUserId(null); setPasswordChangeUserId(user.id); setSelectedChangePwdUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id})}}>{t.settings.userTable.changePasswordButton}</button></td>
-                            <td><button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id})}}>{t.settings.userTable.changeUserDataButton}</button></td>
+                            <td>
+                                {!user.hasSettingsAccess && (
+                                    <button onClick={() => {setDataChangeUserId(null); setPasswordChangeUserId(user.id); setSelectedChangePwdUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id, hasSettingsAccess: false})}}>{t.settings.userTable.changePasswordButton}</button>
+                                )}
+                            </td>
+                            <td>
+                                {user.id === whoIsLoggedId && (
+                                    <button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id, hasSettingsAccess: false})}}>{t.settings.userTable.changeUserDataButton}</button>
+                                )}
+                                {!user.hasSettingsAccess && (
+                                    <button onClick={() => {setDataChangeUserId(user.id); setPasswordChangeUserId(null); setSelectedChangeDataUser({id: user.id, fname: user.fname, sname: user.sname, login: user.login, role_id: user.role_id, hasSettingsAccess: false})}}>{t.settings.userTable.changeUserDataButton}</button>
+                                )}
+                            </td>
                         </tr>
                     ))
                 )}

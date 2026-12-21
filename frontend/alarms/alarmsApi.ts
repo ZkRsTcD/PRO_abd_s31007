@@ -1,5 +1,7 @@
 import axios from "axios";
+import { z } from "zod";
 import type { AlarmRaport, FilterListsData, FilterParameters } from "./typesAlarms";
+import { AlarmRaportSchema, FilterListsDataSchema } from "./typesAlarms";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -9,7 +11,7 @@ const httpClient = axios.create({
 export const alarmsApi = {
 
     getFilteredAlarms: async (filters: FilterParameters): Promise<AlarmRaport[]> => {
-        const { data } = await httpClient.get<AlarmRaport[]>('/alarms', {
+        const { data } = await httpClient.get('/alarms', {
             params: {
                 from_date: filters.fromDate,
                 to_date: filters.toDate,
@@ -19,12 +21,12 @@ export const alarmsApi = {
                 limit: filters.limit
             }
         });
-        return data;
+        return z.array(AlarmRaportSchema).parse(data);
     },
 
     getFilterListsData: async (): Promise<FilterListsData> => {
-        const { data } = await httpClient.get<FilterListsData>('/alarms/filter-data');
-        return data;
+        const { data } = await httpClient.get('/alarms/filter-data');
+        return FilterListsDataSchema.parse(data);
     }
 
 }

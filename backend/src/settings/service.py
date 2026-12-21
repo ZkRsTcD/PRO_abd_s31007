@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, UserListItem, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse, ChangeSelectedDataRequest
+from settings.models import RoleUsersUpdate, ChangeRoleDscPayload, UserListItem, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, CreateUserRequest, CreatedUserResponse, ChangeSelectedDataRequest
 from auth.security import hash_password
 
 
@@ -46,4 +46,11 @@ class SettingsService:
 
     def update_users_data(self, payload: ChangeSelectedDataRequest) -> None:
         self.repository.update_users_data(payload.id, payload.newLogin, payload.newFname, payload.newSname)
+
+    def update_role_dsc(self, payload: ChangeRoleDscPayload) -> None:
+        self.repository.update_role_dsc(role_id=payload.id, new_dsc=payload.newName)
+
+    def create_role(self) -> None:
+        self.repository.insert_new_role()
+
 

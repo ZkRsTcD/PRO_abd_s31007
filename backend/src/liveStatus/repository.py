@@ -38,6 +38,7 @@ class LiveStatusRepository:
                 iAss, 
                 UpdatedAt 
                 FROM Visualization WITH (NOLOCK)
+                ORDER BY machine_code
             """)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]

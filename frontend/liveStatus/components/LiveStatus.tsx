@@ -2,7 +2,6 @@ import React from "react";
 import { useLiveStatus } from '../useLiveStatus'
 import LiveStatusPanel from './LiveStatusPanel'
 import { useLanguage } from "../../i18n/LanguageContext";
-import { formatDateToString } from "../../shared/formatters";
 
 const LiveStatus: React.FC = () => {
     const {
@@ -23,7 +22,7 @@ const LiveStatus: React.FC = () => {
             {!initialLoading && !error && (
                 <div className="LiveStatusGrid">
                     {liveStatusData.map((panel) => (
-                        <LiveStatusPanel panelData={panel} />
+                        <LiveStatusPanel panelData={panel} key={panel.id} />
                     ))}
                 </div>
             )}

@@ -5,7 +5,8 @@ export const UserSchema = z.object({
     fname: z.string(),
     sname: z.string(),
     login: z.string(),
-    role_id: z.number()
+    role_id: z.number(),
+    hasSettingsAccess: z.boolean()
 })
 export type User = z.infer<typeof UserSchema>;
 
@@ -61,3 +62,16 @@ export interface ChangeSelectedDataPayload {
     newSname: string;
     newLogin: string;
 }
+
+export interface ChangeRoleDscPayload {
+    id: number;
+    newName: string;
+}
+
+export const UserResponseSchema = z.object({
+    id: z.number(),
+    fname: z.string(),
+    sname: z.string(),
+    login: z.string(),
+})
+export type UserResponse = z.infer<typeof UserResponseSchema>;

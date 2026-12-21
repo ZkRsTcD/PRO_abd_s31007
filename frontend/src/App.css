@@ -234,18 +234,200 @@ main{
 
 .LiveStatusGrid {
   display: grid;
-
+  grid-template-columns: repeat(auto-fill, 410px);
+  gap: 49px 76px;
+  padding: 22px 48px;
 }
 
-.LiveStatusPanel {
-  background-color: #241a79;
+.LiveStatusPanel-RUNNING {
+  background-color: #3e75e4;
+}
+
+.LiveStatusPanel-OFFLINE {
+  background-color: #78252a;
+}
+
+.LiveStatusPanel-RUNNING, .LiveStatusPanel-OFFLINE {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 410px;
+  height: 265px;
+  border: 3px solid #000;
+  color: #000;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  text-align: left;
+
+  label {
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: transparent;
+  }
+
+  tr,
+  td {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+  }
+
+  div,
+  table {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .MachineLabel,
+  .NotificationTopPanel,
+  .StopTimeArea,
+  .FiltersLeftArea,
+  .TimeArea,
+  .WorksPartRecipeArea,
+  .OperatorArea,
+  .EfficiencyArea {
+    position: absolute;
+  }
+
+  .MachineLabel {
+    top: 14px;
+    left: 13px;
+    font-size: 22px;
+    line-height: 24px;
+
+    strong { font-weight: 400; }
+  }
 
   .NotificationTopPanel {
-    height: 100px;
-    width: 55px;
-    background-color: gray;
-    
+    top: 10px;
+    left: 128px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 15px;
+
+    div {
+      display: flex;
+      flex: 0 0 41px;
+      align-items: center;
+      justify-content: center;
+      width: 41px;
+      height: 41px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      background-color: #d9d9d9;
+      color: #000;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    div:nth-child(n + 6) { display: none; }
+    div.info { background-color: #00ff11; color: #fff; }
+    div.alert { background-color: #f00; color: #fff; font-size: 30px; }
   }
+
+  .StopTimeArea {
+    top: 57px;
+    left: 24px;
+    width: 94px;
+    height: 37px;
+    border: 2px solid #000;
+    background-color: #6690f2;
+    font-size: 28px;
+    line-height: 33px;
+    text-align: center;
+  }
+
+  .FiltersLeftArea {
+    top: 68px;
+    left: 236px;
+  }
+
+  .TimeArea {
+    top: 101px;
+    left: 22px;
+    width: 170px;
+
+    table + table { margin-top: 6px; }
+  }
+
+  .WorksPartRecipeArea {
+    top: 101px;
+    left: 216px;
+    width: 180px;
+
+    table + table { margin-top: 9px; }
+
+    tbody + tbody {
+      font-size: 14px;
+      line-height: 15px;
+    }
+
+    label {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .OperatorArea {
+    top: 192px;
+    left: 22px;
+    width: 180px;
+
+    label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    label:first-child {
+      margin-bottom: 4px;
+      font-size: 19px;
+      line-height: 22px;
+    }
+  }
+
+  .EfficiencyArea {
+    right: 13px;
+    bottom: 18px;
+    font-size: 19px;
+    line-height: 22px;
+  }
+
+  > label { display: none; }
+}
+
+.LiveStatusPanel-RUNNING div,
+.LiveStatusPanel-OFFLINE div {
+  display: block;
+  flex-direction: row;
+  height: auto;
+}
+
+.LiveStatusPanel-OFFLINE > label {
+  display: block;
+  position: absolute;
+  left: 22px;
+  bottom: 2px;
+  font-size: 11px;
+  line-height: 14px;
 }
 
 .LoginScreen {

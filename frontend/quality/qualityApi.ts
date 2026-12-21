@@ -1,5 +1,6 @@
 import axios from "axios";
-import type { QualityListItem, FilterParameters, FilterListsData, QualityDetails } from "./typesQuality";
+import { z } from "zod";
+import { type QualityListItem, type FilterParameters, type FilterListsData, type QualityDetails, QualityListItemSchema, FilterListsDataSchema } from "./typesQuality";
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -9,7 +10,7 @@ const httpClient = axios.create({
 export const qualityApi = {
 
     getFilteredQuality: async (filters: FilterParameters): Promise<QualityListItem[]> => {
-        const { data } = await httpClient.get<QualityListItem[]>('/quality', {
+        const { data } = await httpClient.get('/quality', {
             params: {
                 from_date: filters.fromDate,
                 to_date: filters.toDate,
@@ -21,12 +22,12 @@ export const qualityApi = {
                 limit: filters.limit
             }
         });
-        return data;
+        return z.array(QualityListItemSchema).parse(data);
     },
 
     getFilterListsData: async (): Promise<FilterListsData> => {
-        const { data } = await httpClient.get<FilterListsData>('/quality/filter-data');
-        return data;
+        const { data } = await httpClient.get('/quality/filter-data');
+        return FilterListsDataSchema.parse(data);
     },
 
     getDetails: async (quality_id: number): Promise<QualityDetails> => {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { productionApi } from "./productionApi";
-import type { ProductionBatch, FilterParameters, FilterListsData } from './typesProduction'
+import type { ProductionBatch, FilterListsData } from './typesProduction'
 import { formatSecondsToTime, formatDateToString } from '../shared/formatters'
 
 

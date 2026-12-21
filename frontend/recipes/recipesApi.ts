@@ -1,5 +1,7 @@
 import axios from 'axios';
+import { z } from "zod";
 import type { Recipe, RecipeDetails, FilterParameters, FilterListsData } from './typesRecipe'
+import { RecipeSchema, FilterListsDataSchema } from './typesRecipe';
 
 const httpClient = axios.create({
     baseURL: 'http://localhost:8080',
@@ -26,7 +28,7 @@ export const recipesApi = {
     },
 
     getFilteredRecipes: async (filters: FilterParameters): Promise<Recipe[]> => {
-        const { data } = await httpClient.get<Recipe[]>('/recipes', {
+        const { data } = await httpClient.get('/recipes', {
             params: {
                 from_date: filters.fromDate,
                 to_date: filters.toDate,
@@ -36,11 +38,11 @@ export const recipesApi = {
                 limit: filters.limit
             }
         });
-        return data;
+        return z.array(RecipeSchema).parse(data);
     },
 
     getFilterListsData: async (): Promise<FilterListsData> => {
-            const { data } = await httpClient.get<FilterListsData>('/recipes/filter-data');
-            return data;
+            const { data } = await httpClient.get('/recipes/filter-data');
+            return FilterListsDataSchema.parse(data);
         }
 };

@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Body
 
 from settings.service import SettingsService
 from settings.repository import SettingsRepository
-from settings.models import RoleUsersUpdate, UserListItem, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
+from settings.models import RoleUsersUpdate, UserListItem, ChangeRoleDscPayload, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
 from auth.models import UserResponse
 
 router = APIRouter()
@@ -68,6 +68,26 @@ def update_users_data(payload: ChangeSelectedDataRequest):
     try:
         service.update_users_data(payload)
         return SuccessResponse(message="Dane użytkownika zostały zaktualizowane")
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Błąd zapisu w bazie danych")
+
+@router.put("/settings/edit-role-dsc", response_model=SuccessResponse)
+def update_role_description(payload: ChangeRoleDscPayload):
+    try:
+        service.update_role_dsc(payload)
+        return SuccessResponse(message="Opis roli został zaktualizowany")
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Błąd zapisu w bazie danych")
+
+@router.post("/settings/new-role", response_model=SuccessResponse)
+def create_new_role():
+    try:
+        service.create_role()
+        return SuccessResponse(message="Nowa rola została utworzona")
     except ValueError as err:
         raise HTTPException(status_code=400, detail=str(err))
     except Exception:
