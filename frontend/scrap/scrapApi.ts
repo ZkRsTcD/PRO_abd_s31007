@@ -1,12 +1,7 @@
-import axios from "axios";
+import { httpClient } from "../shared/httpClient";
 import type { ScrapListItem, FilterListsData, FilterParameters, ReasonRaportItem, FilterReportParameters } from "./typesScrap";
 import { z } from "zod";
 import { ScrapListItemSchema, FilterListsDataSchema, ReasonRaportItemSchema } from "./typesScrap";
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
 
 export const scrapApi = {
 

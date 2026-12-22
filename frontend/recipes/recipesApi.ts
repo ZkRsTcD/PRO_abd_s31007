@@ -1,12 +1,7 @@
-import axios from 'axios';
+import { httpClient } from "../shared/httpClient";
 import { z } from "zod";
 import type { Recipe, RecipeDetails, FilterParameters, FilterListsData } from './typesRecipe'
 import { RecipeSchema, FilterListsDataSchema } from './typesRecipe';
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
 
 export const recipesApi = {
 

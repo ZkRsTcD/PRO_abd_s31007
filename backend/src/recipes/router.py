@@ -3,9 +3,10 @@ from fastapi import APIRouter, HTTPException, Body, Depends
 from recipes.service import RecipeService
 from recipes.repository import RecipeRepository
 from recipes.models import RecipeDetails, SuccessResponse, FilterParameters, RecipeListItem
+from auth.dependencies import require_page_access
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/recipes"))])
 
 service = RecipeService(RecipeRepository())
 

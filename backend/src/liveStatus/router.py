@@ -1,11 +1,12 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from liveStatus.service import LiveStatusService
 from liveStatus.repository import LiveStatusRepository
 from liveStatus.models import LiveStatusPanelData
+from auth.dependencies import require_page_access
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/live-status"))])
 
 service = LiveStatusService(LiveStatusRepository())
 

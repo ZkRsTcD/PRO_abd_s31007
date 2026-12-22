@@ -5,13 +5,14 @@ body{
   padding: 0;
   height: 100vh;
   width: 100vw;
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  font-family: "Inter", sans-serif;
   /* overflow: hidden; */
 }
 
 .wholeAppContainer{
   display: flex;
-  height: 100%;
+  height: 100vh;
+  overflow: hidden;
   width: 100%;
   /* overflow: hidden; */
   .languageSelection{
@@ -22,10 +23,21 @@ body{
   }
 }
 
-button{
-  background-color: rgb(32, 31, 31);
-  color: aliceblue;
-  
+button {
+    border: none;
+    border-radius: 10px;
+    background-color: #2b2b2b;
+    color: #f0f0f0;
+    font: 14px "Inter", sans-serif;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #222;
+}
+
+label {
+  font-family: "Inter", sans-serif;
 }
 
 table{
@@ -49,6 +61,8 @@ aside{
   padding: 20px;
   background-color: #333333;
   box-sizing: border-box;
+  flex-shrink: 0;
+  overflow-y: auto;
   .logOutButton {
     background-color: rgb(48, 40, 40);
     color: aliceblue;
@@ -56,13 +70,6 @@ aside{
     margin-left: 30px;
     margin-right: 30px;
   }
-  /* button{ 
-    color: aliceblue;
-    background-color: rgba(32, 88, 139, 0.774);
-    height: 38px;
-    margin-bottom: 10px;
-    cursor: pointer;
-  } */
   button,
   a.navButton {
     color: aliceblue;
@@ -82,7 +89,7 @@ aside{
     display: flex;
     margin-top: 15px;
     button{
-      margin-left: 55px;
+      margin-left: 45px;
     }
   }
 }
@@ -96,6 +103,8 @@ main{
   padding: 50px;
   box-sizing: border-box;
   min-height: 0;
+  padding: 40px 20px;
+  overflow-x: auto;
   div{
     display: flex;
     flex-direction: column;
@@ -108,35 +117,62 @@ main{
     padding-bottom: 20px;
   }
   table{
-    border-radius: 6px;
+    /* border-radius: 6px;
     overflow-y: auto;
     border-left: 1px solid #241a79;
-    border-right: 1px solid #241a79;
+    border-right: 1px solid #241a79; */
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: visible;
+    border: 0;
+    border-top: 1px solid #0756a8;
+    border-radius: 0;
+    font-size: clamp(14px, 1.1vw, 21px);
+  }
+  th, td{
+    /* padding: 6px 10px;
+    border-bottom: 1px solid #241a79;
+    border-collapse: collapse;
+    text-align: center; */
+    padding: 8px;
+    line-height: 1.2;
+    text-align: left;
+    font-weight: 400;
+    white-space: nowrap;
+    border-bottom: 1px solid #0756a8;
   }
   th{
-    position: sticky;
+    /* position: sticky;
     top: 0;
     z-index: 1;
     padding: 15px;
-    background-color: #3C3C3C;
+    background-color: #3C3C3C; */
+    text-transform: uppercase;
   }
-  td{
-    padding: 6px 10px;
-    border-bottom: 1px solid #241a79;
-    border-collapse: collapse;
-    text-align: center;
+  th:first-child,
+  td:first-child {
+    padding-left: 11px;
+    border-left: 1px solid #0756a8;
+  }
+
+  th:last-child,
+  td:last-child {
+    border-right: 1px solid #0756a8;
   }
 
 
-  input {
-    background-color: rgb(32, 31, 31);
-    color: aliceblue;
-  }
-
-  select {
-    background-color: rgb(32, 31, 31);
-    color: aliceblue;
-  }
+  input,
+    select {
+        box-sizing: border-box;
+        height: 34px;
+        border: 2px solid #fff;
+        border-radius: 0;
+        background-color: transparent;
+        color: #fff;
+        color-scheme: dark;
+        font: 16px "Inter", sans-serif;
+        padding: 0 9px;
+    }
 
 
   .recipeDetails{
@@ -209,6 +245,12 @@ main{
     align-items: center;
     gap: 50px;
     flex-wrap: wrap;
+    height: auto;
+
+    flex-shrink: 0;     
+    padding: 0 0 48px 67px;     
+    font-family: "Inter", sans-serif; 
+    padding-left: 10px;
     .datePanel {
         display: flex;
         flex-direction: row;
@@ -223,13 +265,68 @@ main{
         gap: 10px;
         flex-wrap: wrap;
     }
+    div {
+        height: auto;
+    }
+    input,
+    select {
+        box-sizing: border-box;
+        height: 34px;
+        border: 2px solid #fff;
+        border-radius: 0;
+        background-color: transparent;
+        color: #fff;
+        color-scheme: dark;
+        font: 16px "Inter", sans-serif;
+        padding: 0 9px;
+    }
+    input {
+        width: 160px;
+    }
+    .searchFilterPanel {
+      input {
+        width: 220px;
+      }
+    }
+    input::placeholder {
+        color: #fff;
+    }
+    button {
+        border: none;
+        border-radius: 10px;
+        background-color: #2b2b2b;
+        color: #f0f0f0;
+        font: 20px "Inter", sans-serif;
+        padding: 10px 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #222;
+    }
 }
 
 .PaginationPanel {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 50px;
+  gap: 12px;              
+  height: auto;              
+  flex-shrink: 0;            
+  padding-bottom: 12px;      
+  button,
+  select {
+    border: none;
+    border-radius: 10px;
+    background-color: #2b2b2b;
+    color: #f0f0f0;
+    font: 14px "Inter", sans-serif;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
 }
 
 .LiveStatusGrid {
@@ -277,6 +374,11 @@ main{
     border-collapse: collapse;
     table-layout: fixed;
     background: transparent;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-transform: none;
   }
 
   tr,
@@ -286,6 +388,12 @@ main{
     background: transparent;
     color: inherit;
     text-align: left;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-transform: none;
   }
 
   div,
@@ -335,6 +443,27 @@ main{
       color: #000;
       font-size: 13px;
       user-select: none;
+    }
+
+    .AlarmDiv {
+      background-color: red;
+      font-size: 32px;
+    }
+    .TempDiv {
+      background-color: rgb(187, 197, 44);
+      font-size: 15px;
+    }
+    .DataDiv {
+      background-color: rgb(187, 197, 44);
+      font-size: 15px;
+    }
+    .QiDiv {
+      background-color: rgb(187, 197, 44);
+      font-size: 15px;
+    }
+    .WorkDiv {
+      background-color: rgb(42, 195, 37);
+      font-size: 15px;
     }
 
     div:nth-child(n + 6) { display: none; }
@@ -490,7 +619,7 @@ main{
 }
 
 .xButton {
-  width: 25px;
+  width: 40px;
   background-color: red;
 }
 
@@ -505,8 +634,28 @@ main{
   }
 }
 .Charts table {
-  width: fit-content;
-  border-collapse: collapse;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.Charts .recharts-legend-wrapper {
+  height: auto;
+  overflow: visible;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.Charts .recharts-legend-wrapper div,
+.Charts .recharts-legend-wrapper ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 
@@ -520,3 +669,21 @@ main{
   }
 }
 
+
+
+
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+main {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+main div {
+  height: auto;
+  min-height: auto;
+}

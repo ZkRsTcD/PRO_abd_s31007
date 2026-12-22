@@ -2,6 +2,7 @@ import React from "react";
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import type { AuthUser, MenuResponse } from './typesAuth'
 import { authApi } from "./authApi";
+import { TOKEN_STORAGE_KEY } from "../shared/httpClient";
 
 interface AuthContextProps {
     token: string | null;
@@ -18,7 +19,7 @@ interface AuthProviderProps {
     children: React.ReactNode;
 }
 
-const TOKEN_STORAGE_KEY = 'auth_jwt_token';
+//const TOKEN_STORAGE_KEY = 'auth_jwt_token';
 
 export const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 

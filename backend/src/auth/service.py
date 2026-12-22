@@ -65,4 +65,7 @@ class AuthService:
         if not raw_user:
             raise HTTPException(status_code=404, detail="Użytkownik nie istnieje")
         return self.repository.get_users_menu(user_id)
+
+    def has_page_access(self, user_id: int, page_address: str) -> bool:
+        return self.repository.has_page_access(user_id, page_address)
         

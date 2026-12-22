@@ -1,11 +1,6 @@
-import axios from "axios";
+import { httpClient } from "../shared/httpClient";
 import { z } from "zod";
 import { type QualityListItem, type FilterParameters, type FilterListsData, type QualityDetails, QualityListItemSchema, FilterListsDataSchema } from "./typesQuality";
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
 
 export const qualityApi = {
 

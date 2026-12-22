@@ -86,4 +86,17 @@ class AuthRepository:
             cursor.close()
             connection.close()
 
-    #def is_done_by_admin()
+    def has_page_access(self, user_id: int, page_address: str) -> bool:
+        connection = self.get_connection()
+        cursor = connection.cursor()
+        try:
+            cursor.execute("""
+                SELECT 1 FROM Menu m
+                JOIN Menu_Role mr ON m.id = mr.Menu_id
+                JOIN [User] u ON u.role_id = mr.Role_id
+                WHERE u.id = ? AND m.page_address = ?
+            """, [user_id, page_address])
+            return cursor.fetchone() is not None
+        finally:
+            cursor.close()
+            connection.close()

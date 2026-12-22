@@ -1,5 +1,5 @@
 import React from "react";
-import type { LiveStatusPanelData, MachineStatus } from '../typesLiveStatus';
+import type { LiveStatusPanelData } from '../typesLiveStatus';
 import { getMachineStatus } from "../useLiveStatus";
 
 interface LiveStatusPanelProps {
@@ -19,11 +19,11 @@ const LiveStatusPanel: React.FC<LiveStatusPanelProps> = ({
                     <strong>{panelData.machine_code}</strong>
                 </div>
                 <div className="NotificationTopPanel">
-                    <div>TEST</div>
-                    <div>TEST</div>
-                    <div>💀</div>
-                    <div>TEST</div>
-                    <div>🤯</div>
+                    <div className={panelData.iAlarm ? "AlarmDiv" : ""}>{panelData.iAlarm && <label>!</label>}</div>
+                    <div className={panelData.iTemp ? "TempDiv" : ""}>{panelData.iTemp && <label>Temp</label>}</div>
+                    <div className={panelData.iData ? "DataDiv" : ""}>{panelData.iData && <label>Data</label>}</div>
+                    <div className={panelData.iQi ? "QiDiv" : ""}>{panelData.iQi && <label>Qi</label>}</div>
+                    <div className={panelData.iWork ? "WorkDiv" : ""}>{panelData.iWork && <label>Qi</label>}</div>
                     
                 </div>
             </div>

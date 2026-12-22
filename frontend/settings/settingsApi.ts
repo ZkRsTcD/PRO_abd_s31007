@@ -1,21 +1,8 @@
-import axios from "axios";
 import type { User, Role, Menu, RoleUsersUpdate, RoleMenuCreate, RoleMenuDelete, CreateUserPayload, ChangePasswordPayload, ChangeSelectedPwdPayload, ChangeSelectedDataPayload, ChangeRoleDscPayload } from "./typesSettings";
 import type { AuthUser } from "../auth/typesAuth";
 import { z } from "zod"
 import { UserSchema, RoleSchema, MenuSchema, UserResponseSchema } from "./typesSettings";
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
-
-httpClient.interceptors.request.use((config) => {
-    const token = localStorage.getItem('auth_jwt_token');
-    if (token){
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-});
+import { httpClient } from "../shared/httpClient";
 
 export const settingsApi = {
     getUsers: async (): Promise<User[]> => {

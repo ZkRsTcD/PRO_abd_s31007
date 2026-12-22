@@ -3,9 +3,10 @@ from fastapi import APIRouter, HTTPException, Depends
 from alarms.service import AlarmsService
 from alarms.repository import AlarmsRepository
 from alarms.models import AlarmListItem, FilterParameters
+from auth.dependencies import require_page_access
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/alarms"))])
 
 service = AlarmsService(AlarmsRepository())
 

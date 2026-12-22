@@ -19,7 +19,7 @@ const RecipeTable: React.FC<RecipeTableProps> = ({ recipes, onSelect }) => {
                     <th>{t.recipes.date}</th>
                     <th>Operator</th>
                     <th>{t.recipes.name}</th>
-                    {/* <th>Szczegóły</th> */}
+                    <th></th>
                 </tr>
             </thead>
             <tbody>

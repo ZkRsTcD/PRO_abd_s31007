@@ -1,12 +1,7 @@
-import axios from "axios";
+import { httpClient } from "../shared/httpClient";
 import type { StoppageListItem, FilterListsData, FilterParameters, ReasonRaportItem, FilterReportParameters } from "./typesStoppage";
 import { z } from "zod";
 import { StoppageListItemSchema, FilterListsDataSchema, ReasonRaportItemSchema } from "./typesStoppage";
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
 
 export const stoppageApi = {
 

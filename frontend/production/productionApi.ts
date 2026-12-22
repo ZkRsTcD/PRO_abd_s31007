@@ -1,12 +1,7 @@
-import axios from "axios";
+import { httpClient } from "../shared/httpClient";
 import { z } from "zod";
 import type { ProductionBatch, FilterParameters, FilterListsData } from "./typesProduction"
 import { ProductionBatchSchema, FilterListsDataSchema } from "./typesProduction";
-
-const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
-    headers: { 'Content-Type': 'application/json' }
-})
 
 export const productionApi = {
     

@@ -3,9 +3,10 @@ from fastapi import APIRouter, Depends
 from stoppage.service import StoppageService
 from stoppage.repository import StoppageRepository
 from stoppage.models import FilterParameters, ReasonReportItem, StoppageListItem, FilterReportParameters, FilterListsData
+from auth.dependencies import require_page_access
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/stoppage"))])
 
 service = StoppageService(StoppageRepository())
 

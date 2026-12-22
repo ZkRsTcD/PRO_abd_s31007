@@ -1,11 +1,11 @@
-from fastapi import APIRouter, HTTPException, Body
+from fastapi import APIRouter, HTTPException, Depends
 
 from settings.service import SettingsService
 from settings.repository import SettingsRepository
 from settings.models import RoleUsersUpdate, UserListItem, ChangeRoleDscPayload, RoleListItem, MenuListItem, RoleMenuCreate, RoleMenuDelete, SuccessResponse, CreatedUserResponse, CreateUserRequest, ChangeSelectedDataRequest
-from auth.models import UserResponse
+from auth.dependencies import require_page_access
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/settings"))])
 
 service = SettingsService(SettingsRepository())
 

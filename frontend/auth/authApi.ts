@@ -1,8 +1,9 @@
 import axios from "axios";
 import type { AuthUser, LoginResponse, MenuResponse } from "./typesAuth";
+import { API_BASE_URL } from "../shared/httpClient";
 
 const httpClient = axios.create({
-    baseURL: 'http://localhost:8080',
+    baseURL: API_BASE_URL,
     headers: { 'Content-Type': 'application/json' }
 })
 

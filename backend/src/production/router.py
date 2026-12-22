@@ -3,8 +3,9 @@ from fastapi import APIRouter, HTTPException, Depends
 from production.service import ProductionService
 from production.repository import ProductionRepository
 from production.models import FilterParameters, ProductionListItem
+from auth.dependencies import require_page_access
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/production"))])
 
 service = ProductionService(ProductionRepository())
 

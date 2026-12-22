@@ -3,8 +3,9 @@ from fastapi import APIRouter, Depends
 from scrap.service import ScrapService
 from scrap.repository import ScrapRepository
 from scrap.models import FilterParameters, ReasonReportItem, ScrapListItem, FilterReportParameters, FilterListsData
+from auth.dependencies import require_page_access
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/scrap"))])
 
 service = ScrapService(ScrapRepository())
 

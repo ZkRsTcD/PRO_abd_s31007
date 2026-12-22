@@ -3,8 +3,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from quality.service import QualityService
 from quality.repository import QualityRepository
 from quality.models import FilterParameters, QualityListItem
+from auth.dependencies import require_page_access
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_page_access("/quality"))])
 
 service = QualityService(QualityRepository())
 
