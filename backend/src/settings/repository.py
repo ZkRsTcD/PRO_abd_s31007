@@ -1,5 +1,6 @@
 import pyodbc
 from typing import List
+from logging_config import log_duration
 
 from database import connection_string
 
@@ -12,6 +13,7 @@ class SettingsRepository:
             return pyodbc.connect(connection_string)
 
 
+      @log_duration(threshold_ms=2000)
       def get_all_users(self) -> list[UserListItem]:
           connection = self.get_connection()
           cursor = connection.cursor()
@@ -37,6 +39,7 @@ class SettingsRepository:
                 cursor.close()
                 connection.close()
 
+      @log_duration(threshold_ms=2000)
       def get_all_roles(self) -> list[RoleListItem]:
             connection = self.get_connection()
             cursor = connection.cursor()
@@ -50,6 +53,7 @@ class SettingsRepository:
                   cursor.close()
                   connection.close()
 
+      @log_duration(threshold_ms=2000)
       def get_whole_menu(self) -> list[MenuListItem]:
                 connection = self.get_connection()
                 cursor = connection.cursor()

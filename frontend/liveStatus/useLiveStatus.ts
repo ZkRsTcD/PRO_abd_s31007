@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { liveStatusApi } from "./liveStatusApi";
 import type { LiveStatusPanelData, MachineStatus } from "./typesLiveStatus";
 
-const OFFLINE_THRESHOLD_MS = 60000; //60 seconds
+const OFFLINE_THRESHOLD_MS = 60000 * 10; //10 minutes
 
 export function getMachineStatus(data: LiveStatusPanelData): {
     status: MachineStatus;

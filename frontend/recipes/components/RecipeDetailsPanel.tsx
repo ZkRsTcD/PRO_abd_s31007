@@ -9,7 +9,7 @@ interface RecipeDetailsPanelProps {
     onFieldChange: (key: keyof RecipeDetails, value: string) => void;
     onSave: () => void;
     onDuplicate: (name: string) => void;
-    onDelete: () => void;
+    onDisable: () => void;
     onClose: () => void;
 }
 
@@ -19,7 +19,7 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
     onFieldChange,
     onSave,
     onDuplicate,
-    onDelete,
+    onDisable,
     onClose
 }) => {
 
@@ -33,7 +33,9 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
                 <label>ID: {recipe.id}</label>
                 <label>{recipe.machine_code}</label>
                 <label>{recipe.name}</label>
-                <button onClick={onSave} style={{backgroundColor: '#295338'}}>{t.recipes.recipeDetails.updateButton}</button>
+                {recipe.isActive && (
+                    <button onClick={onSave} style={{backgroundColor: '#295338'}}>{t.recipes.recipeDetails.updateButton}</button>
+                )}
 
                 <div className="RecipeDuplicateArea">
                     <button onClick={() => onDuplicate(newRecipeName)} style={{backgroundColor: '#293f53'}}>{t.recipes.recipeDetails.duplicateButton}</button>
@@ -45,7 +47,9 @@ const RecipeDetailsPanel: React.FC<RecipeDetailsPanelProps> = ({
                     />
                 </div>
 
-                <button onClick={onDelete} style={{backgroundColor: '#5c2727'}}>{t.recipes.recipeDetails.deleteButton}</button>
+                {recipe.isActive && (
+                    <button onClick={onDisable} style={{backgroundColor: '#5c2727'}}>{t.recipes.recipeDetails.deleteButton}</button>
+                )}
                 <button onClick={onClose}>{t.recipes.recipeDetails.closeButton}</button>
             </div>
             <div className='detailsContent'>

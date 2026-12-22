@@ -25,7 +25,7 @@ const Recipes: React.FC = () => {
       closeDetails,
       updateField,
       saveRecipe,
-      deleteRecipe,
+      disableRecipe,
       duplicateRecipe,
       setFromDate,
       setToDate,
@@ -71,6 +71,7 @@ const Recipes: React.FC = () => {
         <button name="GoForward" onClick={() => handlePagination(true)} disabled={!hasMore || loading}>{'>>'}</button>
       </div>
       <div className="RecipeTable">
+        <label>{t.recipes.note}</label>
         {loading && <p>{t.common.loadingDataBase}</p>}
         {error && <p>{t.common.conError}: {error}</p>}
         {!loading && !error && (
@@ -79,7 +80,7 @@ const Recipes: React.FC = () => {
       </div>
       <div className="RecipeDetails">
         {openedDetailsId !== null && selectedRecipe && (
-          <RecipeDetailsPanel recipe={selectedRecipe} details={recipeDetails} onFieldChange={updateField} onSave={saveRecipe} onDuplicate={duplicateRecipe} onDelete={deleteRecipe} onClose={closeDetails}/>
+          <RecipeDetailsPanel recipe={selectedRecipe} details={recipeDetails} onFieldChange={updateField} onSave={saveRecipe} onDuplicate={duplicateRecipe} onDisable={disableRecipe} onClose={closeDetails}/>
         )}
       </div>
     </div>

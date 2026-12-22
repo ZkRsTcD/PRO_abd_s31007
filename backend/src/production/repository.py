@@ -1,4 +1,5 @@
 import pyodbc
+from logging_config import log_duration
 
 from database import connection_string
 
@@ -10,6 +11,7 @@ class ProductionRepository:
     def get_connection(self):
         return pyodbc.connect(connection_string)
 
+    @log_duration(threshold_ms=2000)
     def get_production(self, 
         from_date: str | None = None,
         to_date: str | None = None,

@@ -91,18 +91,21 @@ export function useRecipes() {
         }
     }
 
-    const deleteRecipe = async () => {
+    const disableRecipe = async () => {
         if (openedDetailsId === null) return;
-        const confirm = window.confirm('Czy na pewno chcesz usunąć tę recepturę?')
+        //const confirm = window.confirm('Czy na pewno chcesz usunąć tę recepturę?')
+        const confirm = window.confirm('Czy na pewno chcesz deaktywować tę recepturę? Tej akcji nie można cofnąć')
         if (!confirm){
             return;
         }
         try {
-            await recipesApi.remove(openedDetailsId);
-            setRecipes(prev => prev.filter(r => r.id !== openedDetailsId));
+            //await recipesApi.remove(openedDetailsId);
+            await recipesApi.disable(openedDetailsId);
             closeDetails();
+            loadRecipes();
         } catch {
-            alert('Wystąpił błąd podczas usuwania receptury');
+            //alert('Wystąpił błąd podczas usuwania receptury');
+            alert('Wystąpił błąd podczas deaktywowania receptury');
         }
     }
 
@@ -163,7 +166,7 @@ export function useRecipes() {
         closeDetails,
         updateField,
         saveRecipe,
-        deleteRecipe,
+        disableRecipe,
         duplicateRecipe,
         setFromDate,
         setToDate,

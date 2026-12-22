@@ -11,11 +11,12 @@ class RecipeListItem(BaseModel):
     name: str
     fname: str
     sname: str
+    isActive: bool
 
 class RecipeDetails(BaseModel):
     #id: int
     #source: int
-    #Machine_id: int
+    Machine_id: int
     #timestart: datetime
     #User_id: int
     name: str
@@ -49,6 +50,7 @@ class RecipeDetails(BaseModel):
     cabAirTempAlm: int
     optCarbon: int
     optCoreless: int
+    #isActive: bool
 
 class SuccessResponse(BaseModel):
     status: str = "success"

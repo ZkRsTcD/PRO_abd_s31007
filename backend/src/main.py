@@ -1,13 +1,18 @@
-from fastapi import FastAPI, Body
+from fastapi import FastAPI, Body, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import pyodbc
-import os
-import datetime
+import uuid
+import time
 import sys
 from pathlib import Path
 import uvicorn
+from loguru import logger
+from logging_config import setup_logging
 
 src_dir = Path(__file__).resolve().parent
+
+setup_logging()
 
 
 from production.router import router as production_router
@@ -20,15 +25,41 @@ from quality.router import router as quality_router
 from stoppage.router import router as stoppage_router
 from scrap.router import router as scrap_router
 
+QUIET_PATHS = {"/live-status/get-all"}
 
 app = FastAPI()
 
-connection_string = (
-    "Driver={ODBC Driver 18 for SQL Server};"
-    "Server=(localdb)\\MSSQLLocalDB;"
-    "Database=TestPRO;"
-    "Trusted_Connection=yes;"
-)
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    request_id = uuid.uuid4().hex[:8]
+    start = time.perf_counter()
+    with logger.contextualize(request_id=request_id):
+        try:
+            response = await call_next(request)
+        except Exception:
+            logger.exception("Nieobsłużony wyjątek: {} {}", request.method, request.url.path)
+            response = JSONResponse(status_code=500, content={"detail": "Wewnętrzny błąd serwera"})
+        ms = (time.perf_counter() - start) * 1000
+        status = response.status_code
+        if status >= 500:
+            level = "ERROR"
+        elif status >= 400:
+            level = "WARNING"
+        elif request.url.path in QUIET_PATHS:
+            level = "DEBUG"
+        else:
+            level = "INFO"
+        logger.log(level, "{} {} -> {} ({:.0f} ms) user_id={}", request.method, request.url.path,
+                   status, ms, getattr(request.state, "user_id", "-"))
+    response.headers["X-Request-ID"] = request_id
+    return response
+
+# connection_string = (
+#     "Driver={ODBC Driver 18 for SQL Server};"
+#     "Server=(localdb)\\MSSQLLocalDB;"
+#     "Database=TestPRO;"
+#     "Trusted_Connection=yes;"
+# )
 
 
 # db_server = os.getenv("DB_SERVER", "db")
@@ -70,7 +101,7 @@ app.include_router(scrap_router, tags=['Scrap'])
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8080)
+    uvicorn.run(app, host="0.0.0.0", port=8080, log_config=None)
 
 
 

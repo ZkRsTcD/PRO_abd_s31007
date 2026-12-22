@@ -8,6 +8,7 @@ export const RecipeSchema = z.object({
     name: z.string(),
     fname: z.string(),
     sname: z.string(),
+    isActive: z.boolean()
 });
 export type Recipe = z.infer<typeof RecipeSchema>;
 
@@ -48,6 +49,7 @@ export interface RecipeDetails{
     cabAirTempAlm: number;
     optCarbon: number;
     optCoreless: number;
+    //isActive: boolean;
 }
 
 export interface RecipeDetailsForm{

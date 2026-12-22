@@ -29,11 +29,11 @@ const RecipeTable: React.FC<RecipeTableProps> = ({ recipes, onSelect }) => {
                     </tr>
                 ) : (
                     recipes.map(recipe => (
-                    <tr key={recipe.id}>
+                    <tr className={!recipe.isActive ? "disabledRecipe" : ""} key={recipe.id}>
                         <td>{recipe.machine_code}</td>
                         <td>{new Date(recipe.timestart).toLocaleString('pl-PL')}</td>
                         <td>{recipe.fname} {recipe.sname}</td>
-                        <td>{recipe.name}</td>
+                        <td>{recipe.name} {!recipe.isActive && `${t.recipes.disabled}`}</td>
                         <td><button onClick={() => onSelect(recipe.id)}>{t.recipes.details}</button></td>
                     </tr>
                     ))

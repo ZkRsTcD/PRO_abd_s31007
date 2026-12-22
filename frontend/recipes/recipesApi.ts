@@ -14,8 +14,12 @@ export const recipesApi = {
         await httpClient.put(`/recipe/details/${recipeId}`, data);
     },
 
-    remove: async (recipeId: number): Promise<void> => {
-        await httpClient.delete(`/recipe/${recipeId}`);
+    // remove: async (recipeId: number): Promise<void> => {
+    //     await httpClient.delete(`/recipe/${recipeId}`);
+    // },
+    
+    disable: async (recipeId: number): Promise<void> => {
+        await httpClient.put(`/recipe/${recipeId}`);
     },
 
     create: async (data: RecipeDetails): Promise<void> => {

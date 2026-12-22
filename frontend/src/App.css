@@ -174,13 +174,18 @@ main{
         padding: 0 9px;
     }
 
+  .disabledRecipe {
+    td {
+      color: #606060;
+    }
+  }
 
   .recipeDetails{
     position: fixed;
     border: 3px solid #241a79;
     background-color: #3C3C3C;
-    height: 300px;
-    bottom: 15px;
+    height: 340px;
+    bottom: 55px;
     right: 0;
     left: 310px;
     z-index: 4;

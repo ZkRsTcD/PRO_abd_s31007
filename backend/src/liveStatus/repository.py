@@ -1,4 +1,5 @@
 import pyodbc
+from logging_config import log_duration
 
 from database import connection_string
 
@@ -10,6 +11,7 @@ class LiveStatusRepository:
     def get_connection(self):
         return pyodbc.connect(connection_string)
 
+    @log_duration(threshold_ms=2000)
     def get_live_status_data(self) -> list[LiveStatusPanelData]:
         connection = self.get_connection()
         cursor = connection.cursor()

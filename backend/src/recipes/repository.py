@@ -1,6 +1,7 @@
 import pyodbc
 import datetime
 from typing import Optional
+from logging_config import log_duration
 
 #from src.main import connection_string
 from database import connection_string
@@ -14,7 +15,8 @@ class RecipeRepository:
     
     def get_connection(self):
         return pyodbc.connect(connection_string)
-    
+
+    @log_duration(threshold_ms=2000)
     def get_recipes(self, 
         from_date: str | None = None,
         to_date: str | None = None,
@@ -27,7 +29,7 @@ class RecipeRepository:
         cursor = connection.cursor()
         try:
             query = """
-                SELECT r.id, m.machine_code, r.timestart, r.User_id, r.name, u.fname, u.sname FROM Recipe r 
+                SELECT r.id, m.machine_code, r.timestart, r.User_id, r.name, u.fname, u.sname, r.isActive FROM Recipe r 
                 JOIN [User] u ON User_id = u.id
                 JOIN Machine m ON r.Machine_id = m.id
                 WHERE 1=1
@@ -101,14 +103,31 @@ class RecipeRepository:
             cursor.close()
             connection.close()
 
-    def delete(self, recipe_id: int) -> bool:
+    # def delete(self, recipe_id: int) -> bool:
+    #     connection = self.get_connection()
+    #     cursor = connection.cursor()
+    #     try:
+    #         cursor.execute("SELECT id FROM Recipe WHERE id = ?", recipe_id)
+    #         if cursor.fetchone() is None:
+    #             return False
+    #         cursor.execute("DELETE FROM Recipe WHERE id = ?", recipe_id)
+    #         connection.commit()
+    #         return True
+    #     except Exception:
+    #         connection.rollback()
+    #         raise
+    #     finally:
+    #         cursor.close()
+    #         connection.close()
+
+    def disable(self, recipe_id: int) -> bool:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
             cursor.execute("SELECT id FROM Recipe WHERE id = ?", recipe_id)
             if cursor.fetchone() is None:
                 return False
-            cursor.execute("DELETE FROM Recipe WHERE id = ?", recipe_id)
+            cursor.execute("UPDATE Recipe SET isActive = 0 WHERE id = ?", recipe_id)
             connection.commit()
             return True
         except Exception:
