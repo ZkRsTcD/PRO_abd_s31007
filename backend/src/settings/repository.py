@@ -2,7 +2,7 @@ import pyodbc
 from typing import List
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from settings.models import UserListItem, RoleListItem, MenuListItem
 
@@ -10,7 +10,7 @@ from settings.models import UserListItem, RoleListItem, MenuListItem
 class SettingsRepository:
 
       def get_connection(self):
-            return pyodbc.connect(connection_string)
+            return get_connection()
 
 
       @log_duration(threshold_ms=2000)
@@ -162,14 +162,14 @@ class SettingsRepository:
             connection = self.get_connection()
             cursor = connection.cursor()
             try:
-                  cursor.execute("SELECT MAX(id) + 1 FROM [User]")
-                  row = cursor.fetchone()
-                  new_id = row[0] if row is not None else 1                              #TEMPORARY
+                  # cursor.execute("SELECT MAX(id) + 1 FROM [User]")
+                  # row = cursor.fetchone()
+                  # new_id = row[0] if row is not None else 1                              #TEMPORARY
                   cursor.execute("""
-                  INSERT INTO [User] (id, fname, sname, login, password_hash, role_id)
+                  INSERT INTO [User] (fname, sname, login, password_hash, role_id)
                   OUTPUT INSERTED.id, INSERTED.fname, INSERTED.sname, INSERTED.login, INSERTED.password_hash, INSERTED.role_id
-                  VALUES (?, ?, ?, ?, ?, 1)
-                  """, [new_id, fname, sname, login, password_hash])
+                  VALUES (?, ?, ?, ?, 1)
+                  """, [fname, sname, login, password_hash])
                   inserted_row = cursor.fetchone()
                   if inserted_row is None or cursor.description is None:
                         raise RuntimeError("Nie udało się pobrać utworzonego użytkownika")
@@ -199,7 +199,7 @@ class SettingsRepository:
 
       def update_users_data(self, 
             user_id: int, 
-            login: str, 
+            login: str | None, 
             fname: str, 
             sname: str) -> bool:
             connection = self.get_connection()

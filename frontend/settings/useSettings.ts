@@ -187,7 +187,7 @@ export function useSettings() {
     }, []);
 
     const handleSelectedUserDataChange = useCallback(async(payload: ChangeSelectedDataPayload) => {
-        if(payload.newLogin.length < 3){
+        if(payload.newLogin && payload.newLogin.length < 3){
             window.alert("Nowy login musi mieć co najmniej 3 znaków");
             return;
         }

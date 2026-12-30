@@ -14,7 +14,7 @@ class ProductionListItem(BaseModel):
     sname: str     #User sname
     timework: int
     timewait: int
-    reason: str | None
+    # reason: str | None
 
 class FilterParameters(BaseModel):
     from_date: str | None = None

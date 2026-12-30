@@ -24,7 +24,7 @@ const QualityTable: React.FC<QualityTableProps> = ({ qualityInspections, setOpen
                     <th>{t.quality.weight}</th>
                     <th>{t.quality.diameter}</th>
                     <th>IS OK?</th>
-                    <th></th>
+                    <th>SUPERVISOR</th>
                 </tr>
             </thead>
             <tbody>
@@ -44,7 +44,7 @@ const QualityTable: React.FC<QualityTableProps> = ({ qualityInspections, setOpen
                             <td>{inspection.weight}</td>
                             <td>{inspection.diameter}</td>
                             <td>{inspection.isOk ? "OK" : (<button onClick={() => setOpenedDetailsId(inspection.id)}>{t.quality.detailsButton}</button>)}</td>
-                            <td></td>
+                            <td>{inspection.supervisor_fname} {inspection.supervisor_sname}</td>
                         </tr>
                     ))
                 )}

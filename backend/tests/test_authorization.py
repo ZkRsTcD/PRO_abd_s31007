@@ -5,7 +5,7 @@ PROTECTED = [
     ("GET", "/live-status/get-all"), 
     ("GET", "/production"), 
     ("GET", "/recipes"),
-    ("DELETE", "/recipe/1"), 
+    ("PUT", "/recipe/1"),
     ("GET", "/settings/users"),
     ("POST", "/settings/create-new-user"), 
     ("PUT", "/auth/change-selected-password"),

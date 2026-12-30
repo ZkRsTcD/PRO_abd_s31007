@@ -1,14 +1,14 @@
 import pyodbc
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from alarms.models import AlarmListItem
 
 class AlarmsRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_alarms(self, 

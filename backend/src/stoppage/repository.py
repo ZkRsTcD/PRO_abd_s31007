@@ -1,14 +1,14 @@
 import pyodbc
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from stoppage.models import StoppageListItem, ReasonReportItem, ReportMode
 
 class StoppageRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_stoppage_data(self,
@@ -111,10 +111,8 @@ class StoppageRepository:
         cursor = connection.cursor()
         try:
             cursor.execute("""
-                SELECT DISTINCT m.machine_code FROM MachineWorkCycle p
-                LEFT JOIN Machine m ON p.Machine_id = m.id
-                INNER JOIN Stops s ON p.Stops_id = s.id
-                ORDER BY m.machine_code ASC
+                SELECT machine_code FROM Machine
+                ORDER BY machine_code ASC
             """)
             rows = cursor.fetchall()
             return [row[0] for row in rows]
@@ -123,6 +121,7 @@ class StoppageRepository:
             connection.close()
 
 
+    @log_duration(threshold_ms=2000)
     def get_report_data(self,
         from_date: str | None = None,
         to_date: str | None = None,

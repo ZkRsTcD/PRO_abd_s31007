@@ -60,7 +60,6 @@ def delete_menu_permissions(details: RoleMenuDelete):
 
 @router.post("/settings/create-new-user", response_model=CreatedUserResponse)
 def create_user(payload: CreateUserRequest):
-    print(payload)
     return service.create_user(payload)
 
 @router.put("/settings/change-selected-data", response_model=SuccessResponse)

@@ -1,8 +1,8 @@
 .Settings{
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     grid-gap: 20px;
-    grid-column-gap: 40px;
+    grid-column-gap: 20px;
     label {
         padding-bottom: 30px;
     }
@@ -14,12 +14,57 @@
 
 .RoleSettings {
     grid-column: 2;
-    padding-inline: 40px;
+    padding-inline: 0;
     .RoleChangeDscArea {
       display: flex;
       flex-direction: row;
       gap: 10px;
       align-items: center;
+    }
+}
+
+.UserSettings,
+.RoleSettings {
+    align-self: start;
+    max-height: 45vh; 
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    > label {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        height: 60px;
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 18px;
+        padding: 0 0 6px;
+        background-color: #3C3C3C;
+    }
+
+    th {
+        top: 60px;
+    }
+}
+
+.Settings .UserSettings,
+.Settings .RoleSettings {
+    table {
+        font-size: 15px;
+    }
+    th,
+    td {
+        padding: 6px 5px;
+    }
+    button {
+        font-size: 13px;
+        padding: 6px 10px;
+        margin-right: 4px;
+    }
+    input[type="text"] {
+        width: 120px;
     }
 }
 
@@ -35,9 +80,6 @@
         background-color: rgba(32, 88, 139, 0.774);
         height: 38px;
         margin-bottom: 10px;
-        /* td{
-            
-        } */
     }
 }
 

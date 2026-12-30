@@ -13,7 +13,9 @@ export const QualityListItemSchema = z.object({
     sname: z.string(),
     weight: z.number(),
     diameter: z.number(),
-    isOk: z.boolean()
+    isOk: z.boolean(),
+    supervisor_fname: z.string().nullish(),
+    supervisor_sname: z.string().nullish()
 })
 export type QualityListItem = z.infer<typeof QualityListItemSchema>;
 

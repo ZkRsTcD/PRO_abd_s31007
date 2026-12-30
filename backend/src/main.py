@@ -1,10 +1,11 @@
+import config
 from fastapi import FastAPI, Body, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import pyodbc
 import uuid
 import time
-import sys
+import os
 from pathlib import Path
 import uvicorn
 from loguru import logger
@@ -101,7 +102,9 @@ app.include_router(scrap_router, tags=['Scrap'])
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8080, log_config=None)
+    uvicorn.run(app, host="0.0.0.0", port=8080, log_config=None, timeout_graceful_shutdown=10)
+    logger.remove()
+    os._exit(0)
 
 
 

@@ -104,7 +104,7 @@ export const translations = {
             recipeDetails: {
                 updateButton: 'Zapisz zmiany',
                 duplicateButton: 'Skopiuj recepturę',
-                deleteButton: 'Deaktywuj recepturę',
+                deleteButton: 'Dezaktywuj recepturę',
                 closeButton: 'Zamknij',
                 modifiedBy: 'ZMODYFIKOWANE PRZEZ',
                 loadingDetails: 'Ładowanie danych receptury...',

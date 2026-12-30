@@ -1,16 +1,13 @@
 from fastapi import APIRouter, Depends
 
-from auth.service import AuthService
-from auth.repository import AuthRepository
 from auth.models import LoginRequest, LoginResponse, SuccessResponse, UserResponse, MenuResponse, ChangePasswordRequest, ChangeSelectedPasswordRequest
-from fastapi.security import HTTPBearer
-from auth.dependencies import get_current_user, require_page_access
+from auth.dependencies import get_current_user, require_page_access, service
 
 router = APIRouter()
 
-service = AuthService(AuthRepository())
+#service = AuthService(AuthRepository())
 
-bearer_scheme = HTTPBearer(auto_error=False)
+#bearer_scheme = HTTPBearer(auto_error=False)
 
 
 @router.post("/auth/login", response_model=LoginResponse)

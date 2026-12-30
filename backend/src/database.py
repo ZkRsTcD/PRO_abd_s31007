@@ -1,12 +1,19 @@
 import os
-
+import pyodbc
+import config
 
 connection_string = (
     "Driver={ODBC Driver 18 for SQL Server};"
     "Server=(localdb)\\MSSQLLocalDB;"
-    "Database=TestPRO;"
+    "Database=SCADAInterfaceDatabase;"
     "Trusted_Connection=yes;"
 )
+
+def get_connection() -> pyodbc.Connection:
+    connection = pyodbc.connect(connection_string, timeout=10)
+    connection.timeout = 30
+    return connection
+
 
 
 # db_server = os.getenv("DB_SERVER", "db")
@@ -24,3 +31,26 @@ connection_string = (
 
 
 #  /\ Wersja sterownika ODBC zmianiona z 17 na 18. Może powodować problemy
+
+
+
+
+
+
+
+# driver = os.getenv("DB_DRIVER", "ODBC Driver 18 for SQL Server")
+# server = os.environ["DB_SERVER"]
+# name = os.environ["DB_NAME"]
+# user = os.getenv("DB_USER")
+
+# connection_string = f"Driver={{{driver}}};Server={server};Database={name};"
+
+# if user:
+#     password = os.environ["DB_PASSWORD"].replace("}", "}}")
+#     connection_string += f"UID={user};PWD={{{password}}};TrustServerCertificate=yes;"
+# else:
+#     connection_string += "Trusted_Connection=yes;"
+
+
+# def get_connection() -> pyodbc.Connection:
+#     return pyodbc.connect(connection_string)

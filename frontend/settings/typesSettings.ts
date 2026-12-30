@@ -4,7 +4,7 @@ export const UserSchema = z.object({
     id: z.number(),
     fname: z.string(),
     sname: z.string(),
-    login: z.string(),
+    login: z.string().nullish(),
     role_id: z.number(),
     hasSettingsAccess: z.boolean()
 })
@@ -60,7 +60,7 @@ export interface ChangeSelectedDataPayload {
     id: number;
     newFname: string;
     newSname: string;
-    newLogin: string;
+    newLogin?: string;
 }
 
 export interface ChangeRoleDscPayload {

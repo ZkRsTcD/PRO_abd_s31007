@@ -1,7 +1,5 @@
-import pyodbc
-
 from typing import Optional
-from database import connection_string
+from database import get_connection
 from auth.models import MenuResponse
 #from security import create_access_token, decode_access_token, verify_password
 
@@ -9,7 +7,7 @@ from auth.models import MenuResponse
 class AuthRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     def get_user_by_login(self, login: str) -> Optional[dict]:
         connection = self.get_connection()

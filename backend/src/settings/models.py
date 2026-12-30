@@ -5,7 +5,7 @@ class UserListItem(BaseModel):
     id: int
     fname: str
     sname: str
-    login: str
+    login: str | None = None
     role_id: int
     hasSettingsAccess: bool
 
@@ -51,7 +51,7 @@ class ChangeSelectedDataRequest(BaseModel):
     id: int
     newFname: str
     newSname: str
-    newLogin: str
+    newLogin: str | None
 
 class ChangeRoleDscPayload(BaseModel):
     id: int

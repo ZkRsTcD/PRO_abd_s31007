@@ -2,12 +2,16 @@ import os, sys, types
 from pathlib import Path
 import pytest
 
-sys.modules.setdefault("pyodbc", types.ModuleType("pyodbc"))
+fake_pyodbc = types.ModuleType("pyodbc")
+fake_pyodbc.Connection = object
+sys.modules.setdefault("pyodbc", fake_pyodbc)
 os.environ.setdefault("JWT_SECRET_KEY", "testKey")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 os.environ["LOG_DIR"] = ""
 
 from fastapi.testclient import TestClient
+os.environ.setdefault("DB_SERVER", "test")
+os.environ.setdefault("DB_NAME", "test")
 import main
 from auth import dependencies
 from auth.security import create_access_token
@@ -20,8 +24,8 @@ class FakeAuthRepository:
     def __init__(self):
         hash_ = security.hash_password("haslo123")
         self.users = {
-            1: {"id": 1, "fname": "Obi", "sname": "Kenobi", "login": "ObiKenob", "password_hash": "xxxxxxxxxx"},
-            2: {"id": 2, "fname": "Kamil", "sname": "Slimak", "login": "OdTyluTezDziala", "password_hash": "xxxxxxxxxx"},
+            1: {"id": 1, "fname": "Obi", "sname": "Kenobi", "login": "ObiKenob", "password_hash": hash_},
+            2: {"id": 2, "fname": "Kamil", "sname": "Slimak", "login": "OdTyluTezDziala", "password_hash": hash_},
         }
         self.pages = {1: {"/live-status"}, 2: {"/live-status", "/settings", "/recipes"}}
 

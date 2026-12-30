@@ -15,7 +15,9 @@ const ScrapReportPanel: React.FC<ScrapReportPanelProps> = ({
     const { t } = useLanguage();
 
     const totalCount = reportData.reduce((acc, row) => acc + (Number(row.cnt) || 0), 0);
-    const totalProdCount = reportData.reduce((acc, row) => acc + (Number(row.prodCnt) || 0), 0);
+    const totalProdCount = reportMode === 'Reason'
+        ? Number(reportData[0]?.prodCnt) || 0
+        : reportData.reduce((acc, row) => acc + (Number(row.prodCnt) || 0), 0);
 
     const chartData = reportData.map((row, index) => {
         const COLORS = [

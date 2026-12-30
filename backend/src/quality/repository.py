@@ -1,14 +1,14 @@
 import pyodbc
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from quality.models import QualityListItem
 
 class QualityRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_quality(self,
@@ -25,8 +25,8 @@ class QualityRepository:
         cursor = connection.cursor()
         try:
             query = """
-                SELECT q.id, q.MachineWorkCycles_id, m.machine_code, q.timestart, p.worksorder, p.partnum, p.quantity, p.timework, u.fname, u.sname, q.weight, q.diameter, 
-                CASE 
+                SELECT q.id, q.MachineWorkCycles_id, m.machine_code, q.timestart, p.worksorder, p.partnum, p.quantity, p.timework, u.fname, u.sname, q.weight, q.diameter,
+                CASE
                     WHEN 0 IN (q.c_length, q.c_diamet, q.n_brittle, q.n_fibrous, q.g_cut)
                         OR q.c_length IS NULL
                         OR q.c_diamet IS NULL
@@ -35,11 +35,15 @@ class QualityRepository:
                         OR q.g_cut IS NULL
                     THEN CAST(0 AS bit)
                     ELSE CAST(1 AS bit)
-                END AS isOk
+                END AS isOk,
+                su.fname AS supervisor_fname,
+                su.sname AS supervisor_sname
                 FROM QualityInspection q
                 JOIN MachineWorkCycle p ON q.MachineWorkCycles_id = p.id
                 JOIN Machine m ON p.Machine_id = m.id
-                JOIN [User] u ON q.User_id = u.id
+                JOIN [User] u ON p.User_id = u.id
+                LEFT JOIN SetupInspection s ON s.QualityControl_id = q.id
+                LEFT JOIN [User] su ON su.id = s.supervisor
                 WHERE 1=1
             """
             parameters = []
@@ -137,9 +141,9 @@ class QualityRepository:
         cursor = connection.cursor()
         try:
             query = """
-                SELECT u.fname, u.sname, q.c_length, q.c_diamet, q.n_brittle, q.n_fibrous, q.g_cut FROM SetupInspection si
-                LEFT JOIN QualityInspection q ON si.QualityControl_id = q.id
-                LEFT JOIN [User] u ON si.supervisor = u.id
+                SELECT u.fname, u.sname, q.c_length, q.c_diamet, q.n_brittle, q.n_fibrous, q.g_cut FROM QualityInspection q
+                JOIN MachineWorkCycle p ON q.MachineWorkCycles_id = p.id
+                JOIN [User] u ON p.User_id = u.id
                 WHERE q.id = ?
             """
             cursor.execute(query, quality_id)

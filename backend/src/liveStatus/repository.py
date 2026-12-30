@@ -1,7 +1,6 @@
-import pyodbc
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from liveStatus.models import LiveStatusPanelData
 
@@ -9,7 +8,7 @@ from liveStatus.models import LiveStatusPanelData
 class LiveStatusRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_live_status_data(self) -> list[LiveStatusPanelData]:
@@ -19,11 +18,9 @@ class LiveStatusRepository:
             cursor.execute("""SELECT 
                 id, 
                 machine_code, 
-                iOn, 
                 iTemp, 
                 iQi, 
                 iData, 
-                i1Cycle, 
                 iAlarm, 
                 iWork, 
                 stopTime, 
@@ -36,11 +33,9 @@ class LiveStatusRepository:
                 recipe, 
                 operator, 
                 efficiency, 
-                iClean, 
-                iAss, 
                 UpdatedAt 
-                FROM Visualization WITH (NOLOCK)
-                ORDER BY machine_code
+                FROM Visualization
+                ORDER BY id
             """)
             rows = cursor.fetchall()
             columns = [column[0] for column in cursor.description]

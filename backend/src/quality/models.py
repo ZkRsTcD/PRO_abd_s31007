@@ -16,6 +16,8 @@ class QualityListItem(BaseModel):
     weight: int
     diameter: int
     isOk: bool
+    supervisor_fname: str | None = None
+    supervisor_sname: str | None = None
 
 class FilterParameters(BaseModel):
     from_date: str | None = None
@@ -33,8 +35,8 @@ class FilterListsData(BaseModel):
     machines: List[str]
 
 class QualityDetails(BaseModel):
-    fname: str                  #From User (Supervisor)
-    sname: str                  #From User (Supervisor)
+    fname: str                  #From User
+    sname: str                  #From User
     c_length: bool
     c_diamet: bool
     n_brittle: bool

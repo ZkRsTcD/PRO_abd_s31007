@@ -1,5 +1,4 @@
 import datetime
-from loguru import logger
 
 from recipes.repository import RecipeRepository
 from recipes.models import RecipeDetails, FilterParameters, FilterListsData, RecipeListItem
@@ -22,49 +21,38 @@ class RecipeService:
             raise ValueError(f"Receptura z id {recipe_id} nie istnieje")
         return recipe
 
-    def update_recipe(self, recipe_id: int, data: RecipeDetails) -> None:
-        original_data = self.get_recipe_details(recipe_id)
+    def update_recipe(self, recipe_id: int, data: RecipeDetails, user_id: int) -> None:
+        #original_data = self.get_recipe_details(recipe_id)
         fields_to_update = data.model_dump()
         fields_to_update['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
+        fields_to_update['User_id'] = user_id
+        fields_to_update['Source'] = 2
         if not fields_to_update:
             raise ValueError("Brak danych do zaktualizowania")
 
-        IGNORED_DIFF_KEYS = {"id", "Source", "User_id", "timestart", "isActive"}
-        changes = []
-        for key, new_val in fields_to_update.items():
-            if key in IGNORED_DIFF_KEYS or key not in original_data:
-                continue
-            old_val = original_data[key]
-            if old_val != new_val:
-                changes.append(f"{key}: {old_val!r} -> {new_val!r}")
-        for_logs = ", ".join(changes) if changes else "brak zmian"
-        
         self.repository.update(recipe_id, fields_to_update)
-        logger.info("Zaktualizowano recepturę o id={} | Lista zmian: {}" , recipe_id, for_logs)
 
     # def delete_recipe(self, recipe_id: int) -> None:
     #     deleted = self.repository.delete(recipe_id)
     #     if not deleted:
     #         raise ValueError(f"Receptura z id {recipe_id} nie istnieje")
 
-    def disable_recipe(self, recipe_id: int) -> None:
-        disabled = self.repository.disable(recipe_id)
+    def disable_recipe(self, recipe_id: int, user_id: int) -> None:
+        disabled = self.repository.disable(recipe_id, user_id)
         if not disabled:
             raise ValueError(f"Receptura z id {recipe_id} nie istnieje")
-        logger.info("Deaktywowano recepturę o id={}", recipe_id)
 
-    def create_recipe(self, data: RecipeDetails) -> int:
+    def create_recipe(self, data: RecipeDetails, user_id: int) -> int:
         #fields_to_insert = {k: v for k, v in data.items() if k not in ignored_keys}
-        logger.info("Utworzono recepturę z danymi: {}", data)
         fields_to_insert = data.model_dump()
 
-        fields_to_insert['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
-        fields_to_insert['Source'] = 2                              #TEMPORARY
-        #fields_to_insert['Machine_id'] = 1                          #TEMPORARY
-        fields_to_insert['User_id'] = 1                             #TEMPORARY
+        #fields_to_insert['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
+        fields_to_insert['Source'] = 2
+        fields_to_insert['User_id'] = user_id
         fields_to_insert['isActive'] = 1
 
-        return self.repository.create(fields_to_insert)
+        result = self.repository.create(fields_to_insert)
+        return result
 
     def get_filters_data(self) -> FilterListsData:
             return FilterListsData(machines=self.repository.get_filters_machine())

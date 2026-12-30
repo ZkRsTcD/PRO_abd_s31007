@@ -1,14 +1,13 @@
-import pyodbc
 from logging_config import log_duration
 
-from database import connection_string
+from database import get_connection
 
 from scrap.models import ScrapListItem, ReasonReportItem, ReportMode
 
 class ScrapRepository:
 
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_scrap_data(self,
@@ -26,19 +25,20 @@ class ScrapRepository:
         try:
             query = """
                 SELECT s.id, m.machine_code, s.timestart, p.worksorder, p.partnum, u.fname, u.sname, p.quantity AS numberOfProduced, s.quantity AS numberOfScrap, sc.reason FROM ScrapRaport s
-                JOIN [User] u ON s.User_id = u.id
                 JOIN MachineWorkCycle p ON s.MachineWorkCycles_id = p.id
+                JOIN [User] u ON p.User_id = u.id
                 JOIN Machine m ON p.Machine_id = m.id
                 JOIN Scrap sc ON s.Scrap_id = sc.id
+                WHERE 1=1
             """
             parameters = []
 
             if from_date:
-                query += " AND s.timestart >= ?"
+                query += " AND p.timestart >= ?"
                 parameters.append(from_date)
 
             if to_date:
-                query += " AND s.timestart < DATEADD(day, 1, CAST(? AS DATE))"
+                query += " AND p.timestart < DATEADD(day, 1, CAST(? AS DATE))"
                 parameters.append(to_date)
 
             if worksNo:
@@ -58,7 +58,7 @@ class ScrapRepository:
                 search_pattern = f"%{search}%"
                 parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
 
-            query += " ORDER BY s.timestart DESC"
+            query += " ORDER BY s.timestart DESC, s.id DESC"
             
             query += " OFFSET ? ROWS"
             parameters.append(offset)
@@ -110,10 +110,8 @@ class ScrapRepository:
         cursor = connection.cursor()
         try:
             cursor.execute("""
-                SELECT DISTINCT m.machine_code FROM MachineWorkCycle p
-                LEFT JOIN Machine m ON p.Machine_id = m.id
-                INNER JOIN ScrapRaport s ON p.id = s.MachineWorkCycles_id
-                ORDER BY m.machine_code ASC
+                SELECT machine_code FROM Machine
+                ORDER BY machine_code ASC
             """)
             rows = cursor.fetchall()
             return [row[0] for row in rows]
@@ -122,6 +120,7 @@ class ScrapRepository:
             connection.close()
 
 
+    @log_duration(threshold_ms=2000)
     def get_report_data(self,
         from_date: str | None = None,
         to_date: str | None = None,
@@ -138,17 +137,17 @@ class ScrapRepository:
             parameters = []
 
             if from_date:
-                where_content += " AND s.timestart >= ?"
+                where_content += " AND p.timestart >= ?"
                 parameters.append(from_date)
 
             if to_date:
-                where_content += " AND s.timestart < DATEADD(day, 1, CAST(? AS DATE))"
+                where_content += " AND p.timestart < DATEADD(day, 1, CAST(? AS DATE))"
                 parameters.append(to_date)
 
             if worksNo:
                 where_content += " AND p.worksorder = ?"
                 parameters.append(worksNo)
-            
+
             if partNo:
                 where_content += " AND p.partnum = ?"
                 parameters.append(partNo)
@@ -158,31 +157,44 @@ class ScrapRepository:
                 parameters.append(machine)
 
             if search:
-                where_content += " AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR u.fname LIKE ? OR u.sname LIKE ?)"
+                where_content += """ AND (m.machine_code LIKE ? OR p.worksorder LIKE ? OR p.partnum LIKE ? OR u.fname LIKE ? OR u.sname LIKE ?
+                    OR EXISTS (SELECT 1 FROM ScrapRaport x JOIN Scrap y ON x.Scrap_id = y.id
+                    WHERE x.MachineWorkCycles_id = p.id AND y.reason LIKE ?))"""                
                 search_pattern = f"%{search}%"
-                parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
+                parameters.extend([search_pattern, search_pattern, search_pattern, search_pattern, search_pattern, search_pattern])
 
-            groupBy = ""
-            match mode:
-                case "Reason":
-                    groupBy = "sc.reason"
-                case "Operator":
-                    groupBy = "(u.fname + ' ' + u.sname)"
-                case "Machine":
-                    groupBy = "m.machine_code"
+            cycles_cte = f"""
+                WITH cycles AS (
+                    SELECT p.id, p.quantity, m.machine_code, u.id AS operator_id,
+                           (u.fname + ' ' + u.sname) AS operator_name
+                    FROM MachineWorkCycle p
+                    JOIN Machine m ON p.Machine_id = m.id
+                    JOIN [User] u ON p.User_id = u.id
+                    WHERE 1=1{where_content}
+                )"""
 
-                    #TU BĘDZIE INACZEJ COŚ NIECOŚ TAKŻE UWAGA PANIE KOLEGO
-
-            query = f"""
-                SELECT {groupBy} AS groupBy, SUM(s.quantity) AS cnt, SUM(p.quantity) AS prodCnt FROM ScrapRaport s
-                JOIN [User] u ON s.User_id = u.id
-                JOIN MachineWorkCycle p ON s.MachineWorkCycles_id = p.id
-                JOIN Machine m ON p.Machine_id = m.id
-                JOIN Scrap sc ON s.Scrap_id = sc.id
-                WHERE 1=1{where_content}
-                GROUP BY {groupBy.strip("()")}
-                ORDER BY cnt DESC
-            """
+            if mode == "Reason":
+                query = cycles_cte + """
+                    SELECT sc.reason AS groupBy, SUM(s.quantity) AS cnt,
+                           (SELECT SUM(quantity) FROM cycles) AS prodCnt
+                    FROM ScrapRaport s
+                    JOIN cycles c ON s.MachineWorkCycles_id = c.id
+                    JOIN Scrap sc ON s.Scrap_id = sc.id
+                    GROUP BY sc.reason
+                    ORDER BY cnt DESC, groupBy"""
+            else:
+                label, group_cols = {
+                    "Machine":  ("c.machine_code", "c.machine_code"),
+                    "Operator": ("c.operator_name", "c.operator_id, c.operator_name"),
+                }[mode]
+                query = cycles_cte + f"""
+                    SELECT {label} AS groupBy, COALESCE(SUM(sp.qty), 0) AS cnt, SUM(c.quantity) AS prodCnt
+                    FROM cycles c
+                    LEFT JOIN (SELECT MachineWorkCycles_id, SUM(quantity) AS qty
+                               FROM ScrapRaport GROUP BY MachineWorkCycles_id) sp
+                           ON sp.MachineWorkCycles_id = c.id
+                    GROUP BY {group_cols}
+                    ORDER BY cnt DESC, groupBy"""
 
             cursor.execute(query, parameters)
             rows = cursor.fetchall()

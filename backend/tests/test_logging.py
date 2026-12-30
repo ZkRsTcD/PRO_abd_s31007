@@ -1,3 +1,5 @@
+from conftest import auth_header
+
 SECRET = "LoremIpsum!04"
 
 def matching_logs(records, level, substring):
@@ -5,7 +7,7 @@ def matching_logs(records, level, substring):
 
 def test_failed_login_logs_warning_without_password(client, loguru_messages):
     client.post("/auth/login", json={"login": "ObiKenob", "password": SECRET})
-    assert matching_logs(loguru_messages, "WARNING", "Nieudane logowanie: login='Obi' powód=złe_hasło")
+    assert matching_logs(loguru_messages, "WARNING", "Nieudane logowanie: login='ObiKenob' powód=złe_hasło")
     assert all(SECRET not in r["message"] and SECRET not in str(r["extra"]) for r in loguru_messages)
 
 def test_service_logs_include_request_id_from_middleware(client, loguru_messages):

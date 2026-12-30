@@ -5,9 +5,14 @@ import os
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "devOnlyToBeChanged")
+#SECRET_KEY = os.getenv("JWT_SECRET_KEY", "devOnlyToBeChanged")
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
+if not SECRET_KEY:
+    raise RuntimeError("Brak zmiennej środowiskowej JWT_SECRET_KEY")
 ALGORITHM_TYPE = "HS256"
 ACCESS_TOKEN_EXPIRE_MIN = 480 #8h
+
+#SECRET_KEY: str = raw_secret
 
 
 def hash_password(plain_password: str) -> str:
@@ -31,5 +36,3 @@ def decode_access_token(token: str) -> dict | None:
         return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM_TYPE])
     except JWTError:
         return None
-
-#def 

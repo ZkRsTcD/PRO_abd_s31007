@@ -12,7 +12,7 @@ export const ProductionBatchSchema = z.object({
     sname: z.string(),     //User sname
     timework: z.number(),
     timewait: z.number(),
-    reason: z.string().nullish()     //Stop reason
+    //reason: z.string().nullish()     //Stop reason
 })
 export type ProductionBatch = z.infer<typeof ProductionBatchSchema>;
 

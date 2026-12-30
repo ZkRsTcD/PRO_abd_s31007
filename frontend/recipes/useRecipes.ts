@@ -94,7 +94,7 @@ export function useRecipes() {
     const disableRecipe = async () => {
         if (openedDetailsId === null) return;
         //const confirm = window.confirm('Czy na pewno chcesz usunąć tę recepturę?')
-        const confirm = window.confirm('Czy na pewno chcesz deaktywować tę recepturę? Tej akcji nie można cofnąć')
+        const confirm = window.confirm('Czy na pewno chcesz dezaktywować tę recepturę? Tej akcji nie można cofnąć')
         if (!confirm){
             return;
         }
@@ -105,7 +105,7 @@ export function useRecipes() {
             loadRecipes();
         } catch {
             //alert('Wystąpił błąd podczas usuwania receptury');
-            alert('Wystąpił błąd podczas deaktywowania receptury');
+            alert('Wystąpił błąd podczas dezaktywowania receptury');
         }
     }
 

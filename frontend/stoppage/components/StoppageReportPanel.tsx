@@ -14,6 +14,8 @@ const StoppageReportPanel: React.FC<StoppageReportPanelProps> = ({
 
     const { t } = useLanguage();
 
+    console.log(reportData);
+
     const totalCount = reportData.reduce((acc, row) => acc + (Number(row.cnt) || 0), 0);
     const totalWaitSum = reportData.reduce((acc, row) => acc + (Number(row.totalWait) || 0), 0);
 

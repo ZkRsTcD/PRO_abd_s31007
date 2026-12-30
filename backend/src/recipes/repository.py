@@ -3,9 +3,7 @@ import datetime
 from typing import Optional
 from logging_config import log_duration
 
-#from src.main import connection_string
-from database import connection_string
-#from pyodbc import .......
+from database import get_connection
 
 from recipes.models import RecipeListItem
 
@@ -14,7 +12,7 @@ from recipes.models import RecipeListItem
 class RecipeRepository:
     
     def get_connection(self):
-        return pyodbc.connect(connection_string)
+        return get_connection()
 
     @log_duration(threshold_ms=2000)
     def get_recipes(self, 
@@ -120,14 +118,14 @@ class RecipeRepository:
     #         cursor.close()
     #         connection.close()
 
-    def disable(self, recipe_id: int) -> bool:
+    def disable(self, recipe_id: int, user_id: int) -> bool:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
             cursor.execute("SELECT id FROM Recipe WHERE id = ?", recipe_id)
             if cursor.fetchone() is None:
                 return False
-            cursor.execute("UPDATE Recipe SET isActive = 0 WHERE id = ?", recipe_id)
+            cursor.execute("UPDATE Recipe SET isActive = 0, User_id = ?, Source = 2, timestart = ? WHERE id = ?", [user_id, datetime.datetime.now(), recipe_id])
             connection.commit()
             return True
         except Exception:
@@ -137,20 +135,16 @@ class RecipeRepository:
             cursor.close()
             connection.close()
 
-    def create(self, fields_to_insert: dict) -> int:
+    def create(self, fields_to_insert: dict) -> bool:
         connection = self.get_connection()
         cursor = connection.cursor()
         try:
-            cursor.execute("SELECT MAX(id) + 1 FROM Recipe")
-            row = cursor.fetchone()
-            new_id = row[0] if row is not None else 1
-            fields_to_insert['id'] = new_id                             #PO STRONIE BAZY?
             columns = ", ".join(fields_to_insert.keys())
             placeholders = ", ".join(["?" for _ in fields_to_insert])
             sql_query = f"INSERT INTO Recipe ({columns}) VALUES ({placeholders})"
             cursor.execute(sql_query, list(fields_to_insert.values()))
             connection.commit()
-            return new_id
+            return True
         except Exception:
             connection.rollback()
             raise
