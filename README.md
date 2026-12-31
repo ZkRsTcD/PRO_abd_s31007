@@ -11,5 +11,5 @@ Uruchomienie systemu:
 * Przygotowanie bazy danych (MSSQL): 
 
   * Host: localhost, Port: 1433, Użytkownik: sa, Hasło: (hasło z pliku .env)
-  * Odtwórz bazę danych SCADAInterfaceDatabase z pliku SCADAInterfaceDatabase.bak
+  * Odtwórz bazę danych SCADAInterfaceDatabase z pliku SCADAInterfaceDatabase.bak. Baza aktualnie do pobrania pod tym linkiem: https://drive.google.com/file/d/1Y073Oz34uLJEV6tyTzvwfLZLEGPrvWIr/view?usp=sharing
 * Prototyp działa póki co pod adresem http://localhost:5173 (backend działa na http://localhost:8080)
