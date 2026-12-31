@@ -162,9 +162,6 @@ class SettingsRepository:
             connection = self.get_connection()
             cursor = connection.cursor()
             try:
-                  # cursor.execute("SELECT MAX(id) + 1 FROM [User]")
-                  # row = cursor.fetchone()
-                  # new_id = row[0] if row is not None else 1                              #TEMPORARY
                   cursor.execute("""
                   INSERT INTO [User] (fname, sname, login, password_hash, role_id)
                   OUTPUT INSERTED.id, INSERTED.fname, INSERTED.sname, INSERTED.login, INSERTED.password_hash, INSERTED.role_id
@@ -235,7 +232,7 @@ class SettingsRepository:
             try:
                   cursor.execute("SELECT MAX(id) + 1 FROM Role")
                   row = cursor.fetchone()
-                  new_id = row[0] if row is not None else 1                              #TEMPORARY
+                  new_id = row[0] if row is not None else 1 
                   cursor.execute("INSERT INTO Role VALUES (?, '_NameToBeChanged_')", new_id)
                   connection.commit()
                   return True

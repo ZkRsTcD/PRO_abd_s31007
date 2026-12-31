@@ -101,23 +101,6 @@ class RecipeRepository:
             cursor.close()
             connection.close()
 
-    # def delete(self, recipe_id: int) -> bool:
-    #     connection = self.get_connection()
-    #     cursor = connection.cursor()
-    #     try:
-    #         cursor.execute("SELECT id FROM Recipe WHERE id = ?", recipe_id)
-    #         if cursor.fetchone() is None:
-    #             return False
-    #         cursor.execute("DELETE FROM Recipe WHERE id = ?", recipe_id)
-    #         connection.commit()
-    #         return True
-    #     except Exception:
-    #         connection.rollback()
-    #         raise
-    #     finally:
-    #         cursor.close()
-    #         connection.close()
-
     def disable(self, recipe_id: int, user_id: int) -> bool:
         connection = self.get_connection()
         cursor = connection.cursor()

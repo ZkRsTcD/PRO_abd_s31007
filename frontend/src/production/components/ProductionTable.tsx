@@ -25,7 +25,6 @@ const ProductionTable: React.FC<ProductionTableProps> = ({ batches, formatSecond
                     <th>Operator</th>
                     <th>{t.production.workTime}</th>
                     <th>{t.production.breakTime}</th>
-                    {/* <th>STOP</th> */}
                 </tr>
             </thead>
             <tbody>
@@ -45,7 +44,6 @@ const ProductionTable: React.FC<ProductionTableProps> = ({ batches, formatSecond
                             <td>{batch.fname} {batch.sname}</td>
                             <td>{formatSecondsToTime(batch.timework)}</td>
                             <td>{formatSecondsToTime(batch.timewait)}</td>
-                            {/* <td>{batch.reason}</td> */}
                         </tr>
                     ))
                 )}

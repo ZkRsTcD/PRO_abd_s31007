@@ -3,7 +3,7 @@ import { z } from "zod";
 export const RecipeSchema = z.object({
     id: z.number().int(),
     machine_code: z.string(),
-    timestart: z.string(), // JSON zwraca daty jako stringi
+    timestart: z.string(),
     User_id: z.number().int(),
     name: z.string(),
     fname: z.string(),

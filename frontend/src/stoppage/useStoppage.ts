@@ -97,7 +97,6 @@ export function useStoppage() {
             })
             setReportData(data);
             setError(null);
-            //console.log(data);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Błąd pobierania danych');
         } finally {

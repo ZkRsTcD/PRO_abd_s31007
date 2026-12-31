@@ -4,8 +4,6 @@ from recipes.repository import RecipeRepository
 from recipes.models import RecipeDetails, FilterParameters, FilterListsData, RecipeListItem
 
 
-#ignored_keys = {'id', 'Source', 'Machine_id', 'timestart', 'User_id', 'name'}
-
 
 class RecipeService:
 
@@ -22,7 +20,6 @@ class RecipeService:
         return recipe
 
     def update_recipe(self, recipe_id: int, data: RecipeDetails, user_id: int) -> None:
-        #original_data = self.get_recipe_details(recipe_id)
         fields_to_update = data.model_dump()
         fields_to_update['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
         fields_to_update['User_id'] = user_id
@@ -32,10 +29,6 @@ class RecipeService:
 
         self.repository.update(recipe_id, fields_to_update)
 
-    # def delete_recipe(self, recipe_id: int) -> None:
-    #     deleted = self.repository.delete(recipe_id)
-    #     if not deleted:
-    #         raise ValueError(f"Receptura z id {recipe_id} nie istnieje")
 
     def disable_recipe(self, recipe_id: int, user_id: int) -> None:
         disabled = self.repository.disable(recipe_id, user_id)
@@ -43,10 +36,8 @@ class RecipeService:
             raise ValueError(f"Receptura z id {recipe_id} nie istnieje")
 
     def create_recipe(self, data: RecipeDetails, user_id: int) -> int:
-        #fields_to_insert = {k: v for k, v in data.items() if k not in ignored_keys}
         fields_to_insert = data.model_dump()
 
-        #fields_to_insert['timestart'] = datetime.datetime.now()     #PO STRONIE BAZY?
         fields_to_insert['Source'] = 2
         fields_to_insert['User_id'] = user_id
         fields_to_insert['isActive'] = 1

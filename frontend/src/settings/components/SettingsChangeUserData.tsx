@@ -20,7 +20,7 @@ const SettingsChangeUserData: React.FC<SettingsChangeUserDataProps> = ({
     const { t } = useLanguage();
 
     if(selectedChangeDataUser){
-        const [login, setLogin] = useState<string>(selectedChangeDataUser?.login);
+        const [login, setLogin] = useState<string>(selectedChangeDataUser?.login ?? '');
         const [fname, setFname] = useState<string>(selectedChangeDataUser?.fname);
         const [sname, setSname] = useState<string>(selectedChangeDataUser?.sname);
 

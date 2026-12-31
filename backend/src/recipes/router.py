@@ -37,16 +37,6 @@ def update_recipe_details(recipe_id: int, details: RecipeDetails, current_user: 
     except Exception:
         raise HTTPException(status_code=500, detail="Błąd zapisu w bazie danych")
 
-# @router.delete("/recipe/{recipe_id}", response_model=SuccessResponse)
-# def delete_recipe(recipe_id: int):
-#     try:
-#         service.delete_recipe(recipe_id)
-#         return SuccessResponse(message="Receptura została usunięta")
-#     except ValueError as err:
-#         raise HTTPException(status_code=404, detail=str(err))
-#     except Exception:
-#         raise HTTPException(status_code=500, detail="Błąd usuwania rekordu w bazie danych")
-
 @router.put("/recipe/{recipe_id}", response_model=SuccessResponse)
 def disable_recipe(recipe_id: int, current_user: UserResponse = Depends(get_current_user)):
     try:

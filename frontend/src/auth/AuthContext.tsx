@@ -19,8 +19,6 @@ interface AuthProviderProps {
     children: React.ReactNode;
 }
 
-//const TOKEN_STORAGE_KEY = 'auth_jwt_token';
-
 export const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {

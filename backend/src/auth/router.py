@@ -5,10 +5,6 @@ from auth.dependencies import get_current_user, require_page_access, service
 
 router = APIRouter()
 
-#service = AuthService(AuthRepository())
-
-#bearer_scheme = HTTPBearer(auto_error=False)
-
 
 @router.post("/auth/login", response_model=LoginResponse)
 def login(payload: LoginRequest):

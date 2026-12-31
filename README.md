@@ -1,13 +1,15 @@
-Wstępny protoryp projektu uruchamiany w całości w środowisku kontenerowym Docker. Zawiera frontend napisany w React (Vite), TypeScript, backend w Pythonie (FastAPI) oraz bazę danych Microsoft SQL Server.
+# SCADA Interface
+
+System wspomagający produkcję filtrów. Frontend: React + TypeScript (Vite), backend: Python (FastAPI), baza: Microsoft SQL Server.
+
+Frontend i backend działają w Dockerze. Baza danych póki co działa na komputerze, poza Dockerem.
 
 
-
-Uruchomienie prototypu projektu:
+Uruchomienie systemu:
 
 * "docker compose up --build" w terminalu w folderze gdzie znajduje się plik docker-compose.yml
 * Przygotowanie bazy danych (MSSQL): 
 
   * Host: localhost, Port: 1433, Użytkownik: sa, Hasło: (hasło z pliku .env)
-  * Stwórz nową bazę danych o nazwie TestPRO i wklej zawartość pliku Example.sql
+  * Odtwórz bazę danych SCADAInterfaceDatabase z pliku SCADAInterfaceDatabase.bak
 * Prototyp działa póki co pod adresem http://localhost:5173 (backend działa na http://localhost:8080)
-

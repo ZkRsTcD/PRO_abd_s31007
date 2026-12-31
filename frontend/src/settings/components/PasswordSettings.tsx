@@ -31,8 +31,6 @@ const PasswordSettings: React.FC<PasswordSettingsProps> = ({ passwordChangeInput
         </div>
     )
 
-    //Czyszczenie pól
-
 }
 
 export default PasswordSettings
