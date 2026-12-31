@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { translations } from "../i18n/translations";
+import { translations } from "../src/i18n/translations";
 
 const klucze = (obj: object, prefix = ''): string[] =>
     Object.entries(obj).flatMap(([k, v]) =>

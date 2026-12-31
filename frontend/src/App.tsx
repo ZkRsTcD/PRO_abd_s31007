@@ -1,20 +1,20 @@
 import React, { useContext, lazy, Suspense } from 'react'
 import { NavLink, Route, Routes, useNavigate, Navigate } from 'react-router'
-import { LanguageProvider, useLanguage } from '../i18n/LanguageContext'
-import { AuthContext, AuthProvider } from '../auth/AuthContext'
-import LoginScreen from '../auth/LoginScreen'
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
+import { AuthContext, AuthProvider } from './auth/AuthContext'
+import LoginScreen from './auth/LoginScreen'
 import './App.css'
 
 
-const LiveStatus = lazy(() => import('../liveStatus/components/LiveStatus'));
-const Production = lazy(() => import('../production/components/Production'));
-const Stoppage = lazy(() => import('../stoppage/components/Stoppage'));
-const Scrap = lazy(() => import('../scrap/components/Scrap'))
-const Quality = lazy(() => import('../quality/components/Quality'));
-const Recipes = lazy(() => import('../recipes/components/Recipes'));
-const Alarms = lazy(() => import('../alarms/components/Alarms'));
-const Settings = lazy(() => import('../settings/components/Settings'));
-const PersonalSettings = lazy(() => import('../settings/components/PersonalSettings'));
+const LiveStatus = lazy(() => import('./liveStatus/components/LiveStatus'));
+const Production = lazy(() => import('./production/components/Production'));
+const Stoppage = lazy(() => import('./stoppage/components/Stoppage'));
+const Scrap = lazy(() => import('./scrap/components/Scrap'))
+const Quality = lazy(() => import('./quality/components/Quality'));
+const Recipes = lazy(() => import('./recipes/components/Recipes'));
+const Alarms = lazy(() => import('./alarms/components/Alarms'));
+const Settings = lazy(() => import('./settings/components/Settings'));
+const PersonalSettings = lazy(() => import('./settings/components/PersonalSettings'));
 
 type MenuKey = keyof ReturnType<typeof useLanguage>['t']['sidebar'];
 

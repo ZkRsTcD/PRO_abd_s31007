@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ProductionBatchSchema } from "../production/typesProduction";
+import { ProductionBatchSchema } from "../src/production/typesProduction";
 
 const wiersz = { id: 1, machine_code: 'M01', timestart: '2025-06-01T08:00:00', worksorder: 'WO1', partnum: 'P1',
     name: 'Receptura A', quantity: 10, fname: 'Obi', sname: 'Kenobi', timework: 20, timewait: 3, reason: 'Awaria' };

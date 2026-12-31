@@ -25,7 +25,7 @@ class User(HttpUser):
     @task(1)
     def scrap_report(self):
         self.client.get("/scrap/report-data", params={
-            "from_date": "2026-11-01", "to_date": "2026-11-30",
+            "from_date": "2025-10-25", "to_date": "2025-10-25",
             "mode": "Machine"})
 
     @task(1)

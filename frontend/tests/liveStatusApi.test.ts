@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('../shared/httpClient', () => ({ httpClient: { get: vi.fn() } }));
+vi.mock('../src/shared/httpClient', () => ({ httpClient: { get: vi.fn() } }));
 
-import { httpClient } from '../shared/httpClient';
-import { liveStatusApi } from '../liveStatus/liveStatusApi';
+import { httpClient } from '../src/shared/httpClient';
+import { liveStatusApi } from '../src/liveStatus/liveStatusApi';
 
 describe('liveStatusApi: Zod types validation', () => {
     beforeEach(() => { vi.mocked(httpClient.get).mockReset(); });

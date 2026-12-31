@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
-import ScrapReportPanel from '../scrap/components/ScrapReportPanel'
+import ScrapReportPanel from '../src/scrap/components/ScrapReportPanel'
 
-vi.mock('../i18n/LanguageContext', async () => {
-    const { translations } = await import('../i18n/translations');
+vi.mock('../src/i18n/LanguageContext', async () => {
+    const { translations } = await import('../src/i18n/translations');
     return { useLanguage: () => ({ t: translations.pl }) };
 });
 afterEach(cleanup);

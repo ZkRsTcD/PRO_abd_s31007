@@ -2,11 +2,11 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, cleanup } from '@testing-library/react';
-import { getMachineStatus, useLiveStatus } from '../liveStatus/useLiveStatus';
-import { liveStatusApi } from '../liveStatus/liveStatusApi';
-import type { LiveStatusPanelData } from '../liveStatus/typesLiveStatus';
+import { getMachineStatus, useLiveStatus } from '../src/liveStatus/useLiveStatus';
+import { liveStatusApi } from '../src/liveStatus/liveStatusApi';
+import type { LiveStatusPanelData } from '../src/liveStatus/typesLiveStatus';
 
-vi.mock('../liveStatus/liveStatusApi', () => ({ liveStatusApi: { getLiveStatus: vi.fn() } }));
+vi.mock('../src/liveStatus/liveStatusApi', () => ({ liveStatusApi: { getLiveStatus: vi.fn() } }));
 afterEach(cleanup);
 
 const ONE_MINUTE = 60_000;

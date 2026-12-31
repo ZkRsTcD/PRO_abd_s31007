@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor, cleanup } from '@testing-library/react';
-import { useQuality } from '../quality/useQuality';
-import { qualityApi } from '../quality/qualityApi';
-import type { QualityDetails } from '../quality/typesQuality';
+import { useQuality } from '../src/quality/useQuality';
+import { qualityApi } from '../src/quality/qualityApi';
+import type { QualityDetails } from '../src/quality/typesQuality';
 
-vi.mock('../quality/qualityApi', () => ({
+vi.mock('../src/quality/qualityApi', () => ({
     qualityApi: { getFilteredQuality: vi.fn(), getFilterListsData: vi.fn(), getDetails: vi.fn() },
 }));
 afterEach(cleanup);

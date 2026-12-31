@@ -1,0 +1,10 @@
+pytest
+httpx
+fastapi
+uvicorn
+pyodbc
+python-jose[cryptography]
+passlib
+bcrypt
+loguru
+python-dotenv
